@@ -2,7 +2,7 @@
 
 **Fecha:** 2026-12-07  
 **Versión:** 1.0.0  
-**Repositorio:** `https://github.com/gbarillas-2026256/aplicacion-cine-solitario-gb2026256`  
+**Repositorio:** `https://github.com/gbarillas-2026256/Aplicacion-Cine-Kinal-GusBari2026256`  
 **Rama:** `main`
 
 ---
