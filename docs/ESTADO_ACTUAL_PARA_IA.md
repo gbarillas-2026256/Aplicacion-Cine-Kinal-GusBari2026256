@@ -117,7 +117,7 @@ Clases de prueba:
 
 | Artefacto | Ruta | Tamaño |
 |---|---|---|
-| Fat JAR | `target/aplicacion-cine-solitario-gb2026256-1.0.1.jar` | ~16 MB |
+| Fat JAR | `target/aplicacion-cine-solitario-gb2026256-1.1.0.jar` | ~16 MB |
 | App-image `.exe` | `target/dist/app-image/CineKinal/CineKinal.exe` | ~164 MB (con runtime) |
 | Instalador MSI | `target/dist-msi/CineKinal-1.0.1.msi` | ~68 MB |
 

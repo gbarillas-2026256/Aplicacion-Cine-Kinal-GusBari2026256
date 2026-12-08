@@ -127,7 +127,7 @@ Resultado esperado: `REGRESION OK: 14 verificaciones de integridad pasaron` y c√
 mvn clean package
 
 # Ejecutar el JAR
-java -jar target/aplicacion-cine-solitario-gb2026256-1.0.1.jar
+java -jar target/aplicacion-cine-solitario-gb2026256-1.1.0.jar
 ```
 
 El instalador `.exe` / MSI se genera con `jpackage` (ver `docs/EMPAQUETADO.md`).
