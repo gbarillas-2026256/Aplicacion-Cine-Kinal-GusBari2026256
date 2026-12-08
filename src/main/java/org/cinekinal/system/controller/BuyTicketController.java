@@ -5,7 +5,9 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.sql.Date;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -15,8 +17,8 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
@@ -28,9 +30,8 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.Parent;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -58,17 +59,7 @@ public class BuyTicketController implements Initializable {
     @FXML
     private TextField txtSearchMovie;
     @FXML
-    private TableView<Showtime> tableBillboard;
-    @FXML
-    private TableColumn<Showtime, String> colMovie;
-    @FXML
-    private TableColumn<Showtime, String> colTheater;
-    @FXML
-    private TableColumn<Showtime, String> colDate;
-    @FXML
-    private TableColumn<Showtime, String> colTime;
-    @FXML
-    private TableColumn<Showtime, String> colPrice;
+    private VBox movieCardsContainer;
 
     @FXML
     private GridPane gridSeats;
@@ -135,31 +126,13 @@ public class BuyTicketController implements Initializable {
     private final Map<String, Button> seatButtons = new HashMap<>();
     private Showtime selectedShowtime;
     private Seat selectedSeat;
+    private List<Showtime> currentBillboards = new ArrayList<>();
 
     private record CardData(String last4Digits, String cardholderName) {}
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        colMovie.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getMovieTitle()));
-        colTheater.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getTheaterName()));
-        colDate.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().getDate())));
-        colTime.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().getTime())));
-        colPrice.setCellValueFactory(d -> new SimpleStringProperty("Q" + d.getValue().getBasePrice()));
-
         btnTrailer.setDisable(true);
-
-        tableBillboard.getSelectionModel().selectedItemProperty().addListener((obs, prev, selected) -> {
-            if (selected != null) {
-                selectShowtime(selected);
-            }
-        });
-
-        tableBillboard.setOnMouseClicked(event -> {
-            Showtime selected = tableBillboard.getSelectionModel().getSelectedItem();
-            if (selected != null) {
-                selectShowtime(selected);
-            }
-        });
 
         if (txtSearchMovie != null) {
             txtSearchMovie.setOnAction(e -> onSearch(null));
@@ -180,16 +153,57 @@ public class BuyTicketController implements Initializable {
     }
 
     private void loadBillboard(List<Showtime> showtimes) {
-        tableBillboard.setItems(FXCollections.observableArrayList(showtimes));
-        if (!showtimes.isEmpty()) {
-            tableBillboard.getSelectionModel().select(0);
-            Showtime first = tableBillboard.getSelectionModel().getSelectedItem();
-            if (first == null) {
-                first = showtimes.get(0);
-            }
-            selectShowtime(first);
-        } else {
+        currentBillboards = showtimes;
+        movieCardsContainer.getChildren().clear();
+        if (showtimes == null || showtimes.isEmpty()) {
             clearMovieDetails();
+            return;
+        }
+        Set<String> seenMovies = new LinkedHashSet<>();
+        Showtime first = null;
+        for (Showtime showtime : showtimes) {
+            String movieKey = showtime.getMovieId() != null ? showtime.getMovieId() : showtime.getMovieTitle();
+            if (movieKey == null || !seenMovies.add(movieKey)) {
+                continue;
+            }
+            addMovieCard(showtime);
+            if (first == null) {
+                first = showtime;
+            }
+        }
+        if (first != null) {
+            selectShowtime(first);
+        }
+    }
+
+    private void addMovieCard(Showtime showtime) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/cinekinal/system/view/MovieCard.fxml"));
+            MovieCardController cardController = new MovieCardController();
+            loader.setControllerFactory(type -> cardController);
+            javafx.scene.Parent cardRoot = loader.load();
+            cardController.setData(showtime.getMovieId(), showtime.getMovieTitle(), showtime.getGenre(),
+                    showtime.getRating(), showtime.getDurationMin(), showtime.getPosterUrl());
+            cardController.setOnCardClick(movieId -> selectMovieFunction(movieId));
+            movieCardsContainer.getChildren().add(cardRoot);
+        } catch (Exception e) {
+            System.err.println("Error al construir MovieCard para: " + showtime.getMovieTitle() + " -> " + e.getMessage());
+        }
+    }
+
+    private void selectMovieFunction(String movieId) {
+        if (movieId == null || currentBillboards == null) {
+            return;
+        }
+        Showtime target = null;
+        for (Showtime showtime : currentBillboards) {
+            if (movieId.equals(showtime.getMovieId())) {
+                target = showtime;
+                break;
+            }
+        }
+        if (target != null) {
+            selectShowtime(target);
         }
     }
 

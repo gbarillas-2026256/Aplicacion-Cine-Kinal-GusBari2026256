@@ -5,8 +5,6 @@
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -62,22 +60,15 @@
                   <!-- COLUMNA IZQUIERDA: Cartelera y Mapa de Asientos -->
                   <VBox spacing="10.0" HBox.hgrow="ALWAYS" prefWidth="540.0">
                      <children>
-                        <VBox spacing="6.0" styleClass="tarjeta-tabla" prefHeight="210.0">
+                        <VBox spacing="6.0" styleClass="tarjeta-tabla" prefHeight="320.0">
                            <padding>
                               <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
                            </padding>
                            <children>
-                              <Label styleClass="tarjeta-titulo" text="1. FUNCIONES DISPONIBLES (SELECCIONA UNA)" />
-                              <TableView fx:id="tableBillboard" styleClass="tabla-usuarios" VBox.vgrow="ALWAYS">
-                                 <columns>
-                                    <TableColumn fx:id="colMovie" prefWidth="190.0" text="PELÍCULA" />
-                                    <TableColumn fx:id="colTheater" prefWidth="100.0" text="SALA" />
-                                    <TableColumn fx:id="colDate" prefWidth="90.0" text="FECHA" />
-                                    <TableColumn fx:id="colTime" prefWidth="75.0" text="HORA" />
-                                    <TableColumn fx:id="colPrice" prefWidth="75.0" text="PRECIO" />
-                                 </columns>
-                              </TableView>
-                           </children>
+                              <Label styleClass="tarjeta-titulo" text="1. PELICULAS EN CARTELERA (SELECCIONA UNA)" />
+                              <VBox fx:id="movieCardsContainer" spacing="10.0" prefHeight="280.0" VBox.vgrow="ALWAYS">
+                               </VBox>
+                            </children>
                         </VBox>
 
                         <VBox spacing="6.0" styleClass="tarjeta-form" VBox.vgrow="ALWAYS">
