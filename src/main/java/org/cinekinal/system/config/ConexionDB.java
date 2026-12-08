@@ -4,40 +4,51 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+/**
+ * Conexion singleton a MySQL.
+ *
+ * <p>Los parametros de conexion se obtienen de {@link AppConfig}, que lee
+ * {@code application.properties} y las variables de entorno. La conexion se
+ * reabre automaticamente si se detecta cerrada o invalida.</p>
+ */
 public class ConexionDB {
+
     private static ConexionDB instanciaConexionDB;
     private Connection connection;
 
     private ConexionDB() {
         conectar();
     }
+
     private void conectar() {
+        AppConfig config = AppConfig.getInstance();
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
             connection = DriverManager.getConnection(
-                    "jdbc:mysql://" + Enviroment.LOCATION_SERVICE + "/" + Enviroment.DATA_BASE,
-                    Enviroment.USER,
-                    Enviroment.PASSWORD);
+                    config.getDbUrl(),
+                    config.getDbUser(),
+                    config.getDbPassword());
         } catch (ClassNotFoundException classNotFound) {
             throw new RuntimeException(
                 "No se encontro el driver de MySQL (mysql-connector-j). "
-                + "Revisa que el .jar este agregado a las librerias del proyecto.", classNotFound);
+                + "Revisa que la dependencia este declarada en el pom.xml.", classNotFound);
         } catch (SQLException sqlException) {
             throw new RuntimeException(
-                "No se pudo conectar a la base de datos '" + Enviroment.DATA_BASE
-                + "' en " + Enviroment.LOCATION_SERVICE + " con el usuario '" + Enviroment.USER + "'. "
-                + "Verifica que MySQL este corriendo y que hayas ejecutado ddl_cine.sql completo. "
+                "No se pudo conectar a la base de datos '" + config.getDbName()
+                + "' en " + config.getDbHost() + ":" + config.getDbPort()
+                + " con el usuario '" + config.getDbUser() + "'. "
+                + "Verifica que MySQL este corriendo y que hayas ejecutado "
+                + "database/cine_db_completo.sql completo. "
                 + "Detalle: " + sqlException.getMessage(), sqlException);
         }
     }
 
-    public static ConexionDB getInstanciaConexionDB() {
+    public static synchronized ConexionDB getInstanciaConexionDB() {
         if (instanciaConexionDB == null) {
             instanciaConexionDB = new ConexionDB();
         }
         return instanciaConexionDB;
     }
-
 
     public Connection getConnection() {
         try {
