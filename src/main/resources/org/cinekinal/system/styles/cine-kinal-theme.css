@@ -273,6 +273,50 @@
     -fx-background-color: -kinal-navy-deep;
 }
 
+/* Panel generico (login, menu, mensajes, corte de caja). */
+.panel-formulario {
+    -fx-background-color: -kinal-navy;
+}
+
+/* Tabla historica reutilizada por cartelera/cartera/corte de caja. */
+.tabla-usuarios {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1;
+}
+.tabla-usuarios .column-header-background {
+    -fx-background-color: -kinal-navy-deep;
+}
+.tabla-usuarios .column-header, .tabla-usuarios .filler {
+    -fx-background-color: -kinal-navy-light;
+    -fx-border-color: transparent -kinal-line transparent transparent;
+}
+.tabla-usuarios .column-header .label {
+    -fx-text-fill: -kinal-gold;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-letter-spacing: 1px;
+}
+.tabla-usuarios .table-row-cell {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-text-fill: -kinal-ink;
+    -fx-border-color: transparent transparent -kinal-line transparent;
+}
+.tabla-usuarios .table-row-cell:odd {
+    -fx-background-color: -kinal-navy;
+}
+.tabla-usuarios .table-row-cell:selected {
+    -fx-background-color: -kinal-blue-deep;
+}
+.tabla-usuarios .table-cell {
+    -fx-text-fill: -kinal-ink;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+}
+.tabla-usuarios .table-row-cell:selected .table-cell {
+    -fx-text-fill: -kinal-ink;
+}
+
 /* Panel decorativo */
 .panel-decorativo {
     -fx-background-color: linear-gradient(to bottom right, -kinal-navy-deep, -kinal-navy 45%, -kinal-blue-deep 100%);
