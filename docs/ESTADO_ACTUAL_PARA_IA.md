@@ -38,6 +38,7 @@ Sistema de escritorio de administración cinematográfica con dos experiencias:
 | Reportes de ingresos y ocupación | ✅ Completo | `ReportsController`, `sp_reporte_*` |
 | Corte de caja con detalle de dulcería | ✅ Completo | `CashClosingController`, `sp_corte_*` |
 | Configuración externalizada | ✅ Completo | `AppConfig`, `application.properties`, variables de entorno |
+| Empaquetado JAR + `.exe` + MSI | ✅ Completo | `scripts/package-windows.ps1`, `docs/EMPAQUETADO.md` |
 
 ---
 
@@ -107,18 +108,29 @@ Clases de prueba:
 
 | Pendiente | Prioridad | Notas |
 |---|---|---|
-| Generar instalador `.exe` y MSI con `jpackage` | Media | Procedimiento documentado en `docs/EMPAQUETADO.md` |
 | Prueba de la app en un equipo limpio | Baja | Validar instalación desde cero con el MSI |
 | Capturas de pantalla en el README | Baja | Mejora para portafolio |
 | Migración a MySQL 8.4 dedicado | Baja | El código y scripts son compatibles; solo cambia el motor local |
 | Cobertura de pruebas de repositorios con BD real | Baja | Requiere entorno MySQL en CI |
 
+### Artefactos de distribución
+
+| Artefacto | Ruta | Tamaño |
+|---|---|---|
+| Fat JAR | `target/aplicacion-cine-solitario-gb2026256-1.0.0.jar` | ~16 MB |
+| App-image `.exe` | `target/dist/app-image/CineKinal/CineKinal.exe` | ~164 MB (con runtime) |
+| Instalador MSI | `target/dist-msi/CineKinal-1.0.0.msi` | ~68 MB |
+
+Prueba de humo: `CineKinal.exe` inicia y permanece activo (verificado con proceso vivo tras 10 segundos).
+
 ---
 
 ## 7. Commits recientes
 
-| Commit | Mensaje |
+| Commit | Fase |
 |---|---|
+| `build: empaquetar JAR, app-image (.exe) y MSI instalador con jpackage` | Fase 6 |
+| `docs: agregar README completo, estado actual y documentacion de arquitectura` | Fase 5 |
 | `feat: agregar script de regresion SQL y documentacion del esquema de BD` | Fase 4 |
 | `test: agregar 73 pruebas unitarias para servicios, modelos y utilidades con JUnit 5` | Fase 3 |
 | `feat: configuracion externa mediante application.properties y variables de entorno` | Fase 2 |
@@ -133,7 +145,8 @@ La aplicación está **funcionalmente completa** para su alcance académico y de
 - Compila con Maven.
 - Tiene 73 pruebas unitarias verdes.
 - El esquema de BD se instala con un script y se valida con regresión.
-- La configuración ya no está hardcodeada.
-- La documentación cubre instalación, arquitectura, esquema y estado.
+- La configuración ya no está hardcodeada en el código Java.
+- Se generan fat JAR, app-image `.exe` y MSI.
+- La documentación cubre instalación, arquitectura, esquema, empaquetado y estado.
 
-Los pendientes restantes son de empaquetado/entorno y no bloquean el uso de la aplicación.
+Los pendientes restantes son de validación en entorno limpio y mejoras de portafolio (capturas); no bloquean el uso de la aplicación.
