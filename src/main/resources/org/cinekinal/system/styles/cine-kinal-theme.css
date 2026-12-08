@@ -1,0 +1,581 @@
+﻿/*
+ * cine-kinal-theme.css
+ * -----------------------------------------------------------------
+ * Tokens de identidad visual UNIFICADOS para Cine Kinal.
+ * Todas las pantallas deben importar este archivo en lugar de
+ * redeclarar los colores.
+ *
+ * Paleta extraida del escudo de Fundacion Kinal (kinal.org.gt):
+ *   - Navy profundo   -> fondo principal de toda la app.
+ *   - Azul electrico  -> acento futurista, focos, bordes activos.
+ *   - Naranja         -> accion principal ("Comprar", "Guardar").
+ *   - Oro/oliva       -> titulos y encabezados.
+ *   - Rojo            -> acciones destructivas / asientos ocupados.
+ *   - Verde           -> asientos libres / estados positivos.
+ * -----------------------------------------------------------------
+ */
+
+.root {
+    /* Colores base */
+    -kinal-navy-deep:   #070B1F;
+    -kinal-navy:        #10173A;
+    -kinal-navy-light:  #1B2350;
+    -kinal-line:        #2A3568;
+
+    -kinal-blue:        #2F6BDB;
+    -kinal-blue-deep:   #1E4FAE;
+    -kinal-blue-glow:   rgba(47,107,219,0.45);
+
+    -kinal-orange:      #F49900;
+    -kinal-orange-deep: #C97A00;
+    -kinal-orange-glow: rgba(244,153,0,0.45);
+
+    -kinal-gold:        #B8A839;
+    -kinal-gold-deep:   #8C8025;
+
+    -kinal-green:       #34D399;
+    -kinal-green-deep:  #0F9D66;
+
+    -kinal-red:         #E5484D;
+    -kinal-red-deep:    #9C1D22;
+
+    -kinal-cyan:        #4FD8EA;
+    -kinal-cyan-deep:   #12777F;
+
+    -kinal-ink:         #EAF0FF;
+    -kinal-muted:       #8C96C2;
+
+    /* Tipografia */
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    /* Fondos por defecto */
+    -fx-background-color: -kinal-navy-deep;
+}
+
+/* =================================================================
+   COMPONENTES BASE (reutilizables en cualquier vista)
+   ================================================================= */
+
+/* Franja superior de marca */
+.eva-hazard-strip {
+    -fx-background-color: linear-gradient(to right, -kinal-blue-deep, -kinal-blue, -kinal-orange);
+}
+
+/* Tipografia */
+.eva-title {
+    -fx-text-fill: -kinal-ink;
+    -fx-font-weight: bold;
+    -fx-font-size: 26px;
+    -fx-letter-spacing: 1px;
+}
+.eva-subtitle {
+    -fx-text-fill: -kinal-muted;
+    -fx-font-size: 11.5px;
+    -fx-letter-spacing: 0.5px;
+}
+.eva-label {
+    -fx-text-fill: -kinal-gold;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1.2px;
+}
+
+/* Campo de texto */
+.eva-field {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-text-fill: -kinal-ink;
+    -fx-prompt-text-fill: -kinal-muted;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1.4;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 10 12;
+    -fx-font-size: 13px;
+}
+.eva-field:focused {
+    -fx-border-color: -kinal-blue;
+    -fx-effect: dropshadow(gaussian, -kinal-blue-glow, 12, 0, 0, 0);
+}
+
+/* Boton primario naranja (accion principal) */
+.eva-button-primary {
+    -fx-background-color: -kinal-orange;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13.5px;
+    -fx-letter-spacing: 0.8px;
+    -fx-background-radius: 6;
+    -fx-padding: 11 22;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, -kinal-orange-glow, 14, 0, 0, 4);
+}
+.eva-button-primary:hover {
+    -fx-background-color: derive(-kinal-orange, 12%);
+}
+.eva-button-primary:pressed {
+    -fx-background-color: -kinal-orange-deep;
+    -fx-effect: none;
+}
+
+/* Boton fantasma azul (accion secundaria) */
+.eva-button-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: -kinal-blue;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 0.6px;
+    -fx-border-color: -kinal-blue;
+    -fx-border-width: 1.4;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 9 20;
+    -fx-cursor: hand;
+}
+.eva-button-ghost:hover {
+    -fx-background-color: -kinal-blue;
+    -fx-text-fill: white;
+}
+
+/* Boton peligro rojo (accion destructiva) */
+.eva-button-danger {
+    -fx-background-color: transparent;
+    -fx-text-fill: -kinal-red;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 0.6px;
+    -fx-border-color: -kinal-red;
+    -fx-border-width: 1.4;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 9 20;
+    -fx-cursor: hand;
+}
+.eva-button-danger:hover {
+    -fx-background-color: -kinal-red;
+    -fx-text-fill: white;
+}
+
+/* Boton volver */
+.boton-volver {
+    -fx-background-color: transparent;
+    -fx-text-fill: -kinal-ink;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1.2;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14;
+    -fx-cursor: hand;
+}
+.boton-volver:hover {
+    -fx-background-color: -kinal-blue;
+    -fx-text-fill: white;
+    -fx-border-color: -kinal-blue;
+}
+
+/* Boton logout */
+.boton-logout {
+    -fx-background-color: transparent;
+    -fx-text-fill: -kinal-red;
+    -fx-border-color: -kinal-red;
+    -fx-border-width: 1.4;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1px;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+.boton-logout:hover {
+    -fx-background-color: -kinal-red;
+    -fx-text-fill: -kinal-ink;
+}
+
+/* Boton gestionar naranja con borde */
+.boton-gestionar {
+    -fx-background-color: transparent;
+    -fx-text-fill: -kinal-orange;
+    -fx-border-color: -kinal-orange;
+    -fx-border-width: 1.4;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1.2px;
+    -fx-padding: 9 20;
+    -fx-cursor: hand;
+}
+.boton-gestionar:hover {
+    -fx-background-color: -kinal-orange;
+    -fx-text-fill: -kinal-navy-deep;
+}
+.boton-gestionar:disabled {
+    -fx-opacity: 0.4;
+    -fx-cursor: default;
+}
+
+/* Texto de error */
+.eva-error-text {
+    -fx-text-fill: -kinal-red;
+    -fx-font-size: 11px;
+    -fx-wrap-text: true;
+}
+
+/* Link de registro */
+.link-register {
+    -fx-text-fill: -kinal-muted;
+    -fx-font-size: 11.5px;
+    -fx-border-color: transparent;
+}
+.link-register:hover {
+    -fx-text-fill: -kinal-blue;
+}
+
+/* Tarjeta generica (formulario / tabla) */
+.tarjeta-form, .tarjeta-tabla {
+    -fx-background-color: -kinal-navy-light;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1.2;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+.tarjeta-titulo {
+    -fx-text-fill: -kinal-gold;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1.4px;
+}
+
+/* Sidebar */
+.eva-sidebar {
+    -fx-background-color: -kinal-navy;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 0 1.4 0 0;
+}
+
+/* Header */
+.header {
+    -fx-background-color: -kinal-navy;
+    -fx-border-color: -kinal-blue;
+    -fx-border-width: 0 0 2 0;
+}
+.header-titulo {
+    -fx-text-fill: -kinal-gold;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-letter-spacing: 1.5px;
+}
+
+/* Area central */
+.area-central {
+    -fx-background-color: -kinal-navy-deep;
+}
+
+/* Panel decorativo */
+.panel-decorativo {
+    -fx-background-color: linear-gradient(to bottom right, -kinal-navy-deep, -kinal-navy 45%, -kinal-blue-deep 100%);
+    -fx-border-color: -kinal-blue;
+    -fx-border-width: 0 0 0 2;
+}
+.panel-decorativo-titulo {
+    -fx-text-fill: -kinal-ink;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 0.6px;
+}
+.panel-decorativo-texto {
+    -fx-text-fill: rgba(234,240,255,0.75);
+    -fx-font-size: 11px;
+    -fx-text-alignment: center;
+    -fx-line-spacing: 2px;
+}
+
+/* Avatar de login */
+.avatar-login {
+    -fx-effect: dropshadow(gaussian, -kinal-blue-glow, 18, 0, 0, 0);
+}
+
+/* =================================================================
+   ASIENTOS DE SALA
+   ================================================================= */
+.eva-seat {
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-min-width: 40px;
+    -fx-min-height: 32px;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 32px;
+    -fx-alignment: CENTER;
+    -fx-cursor: hand;
+}
+.eva-seat-libre {
+    -fx-background-color: -kinal-navy;
+    -fx-text-fill: -kinal-green;
+    -fx-border-color: -kinal-green-deep;
+    -fx-border-width: 1.2;
+}
+.eva-seat-libre:hover {
+    -fx-background-color: -kinal-green-deep;
+    -fx-text-fill: white;
+}
+.eva-seat-ocupado {
+    -fx-background-color: -kinal-red-deep;
+    -fx-text-fill: #8E8E93;
+    -fx-border-color: -kinal-red;
+    -fx-border-width: 1;
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+.eva-seat-seleccionado {
+    -fx-background-color: -kinal-orange;
+    -fx-text-fill: #070B1F;
+    -fx-border-color: #FFFFFF;
+    -fx-border-width: 1.6;
+}
+
+/* =================================================================
+   TARJETA DE PELICULA (grid de cartelera)
+   ================================================================= */
+.kinal-movie-card {
+    -fx-background-color: -kinal-navy;
+    -fx-background-radius: 10;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+}
+.kinal-movie-card:hover {
+    -fx-border-color: -kinal-blue;
+    -fx-effect: dropshadow(gaussian, -kinal-blue-glow, 16, 0, 0, 6);
+}
+.kinal-movie-poster {
+    -fx-background-color: linear-gradient(to bottom right, -kinal-navy-light, -kinal-navy-deep);
+    -fx-background-radius: 10 10 0 0;
+}
+.kinal-movie-title {
+    -fx-text-fill: -kinal-ink;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}
+.kinal-movie-meta {
+    -fx-text-fill: -kinal-muted;
+    -fx-font-size: 10.5px;
+}
+
+/* Pill (etiqueta seleccionable) */
+.kinal-pill {
+    -fx-background-color: -kinal-navy-light;
+    -fx-text-fill: -kinal-ink;
+    -fx-background-radius: 20;
+    -fx-padding: 8 16;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.kinal-pill:hover {
+    -fx-background-color: -kinal-blue-deep;
+}
+.kinal-pill-selected {
+    -fx-background-color: -kinal-orange;
+    -fx-text-fill: white;
+}
+
+/* =================================================================
+   SCROLL PANE (fondo transparente)
+   ================================================================= */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+.scroll-pane .scroll-bar:vertical,
+.scroll-pane .scroll-bar:horizontal {
+    -fx-background-color: -kinal-navy-deep;
+}
+.scroll-pane .scroll-bar:vertical .thumb,
+.scroll-pane .scroll-bar:horizontal .thumb {
+    -fx-background-color: -kinal-line;
+    -fx-background-radius: 4px;
+}
+
+/* =================================================================
+   TABLA GENERICA
+   ================================================================= */
+.tabla-generica {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1;
+}
+.tabla-generica .column-header-background {
+    -fx-background-color: -kinal-navy-deep;
+}
+.tabla-generica .column-header, .tabla-generica .filler {
+    -fx-background-color: -kinal-navy-light;
+    -fx-border-color: transparent -kinal-line transparent transparent;
+}
+.tabla-generica .column-header .label {
+    -fx-text-fill: -kinal-gold;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-letter-spacing: 1px;
+}
+.tabla-generica .table-row-cell {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-text-fill: -kinal-ink;
+    -fx-border-color: transparent transparent -kinal-line transparent;
+}
+.tabla-generica .table-row-cell:odd {
+    -fx-background-color: -kinal-navy;
+}
+.tabla-generica .table-row-cell:selected {
+    -fx-background-color: -kinal-blue-deep;
+}
+.tabla-generica .table-cell {
+    -fx-text-fill: -kinal-ink;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+}
+.tabla-generica .table-row-cell:selected .table-cell {
+    -fx-text-fill: -kinal-ink;
+}
+
+/* =================================================================
+   GRAFICAS (piechart / barchart)
+   ================================================================= */
+.chart {
+    -fx-background-color: -kinal-navy;
+    -fx-padding: 10px;
+    -fx-background-radius: 8;
+    -fx-border-color: -kinal-line;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}
+.chart-title {
+    -fx-text-fill: -kinal-ink;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 0.8px;
+}
+.chart-plot-background {
+    -fx-background-color: -kinal-navy-deep;
+}
+.chart-vertical-grid-lines,
+.chart-horizontal-grid-lines {
+    -fx-stroke: rgba(42, 53, 104, 0.45);
+}
+.chart-legend {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-border-color: -kinal-line;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6px;
+}
+.chart-legend-item {
+    -fx-text-fill: -kinal-ink;
+    -fx-font-size: 11px;
+}
+.chart-legend-item-symbol {
+    -fx-background-radius: 3px;
+}
+.axis {
+    -fx-tick-label-fill: -kinal-muted;
+    -fx-tick-label-font-size: 10px;
+}
+.axis:left, .axis:bottom {
+    -fx-border-color: -kinal-line;
+}
+.axis-label {
+    -fx-text-fill: -kinal-gold;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.axis-tick-mark {
+    -fx-stroke: -kinal-line;
+}
+.default-color0.chart-pie { -fx-pie-color: #2F6BDB; }
+.default-color1.chart-pie { -fx-pie-color: #F49900; }
+.default-color2.chart-pie { -fx-pie-color: #34D399; }
+.default-color3.chart-pie { -fx-pie-color: #4FD8EA; }
+.default-color4.chart-pie { -fx-pie-color: #B8A839; }
+.default-color5.chart-pie { -fx-pie-color: #E5484D; }
+.chart-pie-label {
+    -fx-fill: -kinal-ink;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.chart-pie-label-line {
+    -fx-stroke: -kinal-gold;
+}
+.default-color0.chart-bar {
+    -fx-bar-fill: linear-gradient(to top, #1E4FAE, #2F6BDB);
+    -fx-background-radius: 4 4 0 0;
+}
+.default-color1.chart-bar {
+    -fx-bar-fill: linear-gradient(to top, #C97A00, #F49900);
+    -fx-background-radius: 4 4 0 0;
+}
+.default-color2.chart-bar {
+    -fx-bar-fill: linear-gradient(to top, #0F9D66, #34D399);
+    -fx-background-radius: 4 4 0 0;
+}
+
+/* =================================================================
+   PANEL DE INCIDENCIA / AUDITORIA
+   ================================================================= */
+.panel-incidencia {
+    -fx-background-color: -kinal-navy;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 12 16;
+}
+.panel-incidencia-mensaje {
+    -fx-background-color: #070B1F;
+    -fx-border-color: #F49900;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 10 12;
+}
+.badge-turno {
+    -fx-background-color: #10173A;
+    -fx-border-color: #2F6BDB;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 4 8;
+    -fx-text-fill: #4FD8EA;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+/* =================================================================
+   DIALOGO
+   ================================================================= */
+.dialog-eva {
+    -fx-background-color: -kinal-navy-light;
+}
+.dialog-eva > .dialog-pane {
+    -fx-background-color: -kinal-navy-light;
+}
+.dialog-eva .header-panel {
+    -fx-background-color: -kinal-navy-light;
+}
+
+/* Status hint */
+.status-hint {
+    -fx-text-fill: -kinal-muted;
+    -fx-font-size: 12px;
+}

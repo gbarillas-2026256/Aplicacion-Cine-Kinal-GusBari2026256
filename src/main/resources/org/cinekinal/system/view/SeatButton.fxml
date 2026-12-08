@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.Button?>
+
+<fx:root type="javafx.scene.control.Button" fx:controller="org.cinekinal.system.controller.SeatButtonController"
+         xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+         styleClass="eva-seat eva-seat-libre"
+         prefWidth="40" prefHeight="32"
+         alignment="CENTER">
+    <Text fx:id="labelText" style="-fx-fill: inherit;"/>
+</fx:root>
+

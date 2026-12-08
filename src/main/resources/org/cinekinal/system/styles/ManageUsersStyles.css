@@ -1,12 +1,13 @@
+﻿@import "cine-kinal-theme.css";
 /*
  * ManageUsersStyles.css
  * -----------------------------------------------------------------
  * Tokens de identidad visual compartidos por las pantallas administrativas,
- * cartelera y compra de boletos. Paleta del escudo de Fundación Kinal:
+ * cartelera y compra de boletos. Paleta del escudo de FundaciÃ³n Kinal:
  *   - Navy profundo   (#070B1F) -> fondo de toda la app.
- *   - Azul eléctrico  (#2F6BDB) -> acento futurista, focos y selecciones.
- *   - Naranja         (#F49900) -> acción principal ("Comprar", "Crear").
- *   - Oro/oliva       (#B8A839) -> títulos y encabezados.
+ *   - Azul elÃ©ctrico  (#2F6BDB) -> acento futurista, focos y selecciones.
+ *   - Naranja         (#F49900) -> acciÃ³n principal ("Comprar", "Crear").
+ *   - Oro/oliva       (#B8A839) -> tÃ­tulos y encabezados.
  *   - Rojo            (#E5484D) -> acciones destructivas o asientos ocupados.
  * -----------------------------------------------------------------
  */
@@ -86,7 +87,7 @@
     -fx-effect: dropshadow(gaussian, -kinal-blue-glow, 12, 0, 0, 0);
 }
 
-/* Botón primario naranja (Comprar, Guardar) */
+/* BotÃ³n primario naranja (Comprar, Guardar) */
 .eva-button-primary {
     -fx-background-color: -kinal-orange;
     -fx-text-fill: #070B1F;
@@ -108,7 +109,7 @@
     -fx-effect: none;
 }
 
-/* Botón fantasma azul */
+/* BotÃ³n fantasma azul */
 .eva-button-ghost {
     -fx-background-color: transparent;
     -fx-text-fill: -kinal-blue;
@@ -127,7 +128,7 @@
     -fx-text-fill: white;
 }
 
-/* Botón peligro rojo */
+/* BotÃ³n peligro rojo */
 .eva-button-danger {
     -fx-background-color: transparent;
     -fx-text-fill: -kinal-red;
@@ -354,7 +355,7 @@
 }
 
 /* ================================================================= */
-/* ESTILOS PARA GRÁFICAS FINANCIERAS (PIECHART Y BARCHART)           */
+/* ESTILOS PARA GRÃFICAS FINANCIERAS (PIECHART Y BARCHART)           */
 /* ================================================================= */
 
 .chart {
@@ -452,7 +453,7 @@
 }
 
 /* ================================================================= */
-/* ESTILOS PARA PANEL DE AUDITORÍA DE REPORTES E INCIDENCIAS         */
+/* ESTILOS PARA PANEL DE AUDITORÃA DE REPORTES E INCIDENCIAS         */
 /* ================================================================= */
 
 .panel-incidencia {
