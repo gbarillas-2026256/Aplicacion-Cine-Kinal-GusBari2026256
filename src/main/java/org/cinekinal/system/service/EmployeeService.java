@@ -8,7 +8,15 @@ import org.cinekinal.system.repository.EmployeeRepository;
 
 public class EmployeeService {
 
-    private final EmployeeRepository employeeRepo = new EmployeeRepository();
+    private final EmployeeRepository employeeRepo;
+
+    public EmployeeService() {
+        this(new EmployeeRepository());
+    }
+
+    public EmployeeService(EmployeeRepository employeeRepo) {
+        this.employeeRepo = employeeRepo;
+    }
 
     public Employee login(String username, String password) {
         try {

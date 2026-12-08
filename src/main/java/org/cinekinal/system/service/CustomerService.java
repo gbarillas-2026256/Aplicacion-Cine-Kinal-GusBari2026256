@@ -7,7 +7,15 @@ import org.cinekinal.system.repository.CustomerRepository;
 
 public class CustomerService {
 
-    private final CustomerRepository customerRepo = new CustomerRepository();
+    private final CustomerRepository customerRepo;
+
+    public CustomerService() {
+        this(new CustomerRepository());
+    }
+
+    public CustomerService(CustomerRepository customerRepo) {
+        this.customerRepo = customerRepo;
+    }
 
     public Customer login(String username, String password) {
         try {

@@ -11,7 +11,15 @@ import org.cinekinal.system.repository.CashClosingRepository;
 
 public class CashClosingService {
 
-    private final CashClosingRepository closingRepo = new CashClosingRepository();
+    private final CashClosingRepository closingRepo;
+
+    public CashClosingService() {
+        this(new CashClosingRepository());
+    }
+
+    public CashClosingService(CashClosingRepository closingRepo) {
+        this.closingRepo = closingRepo;
+    }
 
     public CashClosingRepository.DailyTicketsSummary getDailyTicketsSummary(Date date) {
         try {

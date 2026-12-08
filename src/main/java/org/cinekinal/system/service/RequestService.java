@@ -9,8 +9,17 @@ import org.cinekinal.system.repository.RequestRepository;
 
 public class RequestService {
 
-    private final PermissionService permissionService = new PermissionService();
-    private final RequestRepository requestRepo = new RequestRepository();
+    private final PermissionService permissionService;
+    private final RequestRepository requestRepo;
+
+    public RequestService() {
+        this(new PermissionService(), new RequestRepository());
+    }
+
+    public RequestService(PermissionService permissionService, RequestRepository requestRepo) {
+        this.permissionService = permissionService;
+        this.requestRepo = requestRepo;
+    }
 
     public AttemptResult attempt(Employee employee, Action action, String reason, Runnable directAction) {
         if (!permissionService.canView(employee, action)) {
