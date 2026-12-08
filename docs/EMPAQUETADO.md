@@ -4,9 +4,9 @@ Este documento describe cómo generar los tres artefactos de distribución:
 
 | Artefacto | Ruta | Tamaño aprox. |
 |---|---|---|
-| Fat JAR ejecutable | `target/aplicacion-cine-solitario-gb2026256-1.0.0.jar` | 16 MB |
+| Fat JAR ejecutable | `target/aplicacion-cine-solitario-gb2026256-1.0.1.jar` | 16 MB |
 | App-image con `.exe` | `target/dist/app-image/CineKinal/CineKinal.exe` | 164 MB (incluye runtime) |
-| Instalador MSI | `target/dist-msi/CineKinal-1.0.0.msi` | 68 MB |
+| Instalador MSI | `target/dist-msi/CineKinal-1.0.1.msi` | 68 MB |
 
 ---
 
@@ -56,12 +56,13 @@ El `maven-shade-plugin` produce el uber-JAR e incluye las librerías nativas de 
 jpackage `
   --type app-image `
   --name "CineKinal" `
-  --app-version "1.0.0" `
+  --app-version "1.0.1" `
   --vendor "Gustavo Barillas" `
   --description "Sistema de Administracion Cinematografica" `
   --input "target/package-input" `
-  --main-jar "aplicacion-cine-solitario-gb2026256-1.0.0.jar" `
+  --main-jar "aplicacion-cine-solitario-gb2026256-1.0.1.jar" `
   --main-class "org.cinekinal.system.Launcher" `
+  --icon "scripts/cine_kinal_logo.ico" `
   --dest "target/dist/app-image"
 ```
 
@@ -73,12 +74,13 @@ $env:Path = "C:\Program Files (x86)\WiX Toolset v3.14\bin;$env:Path"
 jpackage `
   --type msi `
   --name "CineKinal" `
-  --app-version "1.0.0" `
+  --app-version "1.0.1" `
   --vendor "Gustavo Barillas" `
   --description "Sistema de Administracion Cinematografica" `
   --input "target/package-input" `
-  --main-jar "aplicacion-cine-solitario-gb2026256-1.0.0.jar" `
+  --main-jar "aplicacion-cine-solitario-gb2026256-1.0.1.jar" `
   --main-class "org.cinekinal.system.Launcher" `
+  --icon "scripts/cine_kinal_logo.ico" `
   --dest "target/dist-msi" `
   --win-menu `
   --win-shortcut `
@@ -87,7 +89,52 @@ jpackage `
 
 ---
 
-## 4. Clase `Launcher` (detalle técnico)
+## 4. Icono de la aplicación
+
+El ejecutable y el instalador llevan el logo de Cine Kinal en lugar del icono genérico de Java.
+
+| Recurso | Ruta | Propósito |
+|---|---|---|
+| Logo fuente | `src/main/resources/org/cinekinal/system/resources/imagenes/eva/cine_kinal_logo.png` | Imagen original (456×547) |
+| Generador | `scripts/make_icon.py` | Convierte el PNG en un ICO cuadrado y multi-resolución |
+| Icono final | `scripts/cine_kinal_logo.ico` | Resoluciones 16, 24, 32, 48, 64, 128 y 256 px |
+
+### Generar el icono
+
+Requiere Pillow:
+
+```powershell
+python -m pip install pillow
+python scripts/make_icon.py
+```
+
+El script centra el logo vertical en un lienzo cuadrado transparente (para que no se deforme) y guarda el `.ico` con todas las resoluciones.
+
+### Aplicarlo con jpackage
+
+Los comandos de app-image y MSI reciben:
+
+```powershell
+--icon "scripts/cine_kinal_logo.ico"
+```
+
+`jpackage` incrusta el icono en `CineKinal.exe` y lo usa en los accesos directos y en Agregar o quitar programas.
+
+### Verificar el icono
+
+```powershell
+Add-Type -AssemblyName System.Drawing
+$exe = (Resolve-Path "target/dist/app-image/CineKinal/CineKinal.exe").Path
+$icon = [System.Drawing.Icon]::ExtractAssociatedIcon($exe)
+$icon.ToBitmap().Save("icono-extraido.png", [System.Drawing.Imaging.ImageFormat]::Png)
+$icon.Dispose()
+```
+
+El PNG extraído debe mostrar el logo de Cine Kinal.
+
+---
+
+## 5. Clase `Launcher` (detalle técnico)
 
 El JAR ejecutable **no** usa `ClasePrincipal` como clase principal, sino `org.cinekinal.system.Launcher`:
 
@@ -111,17 +158,17 @@ La advertencia `Unsupported JavaFX configuration: classes were loaded from 'unna
 
 ---
 
-## 5. Verificación
+## 6. Verificación
 
-### 5.1 Fat JAR
+### 6.1 Fat JAR
 
 ```powershell
-java -jar target/aplicacion-cine-solitario-gb2026256-1.0.0.jar
+java -jar target/aplicacion-cine-solitario-gb2026256-1.0.1.jar
 ```
 
 Debe abrir la pantalla de login.
 
-### 5.2 App-image
+### 6.2 App-image
 
 ```powershell
 Start-Process "target/dist/app-image/CineKinal/CineKinal.exe"
@@ -136,17 +183,17 @@ if ($p.HasExited) { throw "La app se cerro inesperadamente" }
 Stop-Process -Id $p.Id -Force
 ```
 
-### 5.3 MSI
+### 6.3 MSI
 
 ```powershell
-Start-Process "target/dist-msi/CineKinal-1.0.0.msi"
+Start-Process "target/dist-msi/CineKinal-1.0.1.msi"
 ```
 
 El instalador solicita la carpeta destino y crea accesos directos en el menú de inicio y en el escritorio.
 
 ---
 
-## 6. Notas
+## 7. Notas
 
 - La base de datos **no** se incluye en el instalador: debe existir MySQL local y haberse ejecutado `database/cine_db_completo.sql`.
 - La configuración se puede ajustar con variables de entorno (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`) sin recompilar.

@@ -127,7 +127,7 @@ Resultado esperado: `REGRESION OK: 14 verificaciones de integridad pasaron` y c�
 mvn clean package
 
 # Ejecutar el JAR
-java -jar target/aplicacion-cine-solitario-gb2026256-1.0.0.jar
+java -jar target/aplicacion-cine-solitario-gb2026256-1.0.1.jar
 ```
 
 El instalador `.exe` / MSI se genera con `jpackage` (ver `docs/EMPAQUETADO.md`).
@@ -137,7 +137,7 @@ El instalador `.exe` / MSI se genera con `jpackage` (ver `docs/EMPAQUETADO.md`).
 ## Estructura del proyecto
 
 ```
-aplicacion-cine-solitario-gb2026256/
+Aplicacion-Cine-Kinal-GusBari2026256/
 ├── database/                  # Scripts SQL (DDL, datos, procedimientos, regresión)
 ├── docs/                      # Documentación técnica
 ├── src/

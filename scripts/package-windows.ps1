@@ -15,12 +15,13 @@ $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $ProjectRoot
 
-$Version = "1.0.0"
+$Version = "1.0.1"
 $AppName = "CineKinal"
 $Vendor = "Gustavo Barillas"
 $MainJar = "aplicacion-cine-solitario-gb2026256-$Version.jar"
 $MainClass = "org.cinekinal.system.Launcher"
 $Description = "Sistema de Administracion Cinematografica"
+$IconFile = "scripts\cine_kinal_logo.ico"
 
 Write-Host "== 1/5 Compilando y generando fat JAR ==" -ForegroundColor Cyan
 mvn -B clean package -DskipTests
@@ -63,6 +64,7 @@ Write-Host "== 4/5 Generando app-image (.exe) ==" -ForegroundColor Cyan
     --input $InputDir `
     --main-jar $MainJar `
     --main-class $MainClass `
+    --icon $IconFile `
     --dest "target\dist\app-image"
 
 Write-Host "== 5/5 Generando instalador MSI ==" -ForegroundColor Cyan
@@ -75,6 +77,7 @@ Write-Host "== 5/5 Generando instalador MSI ==" -ForegroundColor Cyan
     --input $InputDir `
     --main-jar $MainJar `
     --main-class $MainClass `
+    --icon $IconFile `
     --dest "target\dist-msi" `
     --win-menu `
     --win-shortcut `

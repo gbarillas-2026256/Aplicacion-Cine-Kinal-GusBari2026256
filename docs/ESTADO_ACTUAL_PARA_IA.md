@@ -1,7 +1,7 @@
 # Estado actual del proyecto — Cine Kinal
 
 **Fecha:** 2026-12-07  
-**Versión:** 1.0.0  
+**Versión:** 1.0.1  
 **Repositorio:** `https://github.com/gbarillas-2026256/Aplicacion-Cine-Kinal-GusBari2026256`  
 **Rama:** `main`
 
@@ -117,9 +117,9 @@ Clases de prueba:
 
 | Artefacto | Ruta | Tamaño |
 |---|---|---|
-| Fat JAR | `target/aplicacion-cine-solitario-gb2026256-1.0.0.jar` | ~16 MB |
+| Fat JAR | `target/aplicacion-cine-solitario-gb2026256-1.0.1.jar` | ~16 MB |
 | App-image `.exe` | `target/dist/app-image/CineKinal/CineKinal.exe` | ~164 MB (con runtime) |
-| Instalador MSI | `target/dist-msi/CineKinal-1.0.0.msi` | ~68 MB |
+| Instalador MSI | `target/dist-msi/CineKinal-1.0.1.msi` | ~68 MB |
 
 Prueba de humo: `CineKinal.exe` inicia y permanece activo (verificado con proceso vivo tras 10 segundos).
 
@@ -129,6 +129,7 @@ Prueba de humo: `CineKinal.exe` inicia y permanece activo (verificado con proces
 
 | Commit | Fase |
 |---|---|
+| `build: agregar icono de aplicacion al .exe y MSI con jpackage` | Fase 7 |
 | `build: empaquetar JAR, app-image (.exe) y MSI instalador con jpackage` | Fase 6 |
 | `docs: agregar README completo, estado actual y documentacion de arquitectura` | Fase 5 |
 | `feat: agregar script de regresion SQL y documentacion del esquema de BD` | Fase 4 |
