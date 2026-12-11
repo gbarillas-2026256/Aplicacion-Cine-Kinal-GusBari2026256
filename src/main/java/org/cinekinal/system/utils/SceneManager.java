@@ -33,6 +33,7 @@ public class SceneManager {
                 ((Region) root).setMaxWidth(Double.MAX_VALUE);
                 ((Region) root).setMaxHeight(Double.MAX_VALUE);
             }
+            ThemeManager.apply(root);
             Scene currentScene = mainStage.getScene();
             if (currentScene == null) {
                 if (width > 0 && height > 0) {

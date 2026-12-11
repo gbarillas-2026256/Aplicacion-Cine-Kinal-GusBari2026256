@@ -1,51 +1,424 @@
-﻿@import "cine-kinal-theme.css";
-@import "CineKinalStyles.css";
+/*
+ * LoginStyles.css
+ * =================================================================
+ * Estilos de las pantallas de acceso (Login / Registro) y del
+ * tablero principal (MainMenuView).
+ * Importa el sistema de diseno maestro de Cine Kinal.
+ * ================================================================= */
+@import "cine-kinal-theme.css";
 
-.root {
+/* =================================================================
+   PAGINA DE LOGIN / REGISTRO (split-screen)
+   ================================================================= */
+.login-page {
+    -fx-background-color: radial-gradient(center 18% 18%, radius 95%, #131C44 0%, #0A1029 45%, #04060F 100%);
+}
+
+.login-card {
+    -fx-background-color: #10162F;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: rgba(244, 153, 0, 0.20);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.62), 44, 0, 0, 20);
+}
+
+/* Panel visual izquierdo */
+.login-visual {
+    -fx-background-image: url("../resources/imagenes/posters/spiderverse_backdrop.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-radius: 20 0 0 20;
+}
+.register-visual {
+    -fx-background-image: url("../resources/imagenes/posters/interstellar_backdrop.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-radius: 20 0 0 20;
+}
+.login-visual-overlay {
+    -fx-background-color: linear-gradient(to top, rgba(7, 11, 31, 0.97) 0%, rgba(7, 11, 31, 0.55) 46%, rgba(7, 11, 31, 0.18) 100%);
+    -fx-background-radius: 20 0 0 20;
+}
+.register-visual-overlay {
+    -fx-background-color: linear-gradient(to top, rgba(7, 11, 31, 0.97) 0%, rgba(7, 11, 31, 0.78) 42%, rgba(7, 11, 31, 0.48) 100%);
+    -fx-background-radius: 20 0 0 20;
+}
+.login-brand-chip {
+    -fx-background-color: rgba(7, 11, 31, 0.62);
+    -fx-background-radius: 24;
+    -fx-border-color: rgba(244, 153, 0, 0.35);
+    -fx-border-radius: 24;
+    -fx-border-width: 1;
+    -fx-padding: 7 14;
+}
+.login-brand-name {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.login-brand-sub {
+    -fx-text-fill: #FFB84D;
+    -fx-font-size: 8.5px;
+    -fx-font-weight: bold;
+}
+.login-hero-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 33px;
+    -fx-font-weight: bold;
+}
+.login-hero-subtitle {
+    -fx-text-fill: rgba(226, 232, 240, 0.82);
+    -fx-font-size: 12.5px;
+    -fx-line-spacing: 3px;
+}
+.login-hero-rule {
+    -fx-background-color: linear-gradient(to right, #F49900, rgba(244, 153, 0, 0));
+    -fx-min-height: 3;
+    -fx-max-height: 3;
+    -fx-max-width: 96;
+}
+.login-feature {
+    -fx-text-fill: rgba(226, 232, 240, 0.88);
+    -fx-font-size: 11.5px;
+}
+
+/* Panel de formulario derecho (blanco) */
+.login-form-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 0 20 20 0;
+}
+.login-form-title {
+    -fx-text-fill: #1A1A2E;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+.login-form-subtitle {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11.5px;
+}
+.login-form-label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+.login-field {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #1A1A2E;
+    -fx-prompt-text-fill: #94A3B8;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1.2;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-padding: 11 14;
+    -fx-font-size: 13px;
+}
+.login-field:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #F49900;
+    -fx-effect: dropshadow(gaussian, rgba(244, 153, 0, 0.22), 10, 0, 0, 0);
+}
+.login-divider {
+    -fx-background-color: #E2E8F0;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+.login-footer {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 10px;
+}
+.login-badge {
+    -fx-background-color: rgba(244, 153, 0, 0.12);
+    -fx-text-fill: #B45309;
+    -fx-font-size: 9.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 14;
+    -fx-padding: 4 10;
+}
+
+/* =================================================================
+   DASHBOARD (MainMenuView)
+   ================================================================= */
+.dash-root {
     -fx-background-color: -kinal-navy-deep;
 }
 
-.panel-formulario {
-    -fx-background-color: -kinal-navy;
+/* Sidebar */
+.dash-sidebar {
+    -fx-background-color: linear-gradient(to bottom, #0B1026 0%, #070B1F 65%, #05081A 100%);
+    -fx-border-color: #1B2344;
+    -fx-border-width: 0 1 0 0;
 }
-
-.avatar-login {
-    -fx-effect: dropshadow(gaussian, -kinal-blue-glow, 18, 0, 0, 0);
+.sidebar-brand {
+    -fx-padding: 22 18 16 18;
 }
-
-.link-register {
-    -fx-text-fill: -kinal-muted;
-    -fx-font-size: 11.5px;
+.sidebar-brand-name {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+.sidebar-brand-sub {
+    -fx-text-fill: #F49900;
+    -fx-font-size: 8.5px;
+    -fx-font-weight: bold;
+}
+.sidebar-section-title {
+    -fx-text-fill: #5F6C96;
+    -fx-font-size: 9.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 18 4 18;
+}
+.sidebar-divider {
+    -fx-background-color: #1B2344;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+.sidebar-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
     -fx-border-color: transparent;
 }
-.link-register:hover {
-    -fx-text-fill: -kinal-blue;
+.sidebar-scroll > .viewport {
+    -fx-background-color: transparent;
 }
-.link-register:visited {
-    -fx-text-fill: -kinal-muted;
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #C3CBE8;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 14;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 0 3;
+    -fx-cursor: hand;
 }
-
-/* ---------- Panel decorativo ----------
-   Antes era un degradado rojo/naranja/morado estilo Evangelion. Ahora
-   es un degradado navy -> azul electrico, el mismo lenguaje futurista
-   pero con la paleta real de Fundacion Kinal. */
-
-.panel-decorativo {
-    -fx-background-color: linear-gradient(to bottom right, -kinal-navy-deep, -kinal-navy 45%, -kinal-blue-deep 100%);
-    -fx-border-color: -kinal-blue;
-    -fx-border-width: 0 0 0 2;
+.sidebar-btn:hover {
+    -fx-background-color: rgba(244, 153, 0, 0.10);
+    -fx-text-fill: #FFC46B;
 }
-
-.panel-decorativo-titulo {
-    -fx-text-fill: -kinal-ink;
-    -fx-font-size: 15px;
+.sidebar-btn:focused {
+    -fx-background-color: rgba(244, 153, 0, 0.10);
+}
+.sidebar-btn-active {
+    -fx-background-color: linear-gradient(to right, rgba(244, 153, 0, 0.20), rgba(244, 153, 0, 0.05));
+    -fx-border-color: #F49900;
+    -fx-border-width: 0 0 0 3;
+    -fx-text-fill: #FFC46B;
+}
+.sidebar-user-chip {
+    -fx-background-color: rgba(255, 255, 255, 0.04);
+    -fx-background-radius: 10;
+    -fx-border-color: #1B2344;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 10 12;
+}
+.sidebar-user-name {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-letter-spacing: 0.6px;
+}
+.sidebar-user-role {
+    -fx-text-fill: #93A0C7;
+    -fx-font-size: 9.5px;
+}
+.sidebar-avatar {
+    -fx-background-color: linear-gradient(to bottom right, #FFB84D, #F49900);
+    -fx-background-radius: 18;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-max-width: 36;
+    -fx-max-height: 36;
+    -fx-alignment: CENTER;
+    -fx-text-fill: #1A1A2E;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
 }
 
-.panel-decorativo-texto {
-    -fx-text-fill: rgba(234,240,255,0.75);
-    -fx-font-size: 11px;
-    -fx-text-alignment: center;
-    -fx-line-spacing: 2px;
+/* Header del tablero */
+.dash-header {
+    -fx-background-color: rgba(10, 15, 36, 0.92);
+    -fx-border-color: transparent transparent #1B2344 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.dash-header-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+.dash-header-date {
+    -fx-text-fill: #93A0C7;
+    -fx-font-size: 10.5px;
+}
+.dash-header-user {
+    -fx-text-fill: #FFC46B;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+.dash-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Banner principal */
+.dash-banner {
+    -fx-background-radius: 16;
+}
+.banner-image {
+    -fx-background-image: url("../resources/imagenes/cinema_banner_wide.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: bottom;
+    -fx-background-radius: 16;
+}
+.banner-overlay {
+    -fx-background-color: linear-gradient(to right, rgba(7, 11, 31, 0.97) 0%, rgba(7, 11, 31, 0.74) 44%, rgba(7, 11, 31, 0.10) 100%);
+    -fx-background-radius: 16;
+}
+.banner-kicker {
+    -fx-text-fill: #FFB84D;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+.banner-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+.banner-subtitle {
+    -fx-text-fill: rgba(226, 232, 240, 0.80);
+    -fx-font-size: 12px;
+}
+.banner-badge {
+    -fx-background-color: rgba(244, 153, 0, 0.16);
+    -fx-border-color: rgba(244, 153, 0, 0.45);
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-border-width: 1;
+    -fx-padding: 5 12;
+    -fx-text-fill: #FFC46B;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+/* Tarjetas KPI */
+.kpi-card {
+    -fx-background-color: linear-gradient(to bottom right, #141C3F, #0D1330);
+    -fx-border-color: #263159;
+    -fx-border-width: 1;
+    -fx-border-radius: 13;
+    -fx-background-radius: 13;
+    -fx-padding: 15;
+}
+.kpi-card:hover {
+    -fx-border-color: rgba(244, 153, 0, 0.5);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 18, 0, 0, 6);
+}
+.kpi-value {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+}
+.kpi-label {
+    -fx-text-fill: #8C99C2;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+.kpi-trend {
+    -fx-text-fill: #6EE7B7;
+    -fx-font-size: 9.5px;
+}
+
+/* Tarjetas de contenido (definidas en cine-kinal-theme.css) */
+
+/* Mini tarjetas de cartelera destacada */
+.featured-card {
+    -fx-background-color: #0C1229;
+    -fx-border-color: #263159;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+    -fx-cursor: hand;
+}
+.featured-card:hover {
+    -fx-border-color: rgba(244, 153, 0, 0.55);
+    -fx-background-color: #121A38;
+}
+.featured-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+}
+.featured-meta {
+    -fx-text-fill: #93A0C7;
+    -fx-font-size: 9.5px;
+}
+.featured-time {
+    -fx-text-fill: #FFC46B;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+.featured-poster {
+    -fx-background-color: #070B1F;
+    -fx-background-radius: 8;
+}
+
+/* Accesos rapidos y boton flotante */
+.quick-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.03);
+    -fx-border-color: #263159;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 11 14;
+    -fx-text-fill: #DCE3F7;
+    -fx-font-size: 11.5px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+.quick-btn:hover {
+    -fx-background-color: rgba(244, 153, 0, 0.12);
+    -fx-text-fill: #FFC46B;
+    -fx-border-color: rgba(244, 153, 0, 0.5);
+}
+.gear-btn {
+    -fx-background-color: linear-gradient(to bottom right, #1C2550, #121938);
+    -fx-text-fill: #FFB84D;
+    -fx-font-size: 19px;
+    -fx-min-width: 50;
+    -fx-min-height: 50;
+    -fx-max-width: 50;
+    -fx-max-height: 50;
+    -fx-background-radius: 25;
+    -fx-border-color: rgba(244, 153, 0, 0.55);
+    -fx-border-width: 1.4;
+    -fx-border-radius: 25;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 18, 0, 0, 6);
+}
+.gear-btn:hover {
+    -fx-background-color: linear-gradient(to bottom right, #FFB84D, #F49900);
+    -fx-text-fill: #1A1A2E;
+}
+
+/* Replica de iconos KPI al final para garantizar su aplicacion */
+
+/* Scrollbar discreto del sidebar */
+.dash-sidebar .scroll-bar:vertical {
+    -fx-pref-width: 8;
+    -fx-background-color: transparent;
+}
+.dash-sidebar .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+.dash-sidebar .scroll-bar:vertical .thumb {
+    -fx-background-color: #2A3760;
+    -fx-background-radius: 4;
+}
+.dash-sidebar .scroll-bar .increment-button,
+.dash-sidebar .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
 }

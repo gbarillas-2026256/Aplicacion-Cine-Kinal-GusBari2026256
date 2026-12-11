@@ -1,7 +1,5 @@
 package org.cinekinal.system.controller;
 
-import java.io.InputStream;
-import java.net.HttpURLConnection;
 import java.net.URL;
 import java.sql.Date;
 import java.time.LocalDate;
@@ -14,8 +12,6 @@ import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
-import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
@@ -35,6 +31,7 @@ import javafx.scene.Parent;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import org.cinekinal.system.model.Customer;
@@ -47,11 +44,11 @@ import org.cinekinal.system.repository.ShowtimeRepository;
 import org.cinekinal.system.repository.TicketRepository;
 import org.cinekinal.system.service.TicketService;
 import org.cinekinal.system.utils.AlertInformation;
+import org.cinekinal.system.utils.PosterLoader;
 import org.cinekinal.system.utils.QRCodeGenerator;
 import org.cinekinal.system.utils.Session;
 import org.cinekinal.system.utils.TrailerPlayer;
 import org.cinekinal.system.utils.ViewFactory;
-import java.net.URI;
 
 public class BuyTicketController implements Initializable {
 
@@ -59,7 +56,7 @@ public class BuyTicketController implements Initializable {
     @FXML
     private TextField txtSearchMovie;
     @FXML
-    private VBox movieCardsContainer;
+    private FlowPane movieCardsContainer;
 
     @FXML
     private GridPane gridSeats;
@@ -124,6 +121,7 @@ public class BuyTicketController implements Initializable {
     private final AlertInformation alertInfo = new AlertInformation();
 
     private final Map<String, Button> seatButtons = new HashMap<>();
+    private final Map<String, MovieCardController> cardControllers = new HashMap<>();
     private Showtime selectedShowtime;
     private Seat selectedSeat;
     private List<Showtime> currentBillboards = new ArrayList<>();
@@ -147,15 +145,33 @@ public class BuyTicketController implements Initializable {
             return;
         }
         this.selectedShowtime = showtime;
+        markSelectedCard(showtime.getMovieId());
         displayMovieDetails(showtime);
         loadSeatMap(showtime);
         showDetailsPanel();
     }
 
+    private void markSelectedCard(String movieId) {
+        for (Map.Entry<String, MovieCardController> entry : cardControllers.entrySet()) {
+            entry.getValue().setSelected(entry.getKey().equals(movieId));
+        }
+    }
+
     private void loadBillboard(List<Showtime> showtimes) {
         currentBillboards = showtimes;
         movieCardsContainer.getChildren().clear();
+        cardControllers.clear();
         if (showtimes == null || showtimes.isEmpty()) {
+            VBox emptyState = new VBox(6);
+            emptyState.setPadding(new Insets(28));
+            emptyState.setMaxWidth(460);
+            Label emptyTitle = new Label("Sin funciones para esta fecha");
+            emptyTitle.getStyleClass().add("empty-state-title");
+            Label emptyText = new Label("Prueba con otro día o consulta la cartelera completa.");
+            emptyText.getStyleClass().add("empty-state-text");
+            emptyText.setWrapText(true);
+            emptyState.getChildren().addAll(emptyTitle, emptyText);
+            movieCardsContainer.getChildren().add(emptyState);
             clearMovieDetails();
             return;
         }
@@ -180,14 +196,19 @@ public class BuyTicketController implements Initializable {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/cinekinal/system/view/MovieCard.fxml"));
             MovieCardController cardController = new MovieCardController();
-            loader.setControllerFactory(type -> cardController);
+            loader.setRoot(new VBox());
+            loader.setController(cardController);
             javafx.scene.Parent cardRoot = loader.load();
             cardController.setData(showtime.getMovieId(), showtime.getMovieTitle(), showtime.getGenre(),
                     showtime.getRating(), showtime.getDurationMin(), showtime.getPosterUrl());
             cardController.setOnCardClick(movieId -> selectMovieFunction(movieId));
+            if (showtime.getMovieId() != null) {
+                cardControllers.put(showtime.getMovieId(), cardController);
+            }
             movieCardsContainer.getChildren().add(cardRoot);
         } catch (Exception e) {
-            System.err.println("Error al construir MovieCard para: " + showtime.getMovieTitle() + " -> " + e.getMessage());
+            System.err.println("Error al construir MovieCard para: " + showtime.getMovieTitle());
+            e.printStackTrace();
         }
     }
 
@@ -236,35 +257,12 @@ public class BuyTicketController implements Initializable {
             lblSynopsis.setText("Sin sinopsis registrada para esta película.");
         }
 
-        loadPosterAsync(showtime.getPosterUrl());
+        loadPosterAsync(showtime.getPosterUrl(), showtime.getMovieTitle());
         btnTrailer.setDisable(showtime.getTrailerUrl() == null || showtime.getTrailerUrl().isBlank());
     }
 
-    private void loadPosterAsync(String urlStr) {
-        if (urlStr == null || urlStr.isBlank()) {
-            imgPoster.setImage(null);
-            return;
-        }
-        CompletableFuture.supplyAsync(() -> {
-            try {
-                if (urlStr.startsWith("http://") || urlStr.startsWith("https://")) {
-                    URL url = URI.create(urlStr).toURL();
-                    HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)");
-                    conn.setConnectTimeout(4000);
-                    conn.setReadTimeout(5000);
-                    if (conn.getResponseCode() == 200) {
-                        try (InputStream in = conn.getInputStream()) {
-                            return new Image(in);
-                        }
-                    }
-                } else {
-                    return new Image(urlStr);
-                }
-            } catch (Exception ignored) {
-            }
-            return null;
-        }).thenAccept(image -> Platform.runLater(() -> imgPoster.setImage(image)));
+    private void loadPosterAsync(String urlStr, String movieTitle) {
+        PosterLoader.load(imgPoster, urlStr, movieTitle);
     }
 
     private void clearMovieDetails() {
@@ -331,26 +329,41 @@ public class BuyTicketController implements Initializable {
 
     @FXML
     public void onFilterToday(MouseEvent event) {
+        setActiveFilter(btnToday);
         Date today = Date.valueOf(LocalDate.now());
         loadBillboard(showtimeRepo.getBillboardByDate(today));
     }
 
     @FXML
     public void onFilterTomorrow(MouseEvent event) {
+        setActiveFilter(btnTomorrow);
         Date tomorrow = Date.valueOf(LocalDate.now().plusDays(1));
         loadBillboard(showtimeRepo.getBillboardByDate(tomorrow));
     }
 
     @FXML
     public void onFilterAll(MouseEvent event) {
+        setActiveFilter(btnAll);
         loadBillboard(showtimeRepo.getBillboard());
     }
 
     @FXML
     public void onDateChanged(ActionEvent event) {
         if (dpDate.getValue() != null) {
+            setActiveFilter(null);
             Date date = Date.valueOf(dpDate.getValue());
             loadBillboard(showtimeRepo.getBillboardByDate(date));
+        }
+    }
+
+    private void setActiveFilter(Button active) {
+        Button[] filters = {btnToday, btnTomorrow, btnAll};
+        for (Button filter : filters) {
+            if (filter == null) {
+                continue;
+            }
+            filter.getStyleClass().removeAll("filter-pill", "filter-pill-active");
+            filter.getStyleClass().add(filter == active ? "filter-pill-active" : "filter-pill");
         }
     }
 
@@ -422,11 +435,11 @@ public class BuyTicketController implements Initializable {
         Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
         confirmation.setTitle("CONFIRMAR COMPRA DE BOLETO");
         confirmation.setHeaderText("¿Confirmas la compra de este boleto?");
-        confirmation.setContentText("🎬 Película: " + showtime.getMovieTitle()
-                + "\n🏛️ Sala: " + showtime.getTheaterName() + " (" + showtime.getTheaterType() + ")"
-                + "\n📅 Horario: " + showtime.getDate() + " " + showtime.getTime()
-                + "\n🪑 Asiento: " + seat.getShortLabel()
-                + "\n💰 Total a pagar: Q" + showtime.getBasePrice());
+        confirmation.setContentText("Película: " + showtime.getMovieTitle()
+                + "\nSala: " + showtime.getTheaterName() + " (" + showtime.getTheaterType() + ")"
+                + "\nHorario: " + showtime.getDate() + " " + showtime.getTime()
+                + "\nAsiento: " + seat.getShortLabel()
+                + "\nTotal a pagar: Q" + showtime.getBasePrice());
         Optional<ButtonType> response = confirmation.showAndWait();
         return response.isPresent() && response.get() == ButtonType.OK;
     }
@@ -525,11 +538,11 @@ public class BuyTicketController implements Initializable {
         panelTicket.setManaged(true);
 
         imgQR.setImage(qrImage);
-        lblTicketMovie.setText("🎬 " + showtime.getMovieTitle());
-        lblTicketTheaterSchedule.setText("🏛️ " + showtime.getTheaterName() + " (" + showtime.getTheaterType() + ") · " + showtime.getDate() + " " + showtime.getTime());
-        lblTicketSeat.setText("🪑 Asiento: " + seat.getShortLabel());
-        lblTicketCustomer.setText("👤 Cliente: " + customerName);
-        lblTicketPayment.setText("💳 Total Pagado: Q" + showtime.getBasePrice() + " (Tarjeta **** " + card.last4Digits() + ")");
+        lblTicketMovie.setText(showtime.getMovieTitle());
+        lblTicketTheaterSchedule.setText(showtime.getTheaterName() + " (" + showtime.getTheaterType() + ") · " + showtime.getDate() + " " + showtime.getTime());
+        lblTicketSeat.setText("Asiento: " + seat.getShortLabel());
+        lblTicketCustomer.setText("Cliente: " + customerName);
+        lblTicketPayment.setText("Total pagado: Q" + showtime.getBasePrice() + " (Tarjeta **** " + card.last4Digits() + ")");
         lblTicketId.setText("UUID / Código de Entrada: " + ticketId);
     }
 

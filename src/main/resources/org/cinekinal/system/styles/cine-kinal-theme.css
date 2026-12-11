@@ -1,352 +1,648 @@
-﻿/*
+/*
  * cine-kinal-theme.css
- * -----------------------------------------------------------------
- * Tokens de identidad visual UNIFICADOS para Cine Kinal.
- * Todas las pantallas deben importar este archivo en lugar de
- * redeclarar los colores.
+ * =================================================================
+ * Sistema de diseno maestro de Cine Kinal (JavaFX 21).
  *
- * Paleta extraida del escudo de Fundacion Kinal (kinal.org.gt):
- *   - Navy profundo   -> fondo principal de toda la app.
- *   - Azul electrico  -> acento futurista, focos, bordes activos.
- *   - Naranja         -> accion principal ("Comprar", "Guardar").
- *   - Oro/oliva       -> titulos y encabezados.
- *   - Rojo            -> acciones destructivas / asientos ocupados.
- *   - Verde           -> asientos libres / estados positivos.
- * -----------------------------------------------------------------
- */
+ * Paleta oficial:
+ *   Navy profundo   #070B1F   fondos, sidebar, headers
+ *   Navy superficie #0E1430   tarjetas y paneles
+ *   Navy elevado    #151D3F   tarjetas y campos
+ *   Oro Kinal       #F49900   accion principal, acentos, focos
+ *   Oro suave       #B8A839   acento secundario
+ *   Blanco          #FFFFFF   superficies claras / texto
+ *   Fondo claro     #F0F2F5   tema claro
+ *   Texto primario  #1A1A2E
+ *   Texto secundario#64748B
+ *   Exito           #15803D
+ *   Peligro         #B91C1C
+ *   Advertencia     #B45309
+ *
+ * Este archivo se importa desde LoginStyles.css y
+ * ManageUsersStyles.css. No redeclarar tokens en otras hojas.
+ * ================================================================= */
 
 .root {
-    /* Colores base */
-    -kinal-navy-deep:   #070B1F;
-    -kinal-navy:        #10173A;
-    -kinal-navy-light:  #1B2350;
-    -kinal-line:        #2A3568;
+    /* Superficies */
+    -kinal-navy-deep:     #070B1F;
+    -kinal-navy:          #0E1430;
+    -kinal-navy-light:    #151D3F;
+    -kinal-navy-elevated: #1C2550;
+    -kinal-line:          #263159;
+    -kinal-line-soft:     rgba(148, 163, 208, 0.16);
 
-    -kinal-blue:        #2F6BDB;
-    -kinal-blue-deep:   #1E4FAE;
-    -kinal-blue-glow:   rgba(47,107,219,0.45);
+    /* Acento azul (compatibilidad con vistas administrativas) */
+    -kinal-blue:          #3B82F6;
+    -kinal-blue-deep:     #1D4ED8;
+    -kinal-blue-glow:     rgba(59, 130, 246, 0.35);
 
-    -kinal-orange:      #F49900;
-    -kinal-orange-deep: #C97A00;
-    -kinal-orange-glow: rgba(244,153,0,0.45);
+    /* Oro Kinal */
+    -kinal-orange:        #F49900;
+    -kinal-orange-deep:   #C97A00;
+    -kinal-orange-soft:   #FFB84D;
+    -kinal-orange-glow:   rgba(244, 153, 0, 0.40);
+    -kinal-gold:          #F49900;
+    -kinal-gold-soft:     #B8A839;
+    -kinal-gold-deep:     #8C8025;
 
-    -kinal-gold:        #B8A839;
-    -kinal-gold-deep:   #8C8025;
+    /* Estados */
+    -kinal-green:         #34D399;
+    -kinal-green-deep:    #15803D;
+    -kinal-red:           #E5484D;
+    -kinal-red-deep:      #B91C1C;
+    -kinal-warning:       #B45309;
+    -kinal-cyan:          #4FD8EA;
+    -kinal-cyan-deep:     #12777F;
 
-    -kinal-green:       #34D399;
-    -kinal-green-deep:  #0F9D66;
+    /* Texto */
+    -kinal-ink:           #F4F6FF;
+    -kinal-muted:         #93A0C7;
+    -kinal-text-dark:     #1A1A2E;
+    -kinal-text-soft:     #64748B;
+    -kinal-light-bg:      #F0F2F5;
+    -kinal-light-line:    #E2E8F0;
 
-    -kinal-red:         #E5484D;
-    -kinal-red-deep:    #9C1D22;
-
-    -kinal-cyan:        #4FD8EA;
-    -kinal-cyan-deep:   #12777F;
-
-    -kinal-ink:         #EAF0FF;
-    -kinal-muted:       #8C96C2;
-
-    /* Tipografia */
     -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-
-    /* Fondos por defecto */
     -fx-background-color: -kinal-navy-deep;
 }
 
 /* =================================================================
-   COMPONENTES BASE (reutilizables en cualquier vista)
+   TIPOGRAFIA
    ================================================================= */
-
-/* Franja superior de marca */
-.eva-hazard-strip {
-    -fx-background-color: linear-gradient(to right, -kinal-blue-deep, -kinal-blue, -kinal-orange);
-}
-
-/* Tipografia */
 .eva-title {
     -fx-text-fill: -kinal-ink;
-    -fx-font-weight: bold;
     -fx-font-size: 26px;
-    -fx-letter-spacing: 1px;
+    -fx-font-weight: bold;
 }
 .eva-subtitle {
     -fx-text-fill: -kinal-muted;
     -fx-font-size: 11.5px;
-    -fx-letter-spacing: 0.5px;
 }
 .eva-label {
-    -fx-text-fill: -kinal-gold;
+    -fx-text-fill: -kinal-orange;
     -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-letter-spacing: 1.2px;
+}
+.screen-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+.screen-subtitle {
+    -fx-text-fill: -kinal-muted;
+    -fx-font-size: 11.5px;
+}
+.section-kicker {
+    -fx-text-fill: -kinal-orange-soft;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
 }
 
-/* Campo de texto */
+/* =================================================================
+   FRANJA DE MARCA
+   ================================================================= */
+.eva-hazard-strip {
+    -fx-background-color: linear-gradient(to right, -kinal-orange-deep, -kinal-orange, -kinal-orange-soft);
+}
+
+/* =================================================================
+   CAMPOS DE TEXTO (superficies oscuras)
+   ================================================================= */
 .eva-field {
     -fx-background-color: -kinal-navy-deep;
     -fx-text-fill: -kinal-ink;
-    -fx-prompt-text-fill: -kinal-muted;
+    -fx-prompt-text-fill: #6E7AA3;
     -fx-border-color: -kinal-line;
-    -fx-border-width: 1.4;
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
-    -fx-padding: 10 12;
+    -fx-border-width: 1.2;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 10 13;
     -fx-font-size: 13px;
 }
 .eva-field:focused {
-    -fx-border-color: -kinal-blue;
-    -fx-effect: dropshadow(gaussian, -kinal-blue-glow, 12, 0, 0, 0);
+    -fx-border-color: -kinal-orange;
+    -fx-effect: dropshadow(gaussian, -kinal-orange-glow, 12, 0, 0, 0);
 }
-
-/* Boton primario naranja (accion principal) */
-.eva-button-primary {
-    -fx-background-color: -kinal-orange;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-font-size: 13.5px;
-    -fx-letter-spacing: 0.8px;
-    -fx-background-radius: 6;
-    -fx-padding: 11 22;
-    -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, -kinal-orange-glow, 14, 0, 0, 4);
+.text-field, .password-field, .text-area {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
-.eva-button-primary:hover {
-    -fx-background-color: derive(-kinal-orange, 12%);
-}
-.eva-button-primary:pressed {
-    -fx-background-color: -kinal-orange-deep;
-    -fx-effect: none;
-}
-
-/* Boton fantasma azul (accion secundaria) */
-.eva-button-ghost {
-    -fx-background-color: transparent;
-    -fx-text-fill: -kinal-blue;
-    -fx-font-size: 11.5px;
-    -fx-font-weight: bold;
-    -fx-letter-spacing: 0.6px;
-    -fx-border-color: -kinal-blue;
-    -fx-border-width: 1.4;
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
-    -fx-padding: 9 20;
-    -fx-cursor: hand;
-}
-.eva-button-ghost:hover {
-    -fx-background-color: -kinal-blue;
-    -fx-text-fill: white;
-}
-
-/* Boton peligro rojo (accion destructiva) */
-.eva-button-danger {
-    -fx-background-color: transparent;
-    -fx-text-fill: -kinal-red;
-    -fx-font-size: 11.5px;
-    -fx-font-weight: bold;
-    -fx-letter-spacing: 0.6px;
-    -fx-border-color: -kinal-red;
-    -fx-border-width: 1.4;
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
-    -fx-padding: 9 20;
-    -fx-cursor: hand;
-}
-.eva-button-danger:hover {
-    -fx-background-color: -kinal-red;
-    -fx-text-fill: white;
-}
-
-/* Boton volver */
-.boton-volver {
-    -fx-background-color: transparent;
+.text-area {
+    -fx-background-color: -kinal-navy-deep;
     -fx-text-fill: -kinal-ink;
     -fx-border-color: -kinal-line;
     -fx-border-width: 1.2;
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+.text-area .content {
+    -fx-background-color: transparent;
+}
+
+/* DatePicker */
+.date-picker.eva-field {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1.2;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+.date-picker.eva-field > .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: -kinal-ink;
+    -fx-prompt-text-fill: #6E7AA3;
+    -fx-padding: 8 10;
+}
+.date-picker.eva-field .arrow-button {
+    -fx-background-color: transparent;
+}
+.date-picker.eva-field .arrow-button .arrow {
+    -fx-background-color: -kinal-orange;
+}
+.date-picker-popup {
+    -fx-background-color: -kinal-navy-light;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1;
+}
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: -kinal-navy-elevated;
+}
+.date-picker-popup > .month-year-pane .label {
+    -fx-text-fill: -kinal-ink;
+}
+.date-picker-popup > * > .spinner .button .left-arrow,
+.date-picker-popup > * > .spinner .button .right-arrow {
+    -fx-background-color: -kinal-orange;
+}
+.date-picker-popup .day-cell {
+    -fx-background-color: -kinal-navy-light;
+    -fx-text-fill: -kinal-ink;
+}
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: -kinal-navy-elevated;
+}
+.date-picker-popup .day-cell.selected {
+    -fx-background-color: -kinal-orange;
+    -fx-text-fill: -kinal-navy-deep;
+}
+.date-picker-popup .day-name-cell,
+.date-picker-popup .week-number-cell {
+    -fx-text-fill: -kinal-muted;
+}
+.date-picker-popup .day-cell.other-month {
+    -fx-text-fill: #5C6689;
+}
+
+/* ComboBox */
+.combo-box.eva-field {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1.2;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 2 4;
+}
+.combo-box.eva-field > .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -kinal-ink;
+    -fx-padding: 6 8;
+}
+.combo-box.eva-field .arrow {
+    -fx-background-color: -kinal-orange;
+}
+.combo-box-popup .list-view {
+    -fx-background-color: -kinal-navy-light;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1;
+}
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: -kinal-navy-light;
+    -fx-text-fill: -kinal-ink;
+    -fx-padding: 8 10;
+}
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: -kinal-navy-elevated;
+    -fx-text-fill: -kinal-orange-soft;
+}
+.combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: rgba(244, 153, 0, 0.22);
+    -fx-text-fill: -kinal-orange-soft;
+}
+
+/* CheckBox / RadioButton */
+.check-box {
+    -fx-text-fill: -kinal-ink;
+}
+.radio-button {
+    -fx-text-fill: -kinal-ink;
+}
+.radio-button .radio {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-border-color: -kinal-line;
+}
+.radio-button:selected .radio {
+    -fx-border-color: -kinal-orange;
+}
+.radio-button:selected .dot {
+    -fx-background-color: -kinal-orange;
+}
+.check-box .box {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-border-color: -kinal-line;
+    -fx-border-radius: 4;
+}
+.check-box:selected .box {
+    -fx-background-color: -kinal-orange;
+    -fx-border-color: -kinal-orange;
+}
+.check-box:selected .mark {
+    -fx-background-color: -kinal-navy-deep;
+}
+
+/* =================================================================
+   BOTONES
+   ================================================================= */
+.btn-gold,
+.eva-button-primary {
+    -fx-background-color: linear-gradient(to bottom right, -kinal-orange-soft, -kinal-orange);
+    -fx-text-fill: -kinal-text-dark;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-padding: 11 22;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(244, 153, 0, 0.32), 16, 0, 0, 4);
+}
+.btn-gold:hover,
+.eva-button-primary:hover {
+    -fx-background-color: linear-gradient(to bottom right, #FFC46B, #FFA51F);
+    -fx-effect: dropshadow(gaussian, rgba(244, 153, 0, 0.48), 20, 0, 0, 5);
+}
+.btn-gold:pressed,
+.eva-button-primary:pressed {
+    -fx-background-color: linear-gradient(to bottom right, -kinal-orange, -kinal-orange-deep);
+    -fx-effect: none;
+}
+.btn-gold:disabled,
+.eva-button-primary:disabled {
+    -fx-opacity: 0.45;
+    -fx-effect: none;
+    -fx-cursor: default;
+}
+
+.btn-navy {
+    -fx-background-color: -kinal-navy-elevated;
+    -fx-text-fill: -kinal-ink;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1.2;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+.btn-navy:hover {
+    -fx-background-color: #243063;
+    -fx-border-color: -kinal-orange;
+    -fx-text-fill: -kinal-orange-soft;
+}
+
+.btn-outline-navy {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1A1A2E;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1.3;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+.btn-outline-navy:hover {
+    -fx-background-color: #F1F5F9;
+    -fx-border-color: #94A3B8;
+}
+
+.btn-outline-gold,
+.eva-button-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: -kinal-orange-soft;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-border-color: rgba(244, 153, 0, 0.65);
+    -fx-border-width: 1.3;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 9 18;
+    -fx-cursor: hand;
+}
+.btn-outline-gold:hover,
+.eva-button-ghost:hover {
+    -fx-background-color: linear-gradient(to bottom right, -kinal-orange-soft, -kinal-orange);
+    -fx-text-fill: -kinal-text-dark;
+    -fx-border-color: transparent;
+}
+
+.eva-button-danger {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FCA5A5;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-border-color: rgba(229, 72, 77, 0.7);
+    -fx-border-width: 1.3;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 9 18;
+    -fx-cursor: hand;
+}
+.eva-button-danger:hover {
+    -fx-background-color: -kinal-red-deep;
+    -fx-text-fill: #FFFFFF;
+}
+
+.boton-volver {
+    -fx-background-color: rgba(255, 255, 255, 0.03);
+    -fx-text-fill: #D7DEF4;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1.2;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
     -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-padding: 7 14;
+    -fx-padding: 8 14;
     -fx-cursor: hand;
 }
 .boton-volver:hover {
-    -fx-background-color: -kinal-blue;
-    -fx-text-fill: white;
-    -fx-border-color: -kinal-blue;
+    -fx-background-color: rgba(244, 153, 0, 0.14);
+    -fx-border-color: -kinal-orange;
+    -fx-text-fill: -kinal-orange-soft;
 }
 
-/* Boton logout */
 .boton-logout {
     -fx-background-color: transparent;
-    -fx-text-fill: -kinal-red;
-    -fx-border-color: -kinal-red;
-    -fx-border-width: 1.4;
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
+    -fx-text-fill: #FCA5A5;
+    -fx-border-color: rgba(229, 72, 77, 0.6);
+    -fx-border-width: 1.2;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
     -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-letter-spacing: 1px;
     -fx-padding: 8 16;
     -fx-cursor: hand;
 }
 .boton-logout:hover {
-    -fx-background-color: -kinal-red;
-    -fx-text-fill: -kinal-ink;
+    -fx-background-color: -kinal-red-deep;
+    -fx-text-fill: #FFFFFF;
 }
 
-/* Boton gestionar naranja con borde */
 .boton-gestionar {
     -fx-background-color: transparent;
-    -fx-text-fill: -kinal-orange;
-    -fx-border-color: -kinal-orange;
-    -fx-border-width: 1.4;
-    -fx-background-radius: 6;
-    -fx-border-radius: 6;
+    -fx-text-fill: -kinal-orange-soft;
+    -fx-border-color: rgba(244, 153, 0, 0.65);
+    -fx-border-width: 1.3;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
     -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-letter-spacing: 1.2px;
     -fx-padding: 9 20;
     -fx-cursor: hand;
 }
 .boton-gestionar:hover {
-    -fx-background-color: -kinal-orange;
-    -fx-text-fill: -kinal-navy-deep;
+    -fx-background-color: linear-gradient(to bottom right, -kinal-orange-soft, -kinal-orange);
+    -fx-text-fill: -kinal-text-dark;
+    -fx-border-color: transparent;
 }
 .boton-gestionar:disabled {
     -fx-opacity: 0.4;
     -fx-cursor: default;
 }
 
-/* Texto de error */
-.eva-error-text {
-    -fx-text-fill: -kinal-red;
-    -fx-font-size: 11px;
-    -fx-wrap-text: true;
+/* Filtros tipo pill (HOY / MANANA / TODAS) */
+.boton-filtro,
+.filter-pill {
+    -fx-background-color: rgba(255, 255, 255, 0.04);
+    -fx-text-fill: #C3CBE8;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 7 16;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.boton-filtro:hover,
+.filter-pill:hover {
+    -fx-border-color: rgba(244, 153, 0, 0.6);
+    -fx-text-fill: -kinal-orange-soft;
+    -fx-background-color: rgba(244, 153, 0, 0.08);
+}
+.boton-filtro-activo,
+.filter-pill-active {
+    -fx-background-color: linear-gradient(to bottom right, -kinal-orange-soft, -kinal-orange);
+    -fx-text-fill: -kinal-text-dark;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 7 16;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(244, 153, 0, 0.28), 10, 0, 0, 3);
+}
+.boton-filtro-activo:hover,
+.filter-pill-active:hover {
+    -fx-background-color: linear-gradient(to bottom right, #FFC46B, #FFA51F);
 }
 
-/* Link de registro */
-.link-register {
-    -fx-text-fill: -kinal-muted;
+/* =================================================================
+   ENLACES
+   ================================================================= */
+.link-register,
+.login-link {
+    -fx-text-fill: #B45309;
     -fx-font-size: 11.5px;
     -fx-border-color: transparent;
+    -fx-padding: 4 2;
 }
-.link-register:hover {
-    -fx-text-fill: -kinal-blue;
+.link-register:hover,
+.login-link:hover {
+    -fx-text-fill: -kinal-orange;
+    -fx-underline: true;
+}
+.link-register:visited,
+.login-link:visited {
+    -fx-text-fill: #B45309;
 }
 
-/* Tarjeta generica (formulario / tabla) */
-.tarjeta-form, .tarjeta-tabla {
+/* =================================================================
+   TARJETAS GENERICAS
+   ================================================================= */
+.tarjeta-form,
+.tarjeta-tabla,
+.tarjeta-lateral,
+.tarjeta-central,
+.content-card {
     -fx-background-color: -kinal-navy-light;
     -fx-border-color: -kinal-line;
-    -fx-border-width: 1.2;
-    -fx-background-radius: 8;
-    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
 }
 .tarjeta-titulo {
-    -fx-text-fill: -kinal-gold;
-    -fx-font-size: 12.5px;
+    -fx-text-fill: -kinal-orange;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-letter-spacing: 1.4px;
 }
-
-/* Sidebar */
-.eva-sidebar {
+.content-card-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+.content-card-sub {
+    -fx-text-fill: -kinal-muted;
+    -fx-font-size: 10.5px;
+}
+.content-card {
+    -fx-padding: 18;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+}
+.panel-formulario {
     -fx-background-color: -kinal-navy;
-    -fx-border-color: -kinal-line;
-    -fx-border-width: 0 1.4 0 0;
+}
+.dato-valor {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+.subtitulo-sala {
+    -fx-text-fill: -kinal-muted;
+    -fx-font-size: 11px;
 }
 
-/* Header */
+/* =================================================================
+   HEADER / AREA CENTRAL (pantallas administrativas)
+   ================================================================= */
 .header {
     -fx-background-color: -kinal-navy;
-    -fx-border-color: -kinal-blue;
-    -fx-border-width: 0 0 2 0;
+    -fx-border-color: transparent transparent rgba(244, 153, 0, 0.55) transparent;
+    -fx-border-width: 0 0 1.5 0;
 }
 .header-titulo {
-    -fx-text-fill: -kinal-gold;
+    -fx-text-fill: #FFFFFF;
     -fx-font-weight: bold;
     -fx-font-size: 15px;
-    -fx-letter-spacing: 1.5px;
 }
-
-/* Area central */
 .area-central {
     -fx-background-color: -kinal-navy-deep;
 }
 
-/* Panel generico (login, menu, mensajes, corte de caja). */
-.panel-formulario {
-    -fx-background-color: -kinal-navy;
-}
-
-/* Tabla historica reutilizada por cartelera/cartera/corte de caja. */
-.tabla-usuarios {
-    -fx-background-color: -kinal-navy-deep;
-    -fx-border-color: -kinal-line;
-    -fx-border-width: 1;
-}
-.tabla-usuarios .column-header-background {
-    -fx-background-color: -kinal-navy-deep;
-}
-.tabla-usuarios .column-header, .tabla-usuarios .filler {
-    -fx-background-color: -kinal-navy-light;
-    -fx-border-color: transparent -kinal-line transparent transparent;
-}
-.tabla-usuarios .column-header .label {
-    -fx-text-fill: -kinal-gold;
-    -fx-font-weight: bold;
-    -fx-font-size: 11px;
-    -fx-letter-spacing: 1px;
-}
-.tabla-usuarios .table-row-cell {
-    -fx-background-color: -kinal-navy-deep;
-    -fx-text-fill: -kinal-ink;
-    -fx-border-color: transparent transparent -kinal-line transparent;
-}
-.tabla-usuarios .table-row-cell:odd {
-    -fx-background-color: -kinal-navy;
-}
-.tabla-usuarios .table-row-cell:selected {
-    -fx-background-color: -kinal-blue-deep;
-}
-.tabla-usuarios .table-cell {
-    -fx-text-fill: -kinal-ink;
-    -fx-font-size: 12px;
-    -fx-alignment: CENTER_LEFT;
-}
-.tabla-usuarios .table-row-cell:selected .table-cell {
-    -fx-text-fill: -kinal-ink;
-}
-
-/* Panel decorativo */
-.panel-decorativo {
-    -fx-background-color: linear-gradient(to bottom right, -kinal-navy-deep, -kinal-navy 45%, -kinal-blue-deep 100%);
-    -fx-border-color: -kinal-blue;
-    -fx-border-width: 0 0 0 2;
-}
-.panel-decorativo-titulo {
-    -fx-text-fill: -kinal-ink;
-    -fx-font-size: 15px;
-    -fx-font-weight: bold;
-    -fx-letter-spacing: 0.6px;
-}
-.panel-decorativo-texto {
-    -fx-text-fill: rgba(234,240,255,0.75);
-    -fx-font-size: 11px;
-    -fx-text-alignment: center;
-    -fx-line-spacing: 2px;
-}
-
-/* Avatar de login */
-.avatar-login {
-    -fx-effect: dropshadow(gaussian, -kinal-blue-glow, 18, 0, 0, 0);
+/* =================================================================
+   SIDEBAR (compatibilidad con MainMenu y vistas previas)
+   ================================================================= */
+.eva-sidebar {
+    -fx-background-color: linear-gradient(to bottom, #0B1026 0%, #070B1F 65%, #05081A 100%);
+    -fx-border-color: #1B2344;
+    -fx-border-width: 0 1 0 0;
 }
 
 /* =================================================================
-   ASIENTOS DE SALA
+   TABLAS
+   ================================================================= */
+.tabla-usuarios,
+.tabla-generica {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+.tabla-usuarios .column-header-background,
+.tabla-generica .column-header-background {
+    -fx-background-color: -kinal-navy-light;
+}
+.tabla-usuarios .column-header,
+.tabla-usuarios .filler,
+.tabla-generica .column-header,
+.tabla-generica .filler {
+    -fx-background-color: -kinal-navy-light;
+    -fx-border-color: transparent transparent -kinal-line transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-size: 38px;
+}
+.tabla-usuarios .column-header .label,
+.tabla-generica .column-header .label {
+    -fx-text-fill: -kinal-orange;
+    -fx-font-weight: bold;
+    -fx-font-size: 10.5px;
+}
+.tabla-usuarios .table-row-cell,
+.tabla-generica .table-row-cell {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-border-color: transparent transparent -kinal-line-soft transparent;
+}
+.tabla-usuarios .table-row-cell:odd,
+.tabla-generica .table-row-cell:odd {
+    -fx-background-color: #0A1028;
+}
+.tabla-usuarios .table-row-cell:hover,
+.tabla-generica .table-row-cell:hover {
+    -fx-background-color: #131C3E;
+}
+.tabla-usuarios .table-row-cell:selected,
+.tabla-generica .table-row-cell:selected {
+    -fx-background-color: rgba(244, 153, 0, 0.18);
+}
+.tabla-usuarios .table-cell,
+.tabla-generica .table-cell {
+    -fx-text-fill: -kinal-ink;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: transparent;
+}
+.tabla-usuarios .table-row-cell:selected .table-cell,
+.tabla-generica .table-row-cell:selected .table-cell {
+    -fx-text-fill: #FFFFFF;
+}
+.table-view .placeholder .label {
+    -fx-text-fill: -kinal-muted;
+}
+
+/* Lista de funciones (taquilla) */
+.lista-funciones {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+.lista-funciones .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -kinal-ink;
+    -fx-padding: 10 12;
+    -fx-border-color: transparent transparent -kinal-line-soft transparent;
+    -fx-font-size: 12px;
+}
+.lista-funciones .list-cell:hover {
+    -fx-background-color: #131C3E;
+}
+.lista-funciones .list-cell:selected {
+    -fx-background-color: rgba(244, 153, 0, 0.2);
+    -fx-text-fill: -kinal-orange-soft;
+}
+.list-view .placeholder .label {
+    -fx-text-fill: -kinal-muted;
+}
+
+/* =================================================================
+   ASIENTOS DE SALA (verde / rojo / oro)
    ================================================================= */
 .eva-seat {
-    -fx-background-radius: 4;
-    -fx-border-radius: 4;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
     -fx-font-size: 10px;
     -fx-font-weight: bold;
     -fx-min-width: 40px;
@@ -357,172 +653,221 @@
     -fx-cursor: hand;
 }
 .eva-seat-libre {
-    -fx-background-color: -kinal-navy;
-    -fx-text-fill: -kinal-green;
-    -fx-border-color: -kinal-green-deep;
-    -fx-border-width: 1.2;
+    -fx-background-color: rgba(21, 128, 61, 0.15);
+    -fx-text-fill: #6EE7B7;
+    -fx-border-color: rgba(52, 211, 153, 0.45);
+    -fx-border-width: 1.1;
 }
 .eva-seat-libre:hover {
     -fx-background-color: -kinal-green-deep;
-    -fx-text-fill: white;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: -kinal-green;
 }
 .eva-seat-ocupado {
-    -fx-background-color: -kinal-red-deep;
-    -fx-text-fill: #8E8E93;
-    -fx-border-color: -kinal-red;
+    -fx-background-color: rgba(185, 28, 28, 0.22);
+    -fx-text-fill: #FCA5A5;
+    -fx-border-color: rgba(229, 72, 77, 0.45);
     -fx-border-width: 1;
-    -fx-opacity: 0.55;
+    -fx-opacity: 0.8;
     -fx-cursor: default;
 }
 .eva-seat-seleccionado {
-    -fx-background-color: -kinal-orange;
-    -fx-text-fill: #070B1F;
+    -fx-background-color: linear-gradient(to bottom right, -kinal-orange-soft, -kinal-orange);
+    -fx-text-fill: -kinal-text-dark;
     -fx-border-color: #FFFFFF;
-    -fx-border-width: 1.6;
+    -fx-border-width: 1.4;
+}
+.pantalla-cine {
+    -fx-background-color: linear-gradient(to right, transparent, rgba(244, 153, 0, 0.28), transparent);
+    -fx-background-radius: 4;
+    -fx-border-color: rgba(244, 153, 0, 0.35);
+    -fx-border-width: 0 0 1 0;
+}
+.label-pantalla {
+    -fx-text-fill: -kinal-orange-soft;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+.scroll-asientos {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
 }
 
 /* =================================================================
-   TARJETA DE PELICULA (grid de cartelera)
-   ================================================================= */
-.kinal-movie-card {
-    -fx-background-color: -kinal-navy;
-    -fx-background-radius: 10;
-    -fx-border-color: -kinal-line;
-    -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-cursor: hand;
-}
-.kinal-movie-card:hover {
-    -fx-border-color: -kinal-blue;
-    -fx-effect: dropshadow(gaussian, -kinal-blue-glow, 16, 0, 0, 6);
-}
-.kinal-movie-poster {
-    -fx-background-color: linear-gradient(to bottom right, -kinal-navy-light, -kinal-navy-deep);
-    -fx-background-radius: 10 10 0 0;
-}
-.kinal-movie-title {
-    -fx-text-fill: -kinal-ink;
-    -fx-font-weight: bold;
-    -fx-font-size: 13px;
-    -fx-wrap-text: true;
-}
-.kinal-movie-meta {
-    -fx-text-fill: -kinal-muted;
-    -fx-font-size: 10.5px;
-}
-
-/* Pill (etiqueta seleccionable) */
-.kinal-pill {
-    -fx-background-color: -kinal-navy-light;
-    -fx-text-fill: -kinal-ink;
-    -fx-background-radius: 20;
-    -fx-padding: 8 16;
-    -fx-font-size: 11.5px;
-    -fx-font-weight: bold;
-    -fx-cursor: hand;
-}
-.kinal-pill:hover {
-    -fx-background-color: -kinal-blue-deep;
-}
-.kinal-pill-selected {
-    -fx-background-color: -kinal-orange;
-    -fx-text-fill: white;
-}
-
-/* =================================================================
-   SCROLL PANE (fondo transparente)
+   SCROLLPANE / SCROLLBAR
    ================================================================= */
 .scroll-pane {
     -fx-background-color: transparent;
     -fx-background: transparent;
-    -fx-border-color: -kinal-line;
-    -fx-border-width: 1;
-    -fx-border-radius: 6px;
-    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
 }
 .scroll-pane > .viewport {
     -fx-background-color: transparent;
 }
-.scroll-pane .scroll-bar:vertical,
-.scroll-pane .scroll-bar:horizontal {
-    -fx-background-color: -kinal-navy-deep;
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
 }
-.scroll-pane .scroll-bar:vertical .thumb,
-.scroll-pane .scroll-bar:horizontal .thumb {
-    -fx-background-color: -kinal-line;
-    -fx-background-radius: 4px;
+.scroll-bar:vertical .track,
+.scroll-bar:horizontal .track {
+    -fx-background-color: rgba(255, 255, 255, 0.04);
+    -fx-background-radius: 4;
+}
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #37436F;
+    -fx-background-radius: 4;
+}
+.scroll-bar:vertical .thumb:hover,
+.scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: -kinal-orange;
+}
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: null;
+    -fx-padding: 0;
 }
 
 /* =================================================================
-   TABLA GENERICA
+   TABS CON BORDE INFERIOR DORADO
    ================================================================= */
-.tabla-generica {
-    -fx-background-color: -kinal-navy-deep;
+.tab-pane {
+    -fx-background-color: transparent;
+}
+.tab-pane > .tab-header-area {
+    -fx-padding: 0 0 0 0;
+}
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-padding: 8 16;
+    -fx-border-color: transparent transparent transparent transparent;
+    -fx-border-width: 0 0 3 0;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: -kinal-muted;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:hover .tab-label {
+    -fx-text-fill: -kinal-orange-soft;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-border-color: transparent transparent -kinal-orange transparent;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: -kinal-orange;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}
+.tab-pane > .tab-content-area {
+    -fx-background-color: transparent;
+    -fx-padding: 12 0 0 0;
+}
+
+/* =================================================================
+   BADGES
+   ================================================================= */
+.badge-success,
+.badge-danger,
+.badge-warning,
+.badge-info,
+.badge-gold,
+.badge-turno {
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-width: 1;
+    -fx-padding: 4 10;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+.badge-success {
+    -fx-background-color: rgba(21, 128, 61, 0.18);
+    -fx-text-fill: #6EE7B7;
+    -fx-border-color: rgba(52, 211, 153, 0.4);
+}
+.badge-danger {
+    -fx-background-color: rgba(185, 28, 28, 0.18);
+    -fx-text-fill: #FCA5A5;
+    -fx-border-color: rgba(229, 72, 77, 0.4);
+}
+.badge-warning {
+    -fx-background-color: rgba(180, 83, 9, 0.2);
+    -fx-text-fill: #FCD34D;
+    -fx-border-color: rgba(245, 158, 11, 0.4);
+}
+.badge-info {
+    -fx-background-color: rgba(59, 130, 246, 0.16);
+    -fx-text-fill: #93C5FD;
+    -fx-border-color: rgba(59, 130, 246, 0.4);
+}
+.badge-gold {
+    -fx-background-color: rgba(244, 153, 0, 0.16);
+    -fx-text-fill: -kinal-orange-soft;
+    -fx-border-color: rgba(244, 153, 0, 0.45);
+}
+.badge-turno {
+    -fx-background-color: rgba(59, 130, 246, 0.14);
+    -fx-border-color: rgba(59, 130, 246, 0.4);
+    -fx-text-fill: #93C5FD;
+    -fx-font-size: 11px;
+}
+
+/* =================================================================
+   PANELES DE INCIDENCIA / AUDITORIA
+   ================================================================= */
+.panel-incidencia {
+    -fx-background-color: -kinal-navy;
     -fx-border-color: -kinal-line;
     -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 16;
 }
-.tabla-generica .column-header-background {
-    -fx-background-color: -kinal-navy-deep;
-}
-.tabla-generica .column-header, .tabla-generica .filler {
-    -fx-background-color: -kinal-navy-light;
-    -fx-border-color: transparent -kinal-line transparent transparent;
-}
-.tabla-generica .column-header .label {
-    -fx-text-fill: -kinal-gold;
-    -fx-font-weight: bold;
-    -fx-font-size: 11px;
-    -fx-letter-spacing: 1px;
-}
-.tabla-generica .table-row-cell {
-    -fx-background-color: -kinal-navy-deep;
-    -fx-text-fill: -kinal-ink;
-    -fx-border-color: transparent transparent -kinal-line transparent;
-}
-.tabla-generica .table-row-cell:odd {
-    -fx-background-color: -kinal-navy;
-}
-.tabla-generica .table-row-cell:selected {
-    -fx-background-color: -kinal-blue-deep;
-}
-.tabla-generica .table-cell {
-    -fx-text-fill: -kinal-ink;
-    -fx-font-size: 12px;
-    -fx-alignment: CENTER_LEFT;
-}
-.tabla-generica .table-row-cell:selected .table-cell {
-    -fx-text-fill: -kinal-ink;
+.panel-incidencia-mensaje {
+    -fx-background-color: rgba(244, 153, 0, 0.06);
+    -fx-border-color: rgba(244, 153, 0, 0.45);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12;
 }
 
 /* =================================================================
-   GRAFICAS (piechart / barchart)
+   GRAFICAS
    ================================================================= */
 .chart {
-    -fx-background-color: -kinal-navy;
+    -fx-background-color: -kinal-navy-light;
     -fx-padding: 10px;
-    -fx-background-radius: 8;
+    -fx-background-radius: 12;
     -fx-border-color: -kinal-line;
-    -fx-border-radius: 8;
+    -fx-border-radius: 12;
     -fx-border-width: 1;
 }
 .chart-title {
-    -fx-text-fill: -kinal-ink;
-    -fx-font-size: 14px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-letter-spacing: 0.8px;
 }
 .chart-plot-background {
-    -fx-background-color: -kinal-navy-deep;
+    -fx-background-color: transparent;
 }
 .chart-vertical-grid-lines,
 .chart-horizontal-grid-lines {
-    -fx-stroke: rgba(42, 53, 104, 0.45);
+    -fx-stroke: rgba(148, 163, 208, 0.18);
 }
 .chart-legend {
-    -fx-background-color: -kinal-navy-deep;
-    -fx-border-color: -kinal-line;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
+    -fx-background-color: transparent;
     -fx-padding: 6px;
 }
 .chart-legend-item {
@@ -540,14 +885,14 @@
     -fx-border-color: -kinal-line;
 }
 .axis-label {
-    -fx-text-fill: -kinal-gold;
+    -fx-text-fill: -kinal-orange;
     -fx-font-size: 11px;
     -fx-font-weight: bold;
 }
 .axis-tick-mark {
     -fx-stroke: -kinal-line;
 }
-.default-color0.chart-pie { -fx-pie-color: #2F6BDB; }
+.default-color0.chart-pie { -fx-pie-color: #3B82F6; }
 .default-color1.chart-pie { -fx-pie-color: #F49900; }
 .default-color2.chart-pie { -fx-pie-color: #34D399; }
 .default-color3.chart-pie { -fx-pie-color: #4FD8EA; }
@@ -559,10 +904,10 @@
     -fx-font-weight: bold;
 }
 .chart-pie-label-line {
-    -fx-stroke: -kinal-gold;
+    -fx-stroke: -kinal-orange;
 }
 .default-color0.chart-bar {
-    -fx-bar-fill: linear-gradient(to top, #1E4FAE, #2F6BDB);
+    -fx-bar-fill: linear-gradient(to top, #1D4ED8, #3B82F6);
     -fx-background-radius: 4 4 0 0;
 }
 .default-color1.chart-bar {
@@ -570,44 +915,72 @@
     -fx-background-radius: 4 4 0 0;
 }
 .default-color2.chart-bar {
-    -fx-bar-fill: linear-gradient(to top, #0F9D66, #34D399);
+    -fx-bar-fill: linear-gradient(to top, #15803D, #34D399);
     -fx-background-radius: 4 4 0 0;
 }
 
 /* =================================================================
-   PANEL DE INCIDENCIA / AUDITORIA
+   PROGRESS BAR / INDICATOR
    ================================================================= */
-.panel-incidencia {
-    -fx-background-color: -kinal-navy;
-    -fx-border-color: -kinal-line;
-    -fx-border-width: 1.2;
-    -fx-border-radius: 6;
+.progress-bar {
+    -fx-accent: -kinal-orange;
+}
+.progress-bar > .track {
+    -fx-background-color: -kinal-navy-deep;
     -fx-background-radius: 6;
-    -fx-padding: 12 16;
 }
-.panel-incidencia-mensaje {
-    -fx-background-color: #070B1F;
-    -fx-border-color: #F49900;
-    -fx-border-width: 1.2;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-padding: 10 12;
+.progress-bar > .bar {
+    -fx-background-color: linear-gradient(to right, -kinal-orange-deep, -kinal-orange);
+    -fx-background-radius: 6;
 }
-.badge-turno {
-    -fx-background-color: #10173A;
-    -fx-border-color: #2F6BDB;
-    -fx-border-width: 1;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-padding: 4 8;
-    -fx-text-fill: #4FD8EA;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
+.progress-indicator {
+    -fx-progress-color: -kinal-orange;
 }
 
 /* =================================================================
-   DIALOGO
+   TOOLTIP
    ================================================================= */
+.tooltip {
+    -fx-background-color: #1C2550;
+    -fx-text-fill: #F4F6FF;
+    -fx-font-size: 11px;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(244, 153, 0, 0.4);
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 7 11;
+}
+
+/* =================================================================
+   DIALOGOS / ALERTAS
+   ================================================================= */
+.dialog-pane {
+    -fx-background-color: -kinal-navy;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+.dialog-pane .header-panel {
+    -fx-background-color: -kinal-navy-deep;
+}
+.dialog-pane .header-panel .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+.dialog-pane .content.label {
+    -fx-text-fill: -kinal-ink;
+    -fx-font-size: 12.5px;
+}
+.dialog-pane .button-bar .button {
+    -fx-background-color: linear-gradient(to bottom right, -kinal-orange-soft, -kinal-orange);
+    -fx-text-fill: -kinal-text-dark;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 20;
+    -fx-cursor: hand;
+}
+.dialog-pane .button-bar .button:hover {
+    -fx-background-color: #FFC46B;
+}
 .dialog-eva {
     -fx-background-color: -kinal-navy-light;
 }
@@ -618,8 +991,378 @@
     -fx-background-color: -kinal-navy-light;
 }
 
-/* Status hint */
+/* =================================================================
+   TARJETA DE PELICULA (componente legacy + componente nuevo)
+   ================================================================= */
+.kinal-movie-card,
+.movie-card {
+    -fx-background-color: #0E1531;
+    -fx-background-radius: 12;
+    -fx-border-color: -kinal-line;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-cursor: hand;
+}
+.kinal-movie-card:hover,
+.movie-card:hover {
+    -fx-border-color: rgba(244, 153, 0, 0.65);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 20, 0, 0, 8);
+}
+.kinal-movie-card-selected,
+.movie-card-selected {
+    -fx-border-color: -kinal-orange;
+    -fx-border-width: 1.6;
+    -fx-background-color: #121B3D;
+}
+.kinal-movie-poster,
+.movie-poster {
+    -fx-background-color: linear-gradient(to bottom right, -kinal-navy-light, -kinal-navy-deep);
+    -fx-background-radius: 8;
+}
+.kinal-movie-title,
+.movie-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+.kinal-movie-meta,
+.movie-meta {
+    -fx-text-fill: -kinal-muted;
+    -fx-fill: -kinal-muted;
+    -fx-font-size: 9.5px;
+}
+.movie-rating-badge {
+    -fx-background-color: rgba(244, 153, 0, 0.92);
+    -fx-text-fill: -kinal-text-dark;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 2 7;
+}
+.movie-genre-chip {
+    -fx-background-color: rgba(59, 130, 246, 0.14);
+    -fx-text-fill: #93C5FD;
+    -fx-font-size: 9.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 14;
+    -fx-padding: 3 9;
+}
+.poster-frame {
+    -fx-background-color: -kinal-navy-deep;
+    -fx-background-radius: 10;
+    -fx-border-color: -kinal-line;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+/* Pills legacy */
+.kinal-pill {
+    -fx-background-color: -kinal-navy-light;
+    -fx-text-fill: -kinal-ink;
+    -fx-background-radius: 20;
+    -fx-padding: 8 16;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.kinal-pill:hover {
+    -fx-background-color: -kinal-navy-elevated;
+}
+.kinal-pill-selected {
+    -fx-background-color: linear-gradient(to bottom right, -kinal-orange-soft, -kinal-orange);
+    -fx-text-fill: -kinal-text-dark;
+}
+
+/* =================================================================
+   UTILIDADES
+   ================================================================= */
 .status-hint {
     -fx-text-fill: -kinal-muted;
     -fx-font-size: 12px;
+}
+.eva-error-text {
+    -fx-text-fill: #FCA5A5;
+    -fx-font-size: 11px;
+    -fx-wrap-text: true;
+}
+.divider-soft {
+    -fx-background-color: -kinal-line;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+.empty-state-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+.empty-state-text {
+    -fx-text-fill: #93A0C7;
+    -fx-font-size: 11.5px;
+}
+.panel-decorativo {
+    -fx-background-color: linear-gradient(to bottom right, -kinal-navy-deep, -kinal-navy 45%, -kinal-navy-elevated 100%);
+    -fx-border-color: rgba(244, 153, 0, 0.4);
+    -fx-border-width: 0 0 0 2;
+}
+.panel-decorativo-titulo {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+.panel-decorativo-texto {
+    -fx-text-fill: rgba(226, 232, 240, 0.75);
+    -fx-font-size: 11px;
+    -fx-text-alignment: center;
+}
+
+/* =================================================================
+   TEMA CLARO (se activa con la clase .light-theme en la raiz)
+   ================================================================= */
+.root.light-theme {
+    -fx-background-color: -kinal-light-bg;
+}
+
+/* Superficies principales */
+.root.light-theme .dash-sidebar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+}
+.root.light-theme .dash-header {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+.root.light-theme .area-central,
+.root.light-theme .panel-formulario {
+    -fx-background-color: -kinal-light-bg;
+}
+.root.light-theme .content-card,
+.root.light-theme .kpi-card,
+.root.light-theme .tarjeta-form,
+.root.light-theme .tarjeta-tabla,
+.root.light-theme .tarjeta-lateral,
+.root.light-theme .tarjeta-central {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+}
+.root.light-theme .featured-card {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+}
+.root.light-theme .featured-card:hover {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: rgba(244, 153, 0, 0.55);
+}
+
+/* Texto */
+.root.light-theme .eva-title,
+.root.light-theme .screen-title,
+.root.light-theme .content-card-title,
+.root.light-theme .featured-title,
+.root.light-theme .kpi-value,
+.root.light-theme .dash-header-title,
+.root.light-theme .sidebar-brand-name,
+.root.light-theme .dato-valor {
+    -fx-text-fill: -kinal-text-dark;
+}
+.root.light-theme .eva-subtitle,
+.root.light-theme .screen-subtitle,
+.root.light-theme .content-card-sub,
+.root.light-theme .featured-meta,
+.root.light-theme .kpi-label,
+.root.light-theme .dash-header-date,
+.root.light-theme .sidebar-section-title,
+.root.light-theme .status-hint,
+.root.light-theme .subtitulo-sala {
+    -fx-text-fill: -kinal-text-soft;
+}
+.root.light-theme .eva-label,
+.root.light-theme .tarjeta-titulo,
+.root.light-theme .header-titulo {
+    -fx-text-fill: #B45309;
+}
+.root.light-theme .sidebar-btn {
+    -fx-text-fill: #475569;
+}
+.root.light-theme .sidebar-btn:hover {
+    -fx-background-color: rgba(244, 153, 0, 0.10);
+    -fx-text-fill: #B45309;
+}
+.root.light-theme .sidebar-brand-sub {
+    -fx-text-fill: #B45309;
+}
+.root.light-theme .quick-btn {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-text-fill: #334155;
+}
+.root.light-theme .quick-btn:hover {
+    -fx-background-color: rgba(244, 153, 0, 0.10);
+    -fx-text-fill: #B45309;
+    -fx-border-color: rgba(244, 153, 0, 0.5);
+}
+.root.light-theme .header {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent rgba(244, 153, 0, 0.55) transparent;
+}
+.root.light-theme .list-view,
+.root.light-theme .tabla-usuarios,
+.root.light-theme .tabla-generica,
+.root.light-theme .lista-funciones,
+.root.light-theme .table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+}
+.root.light-theme .tabla-usuarios .column-header-background,
+.root.light-theme .tabla-generica .column-header-background {
+    -fx-background-color: #F1F5F9;
+}
+.root.light-theme .tabla-usuarios .column-header,
+.root.light-theme .tabla-generica .column-header,
+.root.light-theme .tabla-usuarios .filler,
+.root.light-theme .tabla-generica .filler {
+    -fx-background-color: #F1F5F9;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+.root.light-theme .tabla-usuarios .table-row-cell,
+.root.light-theme .tabla-generica .table-row-cell,
+.root.light-theme .lista-funciones .list-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #EEF2F7 transparent;
+}
+.root.light-theme .tabla-usuarios .table-row-cell:odd,
+.root.light-theme .tabla-generica .table-row-cell:odd {
+    -fx-background-color: #F8FAFC;
+}
+.root.light-theme .tabla-usuarios .table-cell,
+.root.light-theme .tabla-generica .table-cell,
+.root.light-theme .lista-funciones .list-cell {
+    -fx-text-fill: #334155;
+}
+.root.light-theme .tabla-usuarios .table-row-cell:selected,
+.root.light-theme .tabla-generica .table-row-cell:selected {
+    -fx-background-color: rgba(244, 153, 0, 0.16);
+}
+.root.light-theme .tabla-usuarios .table-row-cell:selected .table-cell,
+.root.light-theme .tabla-generica .table-row-cell:selected .table-cell {
+    -fx-text-fill: #1A1A2E;
+}
+.root.light-theme .eva-field {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #1A1A2E;
+    -fx-prompt-text-fill: #94A3B8;
+    -fx-border-color: #E2E8F0;
+}
+.root.light-theme .eva-field:focused {
+    -fx-border-color: -kinal-orange;
+}
+.root.light-theme .date-picker.eva-field > .text-field,
+.root.light-theme .combo-box.eva-field > .list-cell {
+    -fx-text-fill: #1A1A2E;
+}
+.root.light-theme .kinal-movie-card,
+.root.light-theme .movie-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+}
+.root.light-theme .kinal-movie-title,
+.root.light-theme .movie-title {
+    -fx-text-fill: #1A1A2E;
+    -fx-fill: #1A1A2E;
+}
+.root.light-theme .kinal-movie-meta,
+.root.light-theme .movie-meta {
+    -fx-text-fill: #64748B;
+    -fx-fill: #64748B;
+}
+.root.light-theme .gear-btn {
+    -fx-background-color: linear-gradient(to bottom right, #FFB84D, #F49900);
+    -fx-text-fill: #1A1A2E;
+}
+.root.light-theme .scroll-bar:vertical .thumb,
+.root.light-theme .scroll-bar:horizontal .thumb {
+    -fx-background-color: #CBD5E1;
+}
+
+/* Superficies y texto del tablero en tema claro */
+.root.light-theme .dash-root {
+    -fx-background-color: -kinal-light-bg;
+}
+.root.light-theme .sidebar-divider {
+    -fx-background-color: #E2E8F0;
+}
+.root.light-theme .sidebar-user-chip {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+}
+.root.light-theme .sidebar-user-name {
+    -fx-text-fill: #1A1A2E;
+}
+.root.light-theme .sidebar-user-role {
+    -fx-text-fill: #64748B;
+}
+.root.light-theme .dash-header-user {
+    -fx-text-fill: #B45309;
+}
+
+/* Cartelera, detalle y boleto en tema claro */
+.root.light-theme .detail-title {
+    -fx-text-fill: #1A1A2E;
+}
+.root.light-theme .detail-meta {
+    -fx-text-fill: #64748B;
+}
+.root.light-theme .detail-synopsis {
+    -fx-text-fill: #334155;
+}
+.root.light-theme .detail-price {
+    -fx-text-fill: #B45309;
+}
+.root.light-theme .empty-state-title {
+    -fx-text-fill: #1A1A2E;
+}
+.root.light-theme .empty-state-text {
+    -fx-text-fill: #64748B;
+}
+.root.light-theme .ticket-box {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+}
+.root.light-theme .ticket-success,
+.root.light-theme .ticket-seat {
+    -fx-text-fill: #15803D;
+}
+.root.light-theme .ticket-movie {
+    -fx-text-fill: #B45309;
+}
+.root.light-theme .ticket-id {
+    -fx-text-fill: #64748B;
+}
+.root.light-theme .boton-gestionar {
+    -fx-text-fill: #B45309;
+    -fx-border-color: rgba(180, 83, 9, 0.55);
+}
+.root.light-theme .boton-gestionar:hover {
+    -fx-text-fill: #1A1A2E;
+    -fx-border-color: transparent;
+}
+
+/* =================================================================
+   TARJETA DE CARTELERA: TEXTO SOBRE EL POSTER
+   ================================================================= */
+.movie-card-scrim {
+    -fx-background-color: linear-gradient(to top,
+        rgba(7, 11, 31, 0.96) 0%,
+        rgba(7, 11, 31, 0.78) 42%,
+        rgba(7, 11, 31, 0.0) 100%);
+    -fx-background-radius: 0 0 10 10;
+}
+.movie-card .movie-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-fill: #FFFFFF;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.75), 6, 0, 0, 2);
+}
+.movie-card .movie-meta {
+    -fx-text-fill: #E2E8F0;
+    -fx-fill: #E2E8F0;
 }

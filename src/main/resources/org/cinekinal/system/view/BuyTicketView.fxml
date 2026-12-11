@@ -8,195 +8,252 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1040.0" stylesheets="@../styles/ManageUsersStyles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.cinekinal.system.controller.BuyTicketController">
+<BorderPane prefHeight="800.0" prefWidth="1280.0"
+            stylesheets="@../styles/ManageUsersStyles.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.cinekinal.system.controller.BuyTicketController">
+
+   <!-- ===================== CABECERA ===================== -->
    <top>
-      <VBox BorderPane.alignment="CENTER">
+      <VBox styleClass="billboard-header">
          <children>
-            <HBox maxHeight="6.0" minHeight="6.0" prefHeight="6.0" styleClass="eva-hazard-strip" />
-            <HBox alignment="CENTER_LEFT" prefHeight="54.0" spacing="12.0" styleClass="header">
+            <HBox alignment="CENTER_LEFT" spacing="14.0">
                <padding>
-                  <Insets bottom="8.0" left="20.0" right="20.0" top="8.0" />
+                  <Insets bottom="6.0" left="26.0" right="26.0" top="16.0" />
                </padding>
                <children>
-                  <Label styleClass="header-titulo" text="CINE KINAL · CARTELERA Y COMPRA DE BOLETOS" />
-                  <Region HBox.hgrow="ALWAYS" />
-                  <Button mnemonicParsing="false" onMouseClicked="#onBack" styleClass="boton-volver" text="◄ VOLVER AL MENÚ" />
+                  <VBox spacing="1.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="section-kicker" text="CARTELERA" />
+                        <Label styleClass="billboard-title" text="Cartelera y compra de boletos" />
+                        <Label styleClass="billboard-subtitle"
+                               text="Selecciona una película, elige tu función y asegura tu asiento." />
+                     </children>
+                  </VBox>
+                  <Button mnemonicParsing="false" onMouseClicked="#onBack"
+                          styleClass="boton-volver" text="◄ VOLVER AL MENÚ" />
                </children>
             </HBox>
-            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="header">
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
                <padding>
-                  <Insets bottom="8.0" left="20.0" right="20.0" top="6.0" />
+                  <Insets bottom="14.0" left="26.0" right="26.0" top="6.0" />
                </padding>
                <children>
-                  <Label styleClass="eva-label" text="BUSCAR PELÍCULA:" />
-                  <TextField fx:id="txtSearchMovie" prefWidth="210.0" promptText="Título de película..." styleClass="eva-field" />
-                  <Button mnemonicParsing="false" onMouseClicked="#onSearch" styleClass="boton-volver" text="🔍 BUSCAR" />
-                  <Region prefWidth="10.0" />
-                  <Label styleClass="eva-label" text="FECHA:" />
-                  <Button fx:id="btnToday" mnemonicParsing="false" onMouseClicked="#onFilterToday" styleClass="boton-volver" text="HOY" />
-                  <Button fx:id="btnTomorrow" mnemonicParsing="false" onMouseClicked="#onFilterTomorrow" styleClass="boton-volver" text="MAÑANA" />
-                  <Button fx:id="btnAll" mnemonicParsing="false" onMouseClicked="#onFilterAll" styleClass="boton-volver" text="TODAS" />
-                  <DatePicker fx:id="dpDate" onAction="#onDateChanged" prefWidth="130.0" promptText="Elegir..." styleClass="eva-field" />
+                  <TextField fx:id="txtSearchMovie" prefWidth="250.0" promptText="Buscar película por título..."
+                             styleClass="search-field" />
+                  <Button mnemonicParsing="false" onMouseClicked="#onSearch" styleClass="search-btn"
+                          text="BUSCAR" />
+                  <Region prefWidth="12.0" HBox.hgrow="ALWAYS" />
+                  <Label styleClass="eva-label" text="FUNCIONES:" />
+                  <Button fx:id="btnToday" mnemonicParsing="false" onMouseClicked="#onFilterToday"
+                          styleClass="filter-pill-active" text="HOY" />
+                  <Button fx:id="btnTomorrow" mnemonicParsing="false" onMouseClicked="#onFilterTomorrow"
+                          styleClass="filter-pill" text="MAÑANA" />
+                  <Button fx:id="btnAll" mnemonicParsing="false" onMouseClicked="#onFilterAll"
+                          styleClass="filter-pill" text="TODAS" />
+                  <DatePicker fx:id="dpDate" onAction="#onDateChanged" prefWidth="160.0"
+                              promptText="Elegir fecha..." styleClass="eva-field" />
                </children>
             </HBox>
          </children>
       </VBox>
    </top>
+
+   <!-- ===================== CONTENIDO ===================== -->
    <center>
-      <VBox spacing="12.0" styleClass="area-central" BorderPane.alignment="CENTER">
+      <VBox spacing="14.0" styleClass="area-central">
          <padding>
-            <Insets bottom="14.0" left="20.0" right="20.0" top="12.0" />
+            <Insets bottom="20.0" left="26.0" right="26.0" top="16.0" />
          </padding>
          <children>
-            <HBox spacing="14.0" VBox.vgrow="ALWAYS">
+            <HBox spacing="16.0" VBox.vgrow="ALWAYS">
                <children>
-                  
-                  <!-- COLUMNA IZQUIERDA: Cartelera y Mapa de Asientos -->
-                  <VBox spacing="10.0" HBox.hgrow="ALWAYS" prefWidth="540.0">
+
+                  <!-- Columna izquierda -->
+                  <VBox spacing="14.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <VBox spacing="6.0" styleClass="tarjeta-tabla" prefHeight="320.0">
-                           <padding>
-                              <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
-                           </padding>
+
+                        <!-- Cartelera -->
+                        <VBox minHeight="300.0" prefHeight="320.0" spacing="10.0" styleClass="content-card">
                            <children>
-                              <Label styleClass="tarjeta-titulo" text="1. PELICULAS EN CARTELERA (SELECCIONA UNA)" />
-                              <VBox fx:id="movieCardsContainer" spacing="10.0" prefHeight="280.0" VBox.vgrow="ALWAYS">
-                               </VBox>
-                            </children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label styleClass="content-card-title" text="1 · Películas en cartelera" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label styleClass="content-card-sub" text="Haz clic en una tarjeta para ver su detalle" />
+                                 </children>
+                              </HBox>
+                              <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll-pane">
+                                 <content>
+                                    <FlowPane fx:id="movieCardsContainer" hgap="12.0" vgap="12.0"
+                                              prefWrapLength="640.0" />
+                                 </content>
+                              </ScrollPane>
+                           </children>
                         </VBox>
 
-                        <VBox spacing="6.0" styleClass="tarjeta-form" VBox.vgrow="ALWAYS">
-                           <padding>
-                              <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
-                           </padding>
+                        <!-- Asientos -->
+                        <VBox spacing="10.0" styleClass="content-card" VBox.vgrow="ALWAYS">
                            <children>
-                              <Label styleClass="tarjeta-titulo" text="2. SELECCIÓN DE ASIENTO EN SALA" />
-                              <ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                              <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                 <children>
+                                    <Label styleClass="content-card-title" text="2 · Elige tu asiento" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                       <children>
+                                          <Region styleClass="legend-dot legend-dot-libre" />
+                                          <Label styleClass="legend-label" text="Libre" />
+                                          <Region styleClass="legend-dot legend-dot-ocupado">
+                                             <HBox.margin>
+                                                <Insets left="8.0" />
+                                             </HBox.margin>
+                                          </Region>
+                                          <Label styleClass="legend-label" text="Ocupado" />
+                                          <Region styleClass="legend-dot legend-dot-seleccionado">
+                                             <HBox.margin>
+                                                <Insets left="8.0" />
+                                             </HBox.margin>
+                                          </Region>
+                                          <Label styleClass="legend-label" text="Seleccionado" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </HBox>
+
+                              <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                                          styleClass="scroll-asientos">
                                  <content>
-                                    <GridPane fx:id="gridSeats" alignment="CENTER" hgap="6.0" style="-fx-background-color: transparent;" vgap="6.0">
+                                    <GridPane fx:id="gridSeats" alignment="CENTER" hgap="6.0" vgap="6.0">
                                        <padding>
-                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                          <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
                                        </padding>
                                     </GridPane>
                                  </content>
                               </ScrollPane>
+
                               <HBox alignment="CENTER_LEFT" spacing="12.0">
                                  <children>
-                                    <Label fx:id="lblSelection" styleClass="tarjeta-titulo" text="Ningún asiento seleccionado" HBox.hgrow="ALWAYS" />
-                                    <Region HBox.hgrow="ALWAYS" />
-                                    <Button fx:id="btnBuy" mnemonicParsing="false" onMouseClicked="#onBuy" styleClass="eva-button-primary" text="COMPRAR BOLETO" />
+                                    <Label fx:id="lblSelection" styleClass="detail-meta"
+                                           text="Ningún asiento seleccionado" HBox.hgrow="ALWAYS" />
+                                    <Button fx:id="btnBuy" mnemonicParsing="false" onMouseClicked="#onBuy"
+                                            styleClass="btn-gold" text="COMPRAR BOLETO" />
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
+
                      </children>
                   </VBox>
 
-                  <!-- COLUMNA DERECHA: Ficha de Película / Ticket con QR -->
-                  <StackPane prefWidth="480.0" HBox.hgrow="ALWAYS">
+                  <!-- Columna derecha -->
+                  <VBox minWidth="390.0" prefWidth="430.0" spacing="14.0">
                      <children>
-                        
-                        <!-- Panel 1: Detalle de Película -->
-                        <VBox fx:id="panelMovieDetails" spacing="10.0" styleClass="tarjeta-form">
-                           <padding>
-                              <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
-                           </padding>
+
+                        <!-- Detalle de película -->
+                        <VBox fx:id="panelMovieDetails" spacing="12.0" styleClass="content-card"
+                              VBox.vgrow="ALWAYS">
                            <children>
-                              <Label styleClass="tarjeta-titulo" text="DETALLE DE LA PELÍCULA SELECCIONADA" />
+                              <Label styleClass="content-card-title" text="Detalle de la película" />
                               <HBox spacing="14.0">
                                  <children>
-                                    <!-- Poster a la izquierda -->
-                                    <VBox alignment="TOP_CENTER" minWidth="150.0" prefWidth="150.0" styleClass="tarjeta-tabla">
+                                    <StackPane styleClass="poster-frame">
                                        <padding>
                                           <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
                                        </padding>
                                        <children>
-                                          <ImageView fx:id="imgPoster" fitHeight="210.0" fitWidth="140.0" pickOnBounds="true" preserveRatio="true" />
+                                          <ImageView fx:id="imgPoster" fitHeight="212.0" fitWidth="144.0"
+                                                     pickOnBounds="true" preserveRatio="true" />
                                        </children>
-                                    </VBox>
-
-                                    <!-- Ficha técnica a la derecha del poster -->
-                                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    </StackPane>
+                                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
                                        <children>
-                                          <Label fx:id="lblMovieTitle" styleClass="header-titulo" text="Selecciona una función" wrapText="true" />
-                                          <Label fx:id="lblGenre" styleClass="eva-label" text="Género: -" />
-                                          <Label fx:id="lblRating" styleClass="eva-label" text="Clasificación: -" />
-                                          <Label fx:id="lblDuration" styleClass="eva-label" text="Duración: -" />
-                                          <Label fx:id="lblTheaterType" styleClass="eva-label" text="Sala: -" />
-                                          <Label fx:id="lblPriceDetail" styleClass="tarjeta-titulo" text="Precio: -" />
+                                          <Label fx:id="lblMovieTitle" styleClass="detail-title" wrapText="true"
+                                                 text="Selecciona una función" />
+                                          <Label fx:id="lblGenre" styleClass="detail-meta" text="Género: -" />
+                                          <Label fx:id="lblRating" styleClass="detail-meta" text="Clasificación: -" />
+                                          <Label fx:id="lblDuration" styleClass="detail-meta" text="Duración: -" />
+                                          <Label fx:id="lblTheaterType" styleClass="detail-meta" text="Sala: -" />
+                                          <Region VBox.vgrow="ALWAYS" />
+                                          <Label fx:id="lblPriceDetail" styleClass="detail-price" text="Precio: -" />
                                        </children>
                                     </VBox>
                                  </children>
                               </HBox>
 
-                              <VBox spacing="4.0" VBox.vgrow="ALWAYS">
-                                 <children>
-                                    <Label styleClass="tarjeta-titulo" text="SINOPSIS:" />
-                                    <ScrollPane fitToWidth="true" styleClass="tabla-usuarios" VBox.vgrow="ALWAYS">
-                                       <content>
-                                          <Label fx:id="lblSynopsis" styleClass="eva-label" text="Selecciona una película de la lista para ver su reseña, póster y tráiler." wrapText="true">
-                                             <padding>
-                                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
-                                             </padding>
-                                          </Label>
-                                       </content>
-                                    </ScrollPane>
-                                 </children>
-                              </VBox>
+                              <Label styleClass="eva-label" text="SINOPSIS" />
+                              <ScrollPane fitToWidth="true" styleClass="scroll-pane" VBox.vgrow="ALWAYS">
+                                 <content>
+                                    <Label fx:id="lblSynopsis" styleClass="detail-synopsis" wrapText="true"
+                                           text="Selecciona una película de la cartelera para ver su sinopsis, póster y tráiler.">
+                                       <padding>
+                                          <Insets bottom="6.0" right="6.0" top="2.0" />
+                                       </padding>
+                                    </Label>
+                                 </content>
+                              </ScrollPane>
 
-                              <!-- Botón para ver el trailer -->
-                              <HBox alignment="CENTER">
-                                 <children>
-                                    <Button fx:id="btnTrailer" maxWidth="Infinity" mnemonicParsing="false" onMouseClicked="#onWatchTrailer" styleClass="boton-logout" text="▶ VER TRÁILER EN YOUTUBE" HBox.hgrow="ALWAYS" />
-                                 </children>
-                              </HBox>
+                              <Button fx:id="btnTrailer" maxWidth="Infinity" mnemonicParsing="false"
+                                      onMouseClicked="#onWatchTrailer" styleClass="boton-gestionar"
+                                      text="▶  VER TRÁILER EN YOUTUBE" />
                            </children>
                         </VBox>
 
-                        <!-- Panel 2: Boleto emitido con Código QR -->
-                        <VBox fx:id="panelTicket" alignment="TOP_CENTER" managed="false" spacing="12.0" styleClass="tarjeta-form" visible="false">
+                        <!-- Boleto emitido -->
+                        <VBox fx:id="panelTicket" managed="false" spacing="10.0" styleClass="content-card"
+                              visible="false" VBox.vgrow="ALWAYS">
                            <padding>
-                              <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+                              <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
                            </padding>
                            <children>
-                              <Label styleClass="header-titulo" style="-fx-text-fill: #39FF6A; -fx-font-size: 16px;" text="¡COMPRA EXITOSA! · BOLETO CONFIRMADO" />
-                              <Label styleClass="eva-label" text="Presenta este código QR en la entrada para ingresar a la sala." wrapText="true" />
-                              
-                              <VBox alignment="CENTER" style="-fx-background-color: #FFFFFF; -fx-padding: 8; -fx-background-radius: 8;">
+                              <Label styleClass="ticket-success" text="¡Compra exitosa!" />
+                              <Label styleClass="content-card-sub" wrapText="true"
+                                     text="Presenta este código QR en la entrada para validar tu acceso a la sala." />
+
+                              <StackPane alignment="CENTER" styleClass="ticket-qr-frame">
                                  <children>
-                                    <ImageView fx:id="imgQR" fitHeight="200.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
+                                    <ImageView fx:id="imgQR" fitHeight="200.0" fitWidth="200.0"
+                                               pickOnBounds="true" preserveRatio="true" />
+                                 </children>
+                              </StackPane>
+
+                              <VBox spacing="4.0" styleClass="ticket-box" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Label fx:id="lblTicketMovie" styleClass="ticket-movie" wrapText="true"
+                                           text="Película" />
+                                    <Label fx:id="lblTicketTheaterSchedule" styleClass="detail-meta"
+                                           text="Sala · Fecha y hora" />
+                                    <Label fx:id="lblTicketSeat" styleClass="ticket-seat" text="Asiento: -" />
+                                    <Label fx:id="lblTicketCustomer" styleClass="detail-meta" text="Cliente: -" />
+                                    <Label fx:id="lblTicketPayment" styleClass="detail-meta"
+                                           text="Total: Q0.00 (Tarjeta ****)" />
+                                    <Label fx:id="lblTicketId" styleClass="ticket-id" wrapText="true"
+                                           text="ID Boleto: -" />
                                  </children>
                               </VBox>
 
-                              <VBox spacing="4.0" style="-fx-background-color: #17181B; -fx-padding: 12 16; -fx-border-color: #39FF6A; -fx-border-width: 1.2; -fx-border-radius: 6;" VBox.vgrow="ALWAYS">
+                              <HBox spacing="8.0">
                                  <children>
-                                    <Label fx:id="lblTicketMovie" style="-fx-text-fill: #FFD500; -fx-font-weight: bold; -fx-font-size: 14px;" text="Película" wrapText="true" />
-                                    <Label fx:id="lblTicketTheaterSchedule" styleClass="eva-label" text="Sala · Fecha y Hora" />
-                                    <Label fx:id="lblTicketSeat" style="-fx-text-fill: #39FF6A; -fx-font-weight: bold; -fx-font-size: 13px;" text="Asiento: -" />
-                                    <Label fx:id="lblTicketCustomer" styleClass="eva-label" text="Cliente: -" />
-                                    <Label fx:id="lblTicketPayment" styleClass="eva-label" text="Total: Q0.00 (Tarjeta terminada en ****)" />
-                                    <Label fx:id="lblTicketId" style="-fx-text-fill: #8E8E93; -fx-font-size: 10px;" text="ID Boleto: -" wrapText="true" />
-                                 </children>
-                              </VBox>
-
-                              <HBox spacing="10.0">
-                                 <children>
-                                    <Button maxWidth="Infinity" mnemonicParsing="false" onMouseClicked="#onNewPurchase" styleClass="eva-button-primary" text="+ COMPRAR OTRO" HBox.hgrow="ALWAYS" />
-                                    <Button mnemonicParsing="false" onMouseClicked="#onGoToMyTickets" styleClass="boton-gestionar" text="🎟️ VER MIS BOLETOS" />
-                                    <Button mnemonicParsing="false" onMouseClicked="#onBack" styleClass="boton-volver" text="◄ AL MENÚ" />
+                                    <Button maxWidth="Infinity" mnemonicParsing="false" onMouseClicked="#onNewPurchase"
+                                            styleClass="btn-gold" text="+ COMPRAR OTRO" HBox.hgrow="ALWAYS" />
+                                    <Button mnemonicParsing="false" onMouseClicked="#onGoToMyTickets"
+                                            styleClass="boton-gestionar" text="MIS BOLETOS" />
+                                    <Button mnemonicParsing="false" onMouseClicked="#onBack"
+                                            styleClass="boton-volver" text="◄ AL MENÚ" />
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
 
                      </children>
-                  </StackPane>
+                  </VBox>
 
                </children>
             </HBox>

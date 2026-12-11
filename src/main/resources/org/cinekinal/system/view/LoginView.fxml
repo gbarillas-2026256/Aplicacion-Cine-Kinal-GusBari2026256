@@ -9,84 +9,127 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="820.0" stylesheets="@../styles/LoginStyles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.cinekinal.system.controller.LoginController">
-   <children>
+<StackPane prefWidth="1100.0" prefHeight="680.0" styleClass="login-page"
+           stylesheets="@../styles/LoginStyles.css"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.cinekinal.system.controller.LoginController">
 
-      <VBox alignment="TOP_CENTER" pickOnBounds="false" StackPane.alignment="TOP_CENTER">
+   <HBox maxWidth="1000.0" maxHeight="620.0" styleClass="login-card">
+
+      <!-- ================= Panel visual ================= -->
+      <StackPane prefWidth="555.0" minWidth="420.0" HBox.hgrow="ALWAYS" styleClass="login-visual">
          <children>
-            <HBox maxHeight="6.0" minHeight="6.0" prefHeight="6.0" prefWidth="820.0" styleClass="eva-hazard-strip" />
-         </children>
-      </VBox>
+            <Region styleClass="login-visual-overlay" />
 
-      <HBox prefHeight="500.0" prefWidth="820.0">
-         <children>
-
-            <!-- Panel del formulario -->
-            <VBox alignment="CENTER" prefHeight="500.0" prefWidth="460.0" spacing="10.0" styleClass="panel-formulario">
+            <!-- Marca en la esquina superior -->
+            <VBox alignment="TOP_LEFT" pickOnBounds="false" StackPane.alignment="TOP_LEFT">
                <padding>
-                  <Insets bottom="36.0" left="52.0" right="52.0" top="36.0" />
+                  <Insets bottom="20.0" left="24.0" right="24.0" top="24.0" />
                </padding>
                <children>
-                  <Label styleClass="eva-title" text="CINE SYSTEM" />
-                  <Label styleClass="eva-subtitle" text="INGRESA CON TU CUENTA DE EMPLEADO O DE CLIENTE">
-                     <VBox.margin>
-                        <Insets bottom="10.0" />
-                     </VBox.margin>
-                  </Label>
-
-                  <VBox spacing="4.0">
+                  <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" spacing="9.0" styleClass="login-brand-chip">
                      <children>
-                        <Label styleClass="eva-label" text="USUARIO" />
-                        <TextField fx:id="txtUser" maxWidth="Infinity" promptText="usuario" styleClass="eva-field" />
+                        <ImageView fitWidth="30.0" fitHeight="30.0" preserveRatio="true">
+                           <image>
+                              <Image url="@../resources/imagenes/eva/cine_kinal_logo.png" />
+                           </image>
+                        </ImageView>
+                        <VBox spacing="0.0">
+                           <children>
+                              <Label styleClass="login-brand-name" text="CINE KINAL" />
+                              <Label styleClass="login-brand-sub" text="SISTEMA DE CARTELERA" />
+                           </children>
+                        </VBox>
                      </children>
-                  </VBox>
-
-                  <VBox spacing="4.0">
-                     <children>
-                        <Label styleClass="eva-label" text="CONTRASEÑA" />
-                        <PasswordField fx:id="pwdPassword" maxWidth="Infinity" promptText="contraseña" styleClass="eva-field" />
-                     </children>
-                     <VBox.margin>
-                        <Insets top="4.0" />
-                     </VBox.margin>
-                  </VBox>
-
-                  <Button fx:id="btnLogin" maxWidth="Infinity" mnemonicParsing="false" onMouseClicked="#onLogin" styleClass="eva-button-primary" text="INICIAR SESIÓN">
-                     <VBox.margin>
-                        <Insets top="14.0" />
-                     </VBox.margin>
-                  </Button>
-
-                  <HBox alignment="CENTER" prefHeight="40.0">
-                     <children>
-                        <Hyperlink onMouseClicked="#onRegister" styleClass="link-register" text="¿No tienes cuenta? Regístrate" />
-                     </children>
-                     <VBox.margin>
-                        <Insets top="4.0" />
-                     </VBox.margin>
                   </HBox>
                </children>
             </VBox>
 
-            <!-- Panel decorativo -->
-            <StackPane prefHeight="500.0" prefWidth="360.0" styleClass="panel-decorativo">
+            <!-- Texto hero inferior -->
+            <VBox alignment="BOTTOM_LEFT" maxWidth="470.0" pickOnBounds="false"
+                  spacing="12.0" StackPane.alignment="BOTTOM_LEFT">
+               <padding>
+                  <Insets bottom="30.0" left="28.0" right="28.0" top="20.0" />
+               </padding>
                <children>
-                  <VBox alignment="CENTER" spacing="10.0">
-                     <padding>
-                        <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
-                     </padding>
-                     <children>
-                        <Label styleClass="panel-decorativo-titulo" text="Bienvenido de vuelta" />
-                        <Label styleClass="panel-decorativo-texto" text="Sistema de administración cinematográfica. Un mismo acceso para el personal del cine y para los clientes." wrapText="true" />
-                     </children>
-                  </VBox>
+                  <Label styleClass="banner-kicker" text="CARTELERA 2026 · FUNCIONES TODOS LOS DÍAS" />
+                  <Label styleClass="login-hero-title" text="Vive la magia&#10;del cine." />
+                  <Region styleClass="login-hero-rule" />
+                  <Label maxWidth="420.0" styleClass="login-hero-subtitle" wrapText="true"
+                         text="Compra tus boletos, elige tu asiento y lleva contigo la mejor experiencia de cine. Todo desde un solo lugar." />
                </children>
-            </StackPane>
-
+            </VBox>
          </children>
-      </HBox>
-   </children>
+      </StackPane>
+
+      <!-- ================= Formulario ================= -->
+      <VBox alignment="CENTER" prefWidth="445.0" minWidth="380.0" spacing="14.0"
+            styleClass="login-form-panel">
+         <padding>
+            <Insets bottom="34.0" left="46.0" right="46.0" top="34.0" />
+         </padding>
+         <children>
+            <ImageView fitWidth="58.0" fitHeight="58.0" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/imagenes/eva/cine_kinal_logo.png" />
+               </image>
+            </ImageView>
+
+            <VBox alignment="CENTER" spacing="4.0">
+               <children>
+                  <Label styleClass="login-form-title" text="Iniciar sesión" />
+                  <Label styleClass="login-form-subtitle" wrapText="true" textAlignment="CENTER"
+                         text="Accede con tu cuenta de empleado o de cliente" />
+               </children>
+            </VBox>
+
+            <Region maxWidth="Infinity" styleClass="login-divider">
+               <VBox.margin>
+                  <Insets bottom="6.0" top="6.0" />
+               </VBox.margin>
+            </Region>
+
+            <VBox spacing="6.0">
+               <children>
+                  <Label styleClass="login-form-label" text="USUARIO" />
+                  <TextField fx:id="txtUser" maxWidth="Infinity" promptText="Escribe tu usuario"
+                             styleClass="login-field" />
+               </children>
+            </VBox>
+
+            <VBox spacing="6.0">
+               <children>
+                  <Label styleClass="login-form-label" text="CONTRASEÑA" />
+                  <PasswordField fx:id="pwdPassword" maxWidth="Infinity" promptText="Escribe tu contraseña"
+                                 styleClass="login-field" />
+               </children>
+            </VBox>
+
+            <Button fx:id="btnLogin" maxWidth="Infinity" mnemonicParsing="false"
+                    onMouseClicked="#onLogin" styleClass="btn-gold" text="INGRESAR">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Button>
+
+            <HBox alignment="CENTER" spacing="2.0">
+               <children>
+                  <Label styleClass="login-form-subtitle" text="¿No tienes cuenta?" />
+                  <Hyperlink onMouseClicked="#onRegister" styleClass="login-link"
+                             text="Regístrate aquí" />
+               </children>
+            </HBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Label maxWidth="Infinity" styleClass="login-footer" textAlignment="CENTER"
+                   text="© 2026 Cine Kinal · Fundación Kinal" />
+         </children>
+      </VBox>
+
+   </HBox>
 </StackPane>

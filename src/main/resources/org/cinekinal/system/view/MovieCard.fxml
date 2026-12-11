@@ -1,26 +1,45 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
-<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<fx:root type="javafx.scene.layout.VBox" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+<fx:root fx:id="cardRoot" type="javafx.scene.layout.VBox" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
          stylesheets="@../styles/cine-kinal-theme.css"
-         spacing="8" alignment="CENTER"
-         prefWidth="180" prefHeight="260"
-         styleClass="kinal-movie-card">
+         spacing="0" styleClass="movie-card"
+         prefWidth="186" prefHeight="240">
+
     <padding>
-        <Insets top="8" right="8" bottom="8" left="8"/>
+        <Insets top="9" right="9" bottom="9" left="9"/>
     </padding>
+
     <children>
-        <ImageView fx:id="posterView" styleClass="kinal-movie-poster"
-                   fitWidth="164" fitHeight="220" preserveRatio="true"/>
-        <Text fx:id="titleText" styleClass="kinal-movie-title"
-              wrappingWidth="164" textAlignment="CENTER"/>
-        <Text fx:id="metaText" styleClass="kinal-movie-meta"
-              wrappingWidth="164" textAlignment="CENTER"/>
+        <StackPane prefHeight="222" styleClass="poster-frame">
+            <children>
+                <ImageView fx:id="posterView" fitWidth="166" fitHeight="218" preserveRatio="true"/>
+                <Region mouseTransparent="true" styleClass="movie-card-scrim"/>
+                <VBox alignment="BOTTOM_LEFT" maxWidth="166" spacing="2"
+                      StackPane.alignment="BOTTOM_LEFT">
+                    <padding>
+                        <Insets top="24" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <children>
+                        <Label fx:id="titleText" maxWidth="146" styleClass="movie-title"
+                               textAlignment="LEFT" wrapText="true"/>
+                        <Label fx:id="metaText" maxWidth="146" styleClass="movie-meta"
+                               textAlignment="LEFT" wrapText="true"/>
+                    </children>
+                </VBox>
+                <Label fx:id="ratingBadge" styleClass="movie-rating-badge" text="PG-13"
+                       StackPane.alignment="TOP_RIGHT">
+                    <StackPane.margin>
+                        <Insets right="7" top="7"/>
+                    </StackPane.margin>
+                </Label>
+            </children>
+        </StackPane>
     </children>
 </fx:root>
-

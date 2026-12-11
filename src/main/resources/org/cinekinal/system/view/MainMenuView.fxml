@@ -3,42 +3,265 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-            prefHeight="560.0" prefWidth="860.0" stylesheets="@../styles/LoginStyles.css"
-            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="org.cinekinal.system.controller.MainMenuController">
-    <top>
-        <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="panel-formulario">
-            <padding>
-                <Insets bottom="18.0" left="30.0" right="30.0" top="18.0" />
-            </padding>
+<StackPane prefWidth="1200.0" prefHeight="760.0" styleClass="dash-root"
+           stylesheets="@../styles/LoginStyles.css"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.cinekinal.system.controller.MainMenuController">
+
+   <BorderPane>
+
+      <!-- ===================== SIDEBAR ===================== -->
+      <left>
+         <VBox minWidth="260.0" prefWidth="260.0" maxWidth="260.0" styleClass="dash-sidebar">
             <children>
-                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
-                    <children>
-                        <Label fx:id="lblWelcome" styleClass="eva-title" text="Bienvenido" />
-                        <Label fx:id="lblAccountType" styleClass="eva-subtitle" text="-" />
-                    </children>
-                </VBox>
-                <Button mnemonicParsing="false" onMouseClicked="#onLogout" styleClass="eva-button-ghost" text="CERRAR SESIÓN" />
+               <HBox alignment="CENTER_LEFT" spacing="11.0" styleClass="sidebar-brand">
+                  <children>
+                     <ImageView fitWidth="42.0" fitHeight="42.0" preserveRatio="true">
+                        <image>
+                           <Image url="@../resources/imagenes/eva/cine_kinal_logo.png" />
+                        </image>
+                     </ImageView>
+                     <VBox spacing="1.0">
+                        <children>
+                           <Label styleClass="sidebar-brand-name" text="Cine Kinal" />
+                           <Label styleClass="sidebar-brand-sub" text="SISTEMA DE CARTELERA" />
+                        </children>
+                     </VBox>
+                  </children>
+               </HBox>
+
+               <Region styleClass="sidebar-divider" />
+
+               <Label styleClass="sidebar-section-title" text="MENÚ PRINCIPAL" />
+
+               <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                           styleClass="sidebar-scroll">
+                  <content>
+                     <VBox fx:id="vboxSidebar" spacing="4.0">
+                        <padding>
+                           <Insets bottom="12.0" left="12.0" right="12.0" top="2.0" />
+                        </padding>
+                     </VBox>
+                  </content>
+               </ScrollPane>
+
+               <Region styleClass="sidebar-divider" />
+
+               <VBox spacing="10.0">
+                  <padding>
+                     <Insets bottom="14.0" left="12.0" right="12.0" top="12.0" />
+                  </padding>
+                  <children>
+                     <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="sidebar-user-chip">
+                        <children>
+                           <Label fx:id="lblAvatar" styleClass="sidebar-avatar" text="CK" />
+                           <VBox spacing="1.0" HBox.hgrow="ALWAYS">
+                              <children>
+                                 <Label fx:id="lblSidebarUser" styleClass="sidebar-user-name" text="Sesión activa" />
+                                 <Label fx:id="lblSidebarRole" styleClass="sidebar-user-role" text="Cine Kinal" />
+                              </children>
+                           </VBox>
+                        </children>
+                     </HBox>
+                     <Button maxWidth="Infinity" mnemonicParsing="false" onMouseClicked="#onLogout"
+                             styleClass="boton-logout" text="CERRAR SESIÓN" />
+                  </children>
+               </VBox>
             </children>
-        </HBox>
-    </top>
-    <left>
-        <VBox fx:id="vboxSidebar" spacing="10.0" styleClass="eva-sidebar" prefWidth="260.0" BorderPane.alignment="CENTER">
-            <padding>
-                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-            </padding>
-        </VBox>
-    </left>
-    <center>
-        <VBox alignment="CENTER" styleClass="panel-formulario" BorderPane.alignment="CENTER">
+         </VBox>
+      </left>
+
+      <!-- ===================== CONTENIDO ===================== -->
+      <center>
+         <VBox styleClass="dash-root">
             <children>
-                <Label styleClass="eva-subtitle" text="Selecciona una opción del menú" />
+
+               <!-- Header -->
+               <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="dash-header">
+                  <padding>
+                     <Insets bottom="14.0" left="26.0" right="26.0" top="14.0" />
+                  </padding>
+                  <children>
+                     <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                        <children>
+                           <Label styleClass="section-kicker" text="PANEL PRINCIPAL" />
+                           <Label fx:id="lblWelcome" styleClass="dash-header-title" text="Bienvenido" />
+                           <Label fx:id="lblAccountType" styleClass="dash-header-date" text="-" />
+                        </children>
+                     </VBox>
+                     <VBox alignment="CENTER_RIGHT" spacing="2.0">
+                        <children>
+                           <Label fx:id="lblDate" styleClass="dash-header-date" text="" />
+                           <Label styleClass="dash-header-user" text="Cine Kinal · Fundación Kinal" />
+                        </children>
+                     </VBox>
+                  </children>
+               </HBox>
+
+               <!-- Cuerpo desplazable -->
+               <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="dash-scroll">
+                  <content>
+                     <VBox spacing="18.0">
+                        <padding>
+                           <Insets bottom="24.0" left="26.0" right="26.0" top="20.0" />
+                        </padding>
+                        <children>
+
+                           <!-- Banner -->
+                           <StackPane minHeight="172.0" prefHeight="172.0" styleClass="dash-banner">
+                              <children>
+                                 <Region styleClass="banner-image" />
+                                 <Region styleClass="banner-overlay" />
+
+                                 <VBox alignment="CENTER_LEFT" maxWidth="640.0" pickOnBounds="false"
+                                       spacing="8.0" StackPane.alignment="CENTER_LEFT">
+                                    <padding>
+                                       <Insets bottom="20.0" left="28.0" right="20.0" top="20.0" />
+                                    </padding>
+                                    <children>
+                                       <Label styleClass="banner-kicker" text="BIENVENIDO A CINE KINAL" />
+                                       <Label styleClass="banner-title" text="Tu cartelera, tus boletos, tu función." />
+                                       <Label maxWidth="560.0" styleClass="banner-subtitle" wrapText="true"
+                                              text="Explora la cartelera, elige tu sala y asegura tu asiento. La mejor experiencia de cine empieza aquí." />
+                                    </children>
+                                 </VBox>
+
+                                 <Label fx:id="lblBannerMovies" styleClass="banner-badge" text="CARTELERA DISPONIBLE"
+                                        StackPane.alignment="TOP_RIGHT">
+                                    <StackPane.margin>
+                                       <Insets right="16.0" top="16.0" />
+                                    </StackPane.margin>
+                                 </Label>
+                              </children>
+                           </StackPane>
+
+                           <!-- KPIs -->
+                           <HBox spacing="14.0">
+                              <children>
+                                 <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="12.0"
+                                       styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                                    <children>
+                                       <Label alignment="CENTER" style="-fx-min-width: 40px; -fx-min-height: 40px; -fx-max-width: 40px; -fx-max-height: 40px; -fx-background-color: #F49900; -fx-background-radius: 10; -fx-text-fill: #070B1F; -fx-font-size: 17px; -fx-font-weight: bold;" text="P" />
+                                       <VBox spacing="1.0">
+                                          <children>
+                                             <Label fx:id="lblKpiMovies" styleClass="kpi-value" text="—" />
+                                             <Label styleClass="kpi-label" text="PELÍCULAS EN CARTELERA" />
+                                          </children>
+                                       </VBox>
+                                    </children>
+                                 </HBox>
+                                 <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="12.0"
+                                       styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                                    <children>
+                                       <Label alignment="CENTER" style="-fx-min-width: 40px; -fx-min-height: 40px; -fx-max-width: 40px; -fx-max-height: 40px; -fx-background-color: #2563EB; -fx-background-radius: 10; -fx-text-fill: #FFFFFF; -fx-font-size: 17px; -fx-font-weight: bold;" text="F" />
+                                       <VBox spacing="1.0">
+                                          <children>
+                                             <Label fx:id="lblKpiShowtimes" styleClass="kpi-value" text="—" />
+                                             <Label styleClass="kpi-label" text="FUNCIONES HOY" />
+                                          </children>
+                                       </VBox>
+                                    </children>
+                                 </HBox>
+                                 <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="12.0"
+                                       styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                                    <children>
+                                       <Label alignment="CENTER" style="-fx-min-width: 40px; -fx-min-height: 40px; -fx-max-width: 40px; -fx-max-height: 40px; -fx-background-color: #15803D; -fx-background-radius: 10; -fx-text-fill: #FFFFFF; -fx-font-size: 17px; -fx-font-weight: bold;" text="B" />
+                                       <VBox spacing="1.0">
+                                          <children>
+                                             <Label fx:id="lblKpiTickets" styleClass="kpi-value" text="—" />
+                                             <Label styleClass="kpi-label" text="BOLETOS VENDIDOS HOY" />
+                                          </children>
+                                       </VBox>
+                                    </children>
+                                 </HBox>
+                                 <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="12.0"
+                                       styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                                    <children>
+                                       <Label alignment="CENTER" style="-fx-min-width: 40px; -fx-min-height: 40px; -fx-max-width: 40px; -fx-max-height: 40px; -fx-background-color: #F49900; -fx-background-radius: 10; -fx-text-fill: #070B1F; -fx-font-size: 17px; -fx-font-weight: bold;" text="Q" />
+                                       <VBox spacing="1.0">
+                                          <children>
+                                             <Label fx:id="lblKpiRevenue" styleClass="kpi-value" text="—" />
+                                             <Label styleClass="kpi-label" text="RECAUDACIÓN DEL DÍA" />
+                                          </children>
+                                       </VBox>
+                                    </children>
+                                 </HBox>
+                              </children>
+                           </HBox>
+
+                           <!-- Fila inferior: cartelera destacada + accesos rápidos -->
+                           <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+                              <children>
+                                 <VBox spacing="12.0" styleClass="content-card" HBox.hgrow="ALWAYS">
+                                    <children>
+                                       <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                          <children>
+                                             <VBox spacing="1.0" HBox.hgrow="ALWAYS">
+                                                <children>
+                                                   <Label styleClass="content-card-title" text="Cartelera destacada" />
+                                                   <Label styleClass="content-card-sub" text="Las películas disponibles en este momento" />
+                                                </children>
+                                             </VBox>
+                                             <Button mnemonicParsing="false" onMouseClicked="#onGoCartelera"
+                                                     styleClass="btn-outline-gold" text="VER CARTELERA" />
+                                          </children>
+                                       </HBox>
+                                       <HBox fx:id="featuredMovies" spacing="12.0" VBox.vgrow="ALWAYS" />
+                                    </children>
+                                 </VBox>
+
+                                 <VBox prefWidth="290.0" minWidth="270.0" spacing="10.0" styleClass="content-card">
+                                    <children>
+                                       <Label styleClass="content-card-title" text="Accesos rápidos" />
+                                       <Label styleClass="content-card-sub" text="Atajos a las acciones más frecuentes" />
+                                       <Button maxWidth="Infinity" mnemonicParsing="false"
+                                               onMouseClicked="#onGoCartelera" styleClass="quick-btn"
+                                               text="Comprar boletos" />
+                                       <Button maxWidth="Infinity" mnemonicParsing="false"
+                                               onMouseClicked="#onGoCartelera" styleClass="quick-btn"
+                                               text="Ver cartelera completa" />
+                                       <Button fx:id="btnQuickMyTickets" maxWidth="Infinity" mnemonicParsing="false"
+                                               onMouseClicked="#onGoMyTickets" styleClass="quick-btn"
+                                               text="Mis boletos" />
+                                       <Separator opacity="0.25" />
+                                       <Label styleClass="content-card-sub" wrapText="true"
+                                              text="Consejo: presenta el código QR de tu boleto en la entrada para validar tu acceso a la sala." />
+                                    </children>
+                                 </VBox>
+                              </children>
+                           </HBox>
+
+                        </children>
+                     </VBox>
+                  </content>
+               </ScrollPane>
+
             </children>
-        </VBox>
-    </center>
-</BorderPane>
+         </VBox>
+      </center>
+
+   </BorderPane>
+
+   <!-- Botón flotante de configuración / tema -->
+   <Button fx:id="gearBtn" mnemonicParsing="false" onMouseClicked="#onToggleTheme"
+           styleClass="gear-btn" text="⚙" StackPane.alignment="BOTTOM_RIGHT">
+      <tooltip>
+         <Tooltip text="Cambiar tema claro / oscuro" />
+      </tooltip>
+      <StackPane.margin>
+         <Insets bottom="22.0" right="22.0" />
+      </StackPane.margin>
+   </Button>
+
+</StackPane>

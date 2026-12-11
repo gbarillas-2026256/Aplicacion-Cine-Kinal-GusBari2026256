@@ -1,8 +1,56 @@
 # Cine Kinal — Sistema de Administración Cinematográfica
 
-Aplicación de escritorio desarrollada en **Java 21 + JavaFX** para la gestión integral de un cine: cartelera, venta de boletos con código QR, verificación de entradas, administración de películas y salas, control de empleados con jerarquías, reportes de ingresos y cortes de caja.
+![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
+![JavaFX](https://img.shields.io/badge/JavaFX-21-2C2255)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-3.9-C71A36?logo=apachemaven&logoColor=white)
+![Versión](https://img.shields.io/badge/versión-1.1.0-F49900)
 
-> Proyecto de portafolio. Desarrollado como proyecto bimestral (4.º bimestre) por Gustavo Barillas — carné 2026256.
+Aplicación de escritorio desarrollada en **Java 21 + JavaFX 21** para la gestión integral de un cine: cartelera, venta de boletos con código QR, verificación de entradas, administración de películas y salas, control de empleados con jerarquías, reportes de ingresos y cortes de caja.
+
+El proyecto incluye un **rediseño visual v1.1.0** con tema oscuro/claro, identidad navy/oro, login split-screen, dashboard con KPI cards y cartelera con pósters reales.
+
+> Proyecto de portafolio. Desarrollado como proyecto bimestral (4.º bimestre) por **Gustavo Barillas — carné 2026256**.
+
+---
+
+## Vista previa
+
+| Login | Registro |
+|:---:|:---:|
+| ![Login de Cine Kinal](docs/capturas/login.png) | ![Registro de Cine Kinal](docs/capturas/registro.png) |
+| **Panel principal** | **Cartelera y compra** |
+| ![Panel principal](docs/capturas/menu.png) | ![Cartelera con pósters reales](docs/capturas/cartelera.png) |
+| **Tema claro** | |
+| ![Panel principal en tema claro](docs/capturas/menu-claro.png) | |
+
+*Capturas tomadas desde el `.exe` empaquetado con `jpackage`.*
+
+---
+
+## Diseño
+
+Rediseño **v1.1.0** con la identidad visual de Cine Kinal:
+
+- **Login split-screen** con póster real, overlay cinematográfico y panel blanco de formulario; foco dorado en los campos.
+- **Panel principal** con sidebar de 260 px, banner de sala, 4 KPI cards, cartelera destacada, accesos rápidos y botón flotante ⚙ para preferencias.
+- **Cartelera** con tarjetas de póster real, título/género/duración sobre un degradado, filtros HOY/MAÑANA/TODAS, selector de fecha, mapa de asientos y panel lateral de detalle.
+- **Registro** con la misma estética split-screen, formulario blanco y validación visual.
+- **Tema oscuro por defecto** y **tema claro** completo, conmutables desde el engranaje del panel principal.
+- Las demás pantallas heredan la hoja maestra `cine-kinal-theme.css` y los componentes compartidos.
+
+| Token | Valor | Uso |
+|---|---|---|
+| Navy profundo | `#070B1F` | Fondos principales, sidebar y cabeceras |
+| Navy superficie | `#0E1430` | Tarjetas y paneles |
+| Oro Kinal | `#F49900` | Acento principal, botones y bordes activos |
+| Oro suave | `#B8A839` | Acento secundario y textos sobre oscuro |
+| Éxito | `#15803D` | Asientos libres y estados correctos |
+| Peligro | `#B91C1C` | Asientos ocupados y errores |
+| Advertencia | `#B45309` | Alertas y pendientes |
+| Fondo claro | `#F0F2F5` | Área de contenido en tema claro |
+
+La tipografía es **Segoe UI**. Los íconos KPI usan chips sólidos con letras (P, F, B, Q) y el engranaje de preferencias se mantiene como botón flotante.
 
 ---
 
@@ -43,6 +91,7 @@ Aplicación de escritorio desarrollada en **Java 21 + JavaFX** para la gestión 
 | JUnit 5 | 5.11.0 |
 | Mockito | 5.14.2 |
 | Maven | 3.9+ |
+| Empaquetado | `jpackage` (app-image y MSI) |
 
 ---
 
@@ -66,10 +115,19 @@ mysql -h 127.0.0.1 -P 3306 -u root -p < database/cine_db_completo.sql
 ```
 
 El script crea:
+
 - La base de datos `cine_db_gb2026256_in4av`.
 - El usuario `IN4AV` con permisos sobre esa base.
 - Las 12 tablas, índices y 31 procedimientos almacenados.
 - Datos iniciales: puestos, usuario Dueño, sala IMAX, 3 películas y funciones de ejemplo.
+
+Después del esquema, carga funciones de demostración para **hoy y mañana** (el script es idempotente y usa `CURDATE()`):
+
+```powershell
+mysql -h 127.0.0.1 -P 3306 -u IN4AV -p < database/08_datos_demo_cartelera.sql
+```
+
+Esto permite ver la cartelera con los tres pósters desde el primer arranque.
 
 ### 2. Configurar la conexión (opcional)
 
@@ -93,13 +151,15 @@ mvn clean compile
 mvn javafx:run
 ```
 
+Inicia sesión con el usuario de prueba `duenio` / `admin123`, o crea una cuenta de cliente desde **Regístrate aquí**.
+
 ### 4. Pruebas
 
 ```powershell
-mvn -B test
+mvn -B clean package
 ```
 
-Resultado esperado: **73 pruebas, 0 fallos** (servicios, modelos y utilidades).
+Resultado esperado: **73 pruebas, 0 fallos** (servicios, modelos y utilidades) y `BUILD SUCCESS`.
 
 ### 5. Regresión de base de datos
 
@@ -126,11 +186,21 @@ Resultado esperado: `REGRESION OK: 14 verificaciones de integridad pasaron` y c�
 # JAR ejecutable con dependencias (fat JAR)
 mvn clean package
 
-# Ejecutar el JAR
-java -jar target/aplicacion-cine-solitario-gb2026256-1.1.0.jar
+# App-image (.exe) + instalador MSI v1.1.0
+powershell -ExecutionPolicy Bypass -File scripts/package-windows.ps1
 ```
 
-El instalador `.exe` / MSI se genera con `jpackage` (ver `docs/EMPAQUETADO.md`).
+Artefactos generados:
+
+| Artefacto | Ruta |
+|---|---|
+| Fat JAR | `target/aplicacion-cine-solitario-gb2026256-1.1.0.jar` |
+| App-image `.exe` | `target/dist/app-image/CineKinal/CineKinal.exe` |
+| Instalador MSI | `target/dist-msi/CineKinal-1.1.0.msi` |
+
+El script usa `jpackage` y requiere **WiX Toolset 3.x** para el MSI. El smoke test verificado incluye arranque del `.exe`, login con `duenio/admin123`, panel principal, cartelera y registro.
+
+Ver `docs/EMPAQUETADO.md` para el detalle del proceso.
 
 ---
 
@@ -138,22 +208,25 @@ El instalador `.exe` / MSI se genera con `jpackage` (ver `docs/EMPAQUETADO.md`).
 
 ```
 Aplicacion-Cine-Kinal-GusBari2026256/
-├── database/                  # Scripts SQL (DDL, datos, procedimientos, regresión)
-├── docs/                      # Documentación técnica
+├── database/                  # DDL, datos, procedimientos, regresión y demo de cartelera
+├── docs/                      # Documentación técnica y capturas de producción
+│   └── capturas/              # Login, registro, panel, cartelera y tema claro
+├── scripts/                   # Empaquetado Windows (.exe + MSI)
 ├── src/
 │   ├── main/
 │   │   ├── java/org/cinekinal/system/
 │   │   │   ├── ClasePrincipal.java      # Punto de entrada JavaFX
+│   │   │   ├── Launcher.java            # Entrada del fat JAR / jpackage
 │   │   │   ├── config/                  # AppConfig + ConexionDB
 │   │   │   ├── controller/              # 17 controladores FXML
 │   │   │   ├── model/                   # 16 entidades y enums
 │   │   │   ├── repository/              # 11 repositorios JDBC
 │   │   │   ├── service/                 # 6 servicios de negocio
-│   │   │   └── utils/                   # Sesión, validaciones, QR, escenas
+│   │   │   └── utils/                   # Sesión, escenas, tema, pósters, QR y validaciones
 │   │   └── resources/org/cinekinal/system/
 │   │       ├── view/                    # 17 vistas FXML
 │   │       ├── styles/                  # 5 hojas de estilo CSS
-│   │       └── resources/imagenes/      # Logos e imágenes
+│   │       └── resources/imagenes/      # Logo, banners y pósters reales
 │   └── test/java/org/cinekinal/system/  # 10 clases de prueba (73 tests)
 ├── pom.xml
 └── README.md
@@ -165,10 +238,16 @@ Aplicacion-Cine-Kinal-GusBari2026256/
 
 | Documento | Contenido |
 |---|---|
-| [`docs/ESTADO_ACTUAL_PARA_IA.md`](docs/ESTADO_ACTUAL_PARA_IA.md) | Estado del proyecto, funcionalidades, pendientes y resultados de pruebas |
+| [`docs/ESTADO_ACTUAL_PARA_IA.md`](docs/ESTADO_ACTUAL_PARA_IA.md) | Estado del proyecto, rediseño, funcionalidades, pendientes y resultados de pruebas |
 | [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) | Capas, patrones, flujos de autenticación y compra |
 | [`docs/ESQUEMA_BD.md`](docs/ESQUEMA_BD.md) | Tablas, relaciones y procedimientos almacenados |
 | [`docs/EMPAQUETADO.md`](docs/EMPAQUETADO.md) | Generación de `.exe` y MSI con `jpackage` |
+
+---
+
+## Créditos de imágenes
+
+Los pósters y fotogramas de **Spider-Man: Across the Spider-Verse**, **Interstellar** y **Evangelion: 3.0+1.0 Thrice Upon a Time** se utilizan únicamente con fines académicos y de demostración en este proyecto de portafolio. Los derechos pertenecen a sus respectivos titulares.
 
 ---
 

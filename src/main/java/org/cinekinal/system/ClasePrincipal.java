@@ -9,7 +9,7 @@ public class ClasePrincipal extends Application {
 
     @Override
     public void start(Stage stagePrincipal) {
-        stagePrincipal.setTitle("Sistema de Administración Cinematográfica");
+        stagePrincipal.setTitle("Cine Kinal · Sistema de Administración Cinematográfica");
         SceneManager.getInstanciaSceneManager().setStagePrincipal(stagePrincipal);
 
         ViewFactory viewFactory = new ViewFactory();

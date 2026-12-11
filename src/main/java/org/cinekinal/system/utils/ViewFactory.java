@@ -50,8 +50,8 @@ public class ViewFactory {
             boolean esDialogo = "login".equals(nameFile) || "register".equals(nameFile);
 
             switch (nameFile) {
-                case "login" -> { fxmlFile = "LoginView.fxml"; width = 820; height = 500; }
-                case "register" -> { fxmlFile = "RegisterView.fxml"; width = 900; height = 560; }
+                case "login" -> { fxmlFile = "LoginView.fxml"; width = 1100; height = 680; }
+                case "register" -> { fxmlFile = "RegisterView.fxml"; width = 1120; height = 700; }
                 case "mainmenu" -> fxmlFile = "MainMenuView.fxml";
                 case "users" -> fxmlFile = "ManageUsersView.fxml";
                 case "solicitudes", "requests" -> fxmlFile = "RequestsView.fxml";
