@@ -125,6 +125,9 @@
                              </children>
                           </HBox>
                           <TableView fx:id="tableIncome" styleClass="tabla-usuarios" VBox.vgrow="ALWAYS">
+                              <columnResizePolicy>
+                                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                              </columnResizePolicy>
                              <columns>
                                 <TableColumn fx:id="colIncomeDate" prefWidth="280.0" text="FECHA DE FUNCIÓN" />
                                 <TableColumn fx:id="colIncomeTickets" prefWidth="260.0" text="BOLETOS VENDIDOS" />
@@ -143,6 +146,9 @@
                        <children>
                           <Label styleClass="tarjeta-titulo" text="INGRESOS HISTÓRICOS GENERADOS POR CADA TÍTULO" />
                           <TableView fx:id="tableMovieIncome" styleClass="tabla-usuarios" VBox.vgrow="ALWAYS">
+                              <columnResizePolicy>
+                                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                              </columnResizePolicy>
                              <columns>
                                 <TableColumn fx:id="colMovieTitle" prefWidth="380.0" text="TÍTULO DE LA PELÍCULA" />
                                 <TableColumn fx:id="colMovieTickets" prefWidth="240.0" text="BOLETOS VENDIDOS" />
@@ -172,6 +178,9 @@
                           </HBox>
                           <Label styleClass="tarjeta-titulo" text="CIERRES DE CAJA REPORTADOS POR EL PERSONAL" />
                           <TableView fx:id="tableClosings" prefHeight="230.0" styleClass="tabla-usuarios">
+                              <columnResizePolicy>
+                                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                              </columnResizePolicy>
                              <columns>
                                 <TableColumn fx:id="colClosingDate" prefWidth="110.0" text="FECHA" />
                                 <TableColumn fx:id="colClosingEmployee" prefWidth="200.0" text="EMPLEADO" />
@@ -184,6 +193,9 @@
                           </TableView>
                           <Label styleClass="tarjeta-titulo" text="DESGLOSE DE DULCERÍA DEL CORTE SELECCIONADO" />
                           <TableView fx:id="tableClosingDetails" prefHeight="160.0" styleClass="tabla-usuarios" VBox.vgrow="ALWAYS">
+                              <columnResizePolicy>
+                                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                              </columnResizePolicy>
                              <columns>
                                 <TableColumn fx:id="colDetCategory" prefWidth="160.0" text="CATEGORÍA" />
                                 <TableColumn fx:id="colDetDescription" prefWidth="380.0" text="DESCRIPCIÓN" />

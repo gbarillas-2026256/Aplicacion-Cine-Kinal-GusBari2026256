@@ -60,7 +60,10 @@
                             <children>
                                 <Label styleClass="tarjeta-titulo" text="1. ENTRADAS VENDIDAS HOY (calculado por el sistema)" />
                                 <Label styleClass="eva-subtitle" text="Esto NO se captura a mano: sale de los boletos ya registrados en el sistema." />
-                                <TableView fx:id="tableAdmissions" prefHeight="150.0">
+                                <TableView fx:id="tableAdmissions" prefHeight="150.0" styleClass="tabla-generica">
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                    </columnResizePolicy>
                                     <columns>
                                         <TableColumn fx:id="colMovie" prefWidth="450.0" text="PELÍCULA" />
                                         <TableColumn fx:id="colTickets" prefWidth="150.0" text="BOLETOS" />
@@ -109,7 +112,10 @@
                                         <Button mnemonicParsing="false" onAction="#onAddLine" styleClass="eva-button-primary" text="AGREGAR" />
                                     </children>
                                 </HBox>
-                                <TableView fx:id="tableConcessions" prefHeight="180.0">
+                                <TableView fx:id="tableConcessions" prefHeight="180.0" styleClass="tabla-generica">
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                    </columnResizePolicy>
                                     <columns>
                                         <TableColumn fx:id="colCategory" prefWidth="140.0" text="CATEGORÍA" />
                                         <TableColumn fx:id="colDescription" prefWidth="330.0" text="DESCRIPCIÓN" />

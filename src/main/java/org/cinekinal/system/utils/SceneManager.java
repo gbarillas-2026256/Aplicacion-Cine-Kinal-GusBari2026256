@@ -47,20 +47,19 @@ public class SceneManager {
             }
 
             if (maximize) {
-                if (!mainStage.isMaximized()) {
-                    mainStage.setMaximized(true);
-                }
-                Platform.runLater(() -> {
-                    if (!mainStage.isMaximized()) {
-                        mainStage.setMaximized(true);
-                    }
-                });
+                // Se muestra el stage y se maximiza en el siguiente pulso
+                // para evitar transiciones de tamaño inconsistentes.
+                // El empaquetado con jpackage fuerza renderizado software
+                // (-Dprism.order=sw) para evitar la ventana inicial en blanco
+                // del pipeline gráfico por hardware.
+                mainStage.show();
+                Platform.runLater(() -> mainStage.setMaximized(true));
             } else {
                 mainStage.setMaximized(false);
                 mainStage.sizeToScene();
                 mainStage.centerOnScreen();
+                mainStage.show();
             }
-            mainStage.show();
         } catch (Exception e) {
             System.out.println("Error al cambiar de vista: " + e.getMessage());
         }

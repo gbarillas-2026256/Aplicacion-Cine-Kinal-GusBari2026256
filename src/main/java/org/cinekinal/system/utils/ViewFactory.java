@@ -47,10 +47,10 @@ public class ViewFactory {
             String fxmlFile;
             int width = 0;
             int height = 0;
-            boolean esDialogo = "login".equals(nameFile) || "register".equals(nameFile);
+            boolean esDialogo = "register".equals(nameFile);
 
             switch (nameFile) {
-                case "login" -> { fxmlFile = "LoginView.fxml"; width = 1100; height = 680; }
+                case "login" -> fxmlFile = "LoginView.fxml";
                 case "register" -> { fxmlFile = "RegisterView.fxml"; width = 1120; height = 700; }
                 case "mainmenu" -> fxmlFile = "MainMenuView.fxml";
                 case "users" -> fxmlFile = "ManageUsersView.fxml";
@@ -83,10 +83,6 @@ public class ViewFactory {
     
     
     public void viewLogin(){
-        if (SceneManager.getInstanciaSceneManager().getStagePrincipal() != null) {
-            SceneManager.getInstanciaSceneManager().getStagePrincipal().setMaximized(false);
-            SceneManager.getInstanciaSceneManager().getStagePrincipal().setFullScreen(false);
-        }
         loadScene("login");
     }
     

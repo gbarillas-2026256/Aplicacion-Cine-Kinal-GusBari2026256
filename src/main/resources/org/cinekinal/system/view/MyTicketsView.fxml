@@ -48,6 +48,9 @@
                      <children>
                         <Label styleClass="tarjeta-titulo" text="TUS BOLETOS COMPRADOS (SELECCIONA UNO)" />
                         <TableView fx:id="tableTickets" styleClass="tabla-usuarios" VBox.vgrow="ALWAYS">
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
                            <columns>
                               <TableColumn fx:id="colMovie" prefWidth="135.0" text="PELÍCULA" />
                               <TableColumn fx:id="colTheater" prefWidth="75.0" text="SALA" />

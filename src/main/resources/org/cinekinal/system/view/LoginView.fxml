@@ -18,7 +18,7 @@
            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="org.cinekinal.system.controller.LoginController">
 
-   <HBox maxWidth="1000.0" maxHeight="620.0" styleClass="login-card">
+   <HBox styleClass="login-card-fullscreen">
 
       <!-- ================= Panel visual ================= -->
       <StackPane prefWidth="555.0" minWidth="420.0" HBox.hgrow="ALWAYS" styleClass="login-visual">
@@ -67,8 +67,8 @@
       </StackPane>
 
       <!-- ================= Formulario ================= -->
-      <VBox alignment="CENTER" prefWidth="445.0" minWidth="380.0" spacing="14.0"
-            styleClass="login-form-panel">
+      <VBox alignment="CENTER" prefWidth="445.0" minWidth="380.0" maxWidth="Infinity"
+            HBox.hgrow="ALWAYS" spacing="14.0" styleClass="login-form-panel">
          <padding>
             <Insets bottom="34.0" left="46.0" right="46.0" top="34.0" />
          </padding>

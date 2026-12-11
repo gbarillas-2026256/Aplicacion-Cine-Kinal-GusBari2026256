@@ -73,6 +73,9 @@
                              </children>
                           </HBox>
                           <TableView fx:id="tableOccupancy" styleClass="tabla-usuarios" VBox.vgrow="ALWAYS">
+                              <columnResizePolicy>
+                                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                              </columnResizePolicy>
                              <columns>
                                 <TableColumn fx:id="colOccupancyMovie" prefWidth="320.0" text="TÍTULO DE LA PELÍCULA" />
                                 <TableColumn fx:id="colOccupancyTheaterSchedule" prefWidth="280.0" text="SALA, FECHA Y HORA" />
@@ -92,6 +95,9 @@
                        <children>
                           <Label styleClass="tarjeta-titulo" text="RANKING DE POPULARIDAD POR NÚMERO DE ESPECTADORES" />
                           <TableView fx:id="tableTopAttendance" styleClass="tabla-usuarios" VBox.vgrow="ALWAYS">
+                              <columnResizePolicy>
+                                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                              </columnResizePolicy>
                              <columns>
                                 <TableColumn fx:id="colAttendanceRanking" prefWidth="480.0" text="POSICIÓN / PELÍCULA" />
                                 <TableColumn fx:id="colAttendanceTickets" prefWidth="320.0" text="TOTAL DE ASISTENTES / ENTRADAS" />
@@ -124,6 +130,9 @@
                           <!-- Tabla de Cortes / Reportes de Turno -->
                           <Label styleClass="tarjeta-titulo" text="CIERRES DE TURNO Y MENSAJES DE INCIDENCIA REGISTRADOS POR EL PERSONAL" />
                           <TableView fx:id="tableShifts" prefHeight="170.0" styleClass="tabla-usuarios">
+                              <columnResizePolicy>
+                                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                              </columnResizePolicy>
                              <columns>
                                 <TableColumn fx:id="colShiftDate" prefWidth="95.0" text="FECHA" />
                                 <TableColumn fx:id="colShiftRecord" prefWidth="140.0" text="HORA REGISTRO" />
@@ -164,6 +173,9 @@
                                    <children>
                                       <Label styleClass="eva-label" text="🍿 CUENTA DE DULCERÍA (COMBOS, PALOMITAS, BEBIDAS)" />
                                       <TableView fx:id="tableShiftDetails" prefHeight="110.0" styleClass="tabla-usuarios" VBox.vgrow="ALWAYS">
+                                          <columnResizePolicy>
+                                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                          </columnResizePolicy>
                                          <columns>
                                             <TableColumn fx:id="colDetCategory" prefWidth="110.0" text="CATEGORÍA" />
                                             <TableColumn fx:id="colDetDescription" prefWidth="170.0" text="DESCRIPCIÓN" />

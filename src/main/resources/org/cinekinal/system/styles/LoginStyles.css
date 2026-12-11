@@ -23,6 +23,22 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.62), 44, 0, 0, 20);
 }
 
+/* Login maximizado: el split-screen ocupa todo el viewport, sin
+   esquinas redondeadas ni sombra de tarjeta centrada. */
+.login-card-fullscreen {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-border-width: 0;
+    -fx-effect: null;
+}
+.login-card-fullscreen .login-visual,
+.login-card-fullscreen .login-visual-overlay {
+    -fx-background-radius: 0;
+}
+.login-card-fullscreen .login-form-panel {
+    -fx-background-radius: 0;
+}
+
 /* Panel visual izquierdo */
 .login-visual {
     -fx-background-image: url("../resources/imagenes/posters/spiderverse_backdrop.jpg");

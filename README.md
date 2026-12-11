@@ -21,6 +21,8 @@ El proyecto incluye un **rediseño visual v1.1.0** con tema oscuro/claro, identi
 | ![Login de Cine Kinal](docs/capturas/login.png) | ![Registro de Cine Kinal](docs/capturas/registro.png) |
 | **Panel principal** | **Cartelera y compra** |
 | ![Panel principal](docs/capturas/menu.png) | ![Cartelera con pósters reales](docs/capturas/cartelera.png) |
+| **Solicitudes pendientes** | **Mis solicitudes** |
+| ![Solicitudes pendientes con tema oscuro](docs/capturas/solicitudes.png) | ![Mis solicitudes con tema oscuro](docs/capturas/mis-solicitudes.png) |
 | **Tema claro** | |
 | ![Panel principal en tema claro](docs/capturas/menu-claro.png) | |
 
@@ -32,11 +34,13 @@ El proyecto incluye un **rediseño visual v1.1.0** con tema oscuro/claro, identi
 
 Rediseño **v1.1.0** con la identidad visual de Cine Kinal:
 
-- **Login split-screen** con póster real, overlay cinematográfico y panel blanco de formulario; foco dorado en los campos.
+- **Login split-screen a pantalla completa** con póster real, overlay cinematográfico y panel blanco de formulario; foco dorado en los campos. El login ya no se muestra como un cuadro centrado.
 - **Panel principal** con sidebar de 260 px, banner de sala, 4 KPI cards, cartelera destacada, accesos rápidos y botón flotante ⚙ para preferencias.
 - **Cartelera** con tarjetas de póster real, título/género/duración sobre un degradado, filtros HOY/MAÑANA/TODAS, selector de fecha, mapa de asientos y panel lateral de detalle.
 - **Registro** con la misma estética split-screen, formulario blanco y validación visual.
-- **Tema oscuro por defecto** y **tema claro** completo, conmutables desde el engranaje del panel principal.
+- **Tablas al ancho completo:** las 18 `TableView` usan `CONSTRAINED_RESIZE_POLICY`; las tablas de Solicitudes pendientes, Mis solicitudes y Corte de caja usan la clase oscura `tabla-generica`, sin fondo blanco ni hueco derecho.
+- **Tema oscuro por defecto** y **tema claro** completo, conmutables desde el engranaje del panel principal. El tema claro se implementa como overrides `.root.light-theme` dentro de `cine-kinal-theme.css`; no hay un `dark-theme.css` separado.
+- **Sidebar sin emojis pictóricos:** las secciones usan solo texto para mantener la legibilidad y evitar dependencias de fuentes; los chips KPI conservan sus letras P/F/B/Q.
 - Las demás pantallas heredan la hoja maestra `cine-kinal-theme.css` y los componentes compartidos.
 
 | Token | Valor | Uso |
@@ -198,7 +202,9 @@ Artefactos generados:
 | App-image `.exe` | `target/dist/app-image/CineKinal/CineKinal.exe` |
 | Instalador MSI | `target/dist-msi/CineKinal-1.1.0.msi` |
 
-El script usa `jpackage` y requiere **WiX Toolset 3.x** para el MSI. El smoke test verificado incluye arranque del `.exe`, login con `duenio/admin123`, panel principal, cartelera y registro.
+El script usa `jpackage` y requiere **WiX Toolset 3.x** para el MSI. El smoke test verificado incluye arranque del `.exe`, login a pantalla completa, panel principal, cartelera, registro y las tablas de solicitudes con tema oscuro.
+
+> **Nota de empaquetado:** en esta máquina el pipeline gráfico por hardware de la app-image dejaba la escena inicial sin pintar. El script aplica `-Dprism.order=sw` a la app-image y al MSI para forzar renderizado software estable, y limpia los artefactos de solo lectura (`target/dist`, `target/dist-msi`) antes de recompilar.
 
 Ver `docs/EMPAQUETADO.md` para el detalle del proceso.
 
@@ -210,7 +216,7 @@ Ver `docs/EMPAQUETADO.md` para el detalle del proceso.
 Aplicacion-Cine-Kinal-GusBari2026256/
 ├── database/                  # DDL, datos, procedimientos, regresión y demo de cartelera
 ├── docs/                      # Documentación técnica y capturas de producción
-│   └── capturas/              # Login, registro, panel, cartelera y tema claro
+│   └── capturas/              # Login, registro, panel, cartelera, solicitudes y tema claro
 ├── scripts/                   # Empaquetado Windows (.exe + MSI)
 ├── src/
 │   ├── main/

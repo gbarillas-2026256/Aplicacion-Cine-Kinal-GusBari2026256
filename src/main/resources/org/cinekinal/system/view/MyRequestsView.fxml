@@ -32,7 +32,10 @@
             </padding>
             <children>
                 <Label styleClass="eva-subtitle" text="Historial de las acciones que has solicitado y su respuesta." />
-                <TableView fx:id="tableMyRequests" prefHeight="420.0" VBox.vgrow="ALWAYS">
+                <TableView fx:id="tableMyRequests" prefHeight="420.0" VBox.vgrow="ALWAYS" styleClass="tabla-generica">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
                     <columns>
                         <TableColumn fx:id="colAction" prefWidth="220.0" text="ACCIÓN" />
                         <TableColumn fx:id="colReason" prefWidth="240.0" text="MOTIVO" />

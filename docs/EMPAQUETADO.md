@@ -4,9 +4,9 @@ Este documento describe cómo generar los tres artefactos de distribución:
 
 | Artefacto | Ruta | Tamaño aprox. |
 |---|---|---|
-| Fat JAR ejecutable | `target/aplicacion-cine-solitario-gb2026256-1.0.1.jar` | 16 MB |
-| App-image con `.exe` | `target/dist/app-image/CineKinal/CineKinal.exe` | 164 MB (incluye runtime) |
-| Instalador MSI | `target/dist-msi/CineKinal-1.0.1.msi` | 68 MB |
+| Fat JAR ejecutable | `target/aplicacion-cine-solitario-gb2026256-1.1.0.jar` | 17 MB |
+| App-image con `.exe` | `target/dist/app-image/CineKinal/CineKinal.exe` | 165 MB (incluye runtime) |
+| Instalador MSI | `target/dist-msi/CineKinal-1.1.0.msi` | 69.6 MB |
 
 ---
 
@@ -32,11 +32,11 @@ powershell -ExecutionPolicy Bypass -File scripts/package-windows.ps1
 
 El script realiza los cinco pasos:
 
-1. `mvn clean package -DskipTests` → fat JAR con dependencias.
+1. `mvn clean package -DskipTests` → fat JAR con dependencias. Antes del build libera los artefactos de solo lectura que deja `jpackage` en `target/dist` y `target/dist-msi`, para que `mvn clean` pueda recompilar en reempaquetados.
 2. Prepara `target/package-input/` con solo el fat JAR.
 3. Localiza `jpackage.exe` (usa `JAVA_HOME` o `C:\Program Files\Java\jdk-21`).
-4. Genera la app-image con `jpackage --type app-image`.
-5. Genera el MSI con `jpackage --type msi` (menú inicio, acceso directo y selector de carpeta).
+4. Genera la app-image con `jpackage --type app-image` y las opciones `-Dglass.win.uiScale=1.0` y `-Dprism.order=sw`.
+5. Genera el MSI con `jpackage --type msi` (menú inicio, acceso directo y selector de carpeta) con las mismas opciones de renderizado.
 
 ---
 
@@ -56,13 +56,15 @@ El `maven-shade-plugin` produce el uber-JAR e incluye las librerías nativas de 
 jpackage `
   --type app-image `
   --name "CineKinal" `
-  --app-version "1.0.1" `
+  --app-version "1.1.0" `
   --vendor "Gustavo Barillas" `
   --description "Sistema de Administracion Cinematografica" `
   --input "target/package-input" `
-  --main-jar "aplicacion-cine-solitario-gb2026256-1.0.1.jar" `
+  --main-jar "aplicacion-cine-solitario-gb2026256-1.1.0.jar" `
   --main-class "org.cinekinal.system.Launcher" `
   --icon "scripts/cine_kinal_logo.ico" `
+  --java-options "-Dglass.win.uiScale=1.0" `
+  --java-options "-Dprism.order=sw" `
   --dest "target/dist/app-image"
 ```
 
@@ -74,13 +76,15 @@ $env:Path = "C:\Program Files (x86)\WiX Toolset v3.14\bin;$env:Path"
 jpackage `
   --type msi `
   --name "CineKinal" `
-  --app-version "1.0.1" `
+  --app-version "1.1.0" `
   --vendor "Gustavo Barillas" `
   --description "Sistema de Administracion Cinematografica" `
   --input "target/package-input" `
-  --main-jar "aplicacion-cine-solitario-gb2026256-1.0.1.jar" `
+  --main-jar "aplicacion-cine-solitario-gb2026256-1.1.0.jar" `
   --main-class "org.cinekinal.system.Launcher" `
   --icon "scripts/cine_kinal_logo.ico" `
+  --java-options "-Dglass.win.uiScale=1.0" `
+  --java-options "-Dprism.order=sw" `
   --dest "target/dist-msi" `
   --win-menu `
   --win-shortcut `
@@ -163,7 +167,7 @@ La advertencia `Unsupported JavaFX configuration: classes were loaded from 'unna
 ### 6.1 Fat JAR
 
 ```powershell
-java -jar target/aplicacion-cine-solitario-gb2026256-1.0.1.jar
+java -jar target/aplicacion-cine-solitario-gb2026256-1.1.0.jar
 ```
 
 Debe abrir la pantalla de login.
@@ -186,7 +190,7 @@ Stop-Process -Id $p.Id -Force
 ### 6.3 MSI
 
 ```powershell
-Start-Process "target/dist-msi/CineKinal-1.0.1.msi"
+Start-Process "target/dist-msi/CineKinal-1.1.0.msi"
 ```
 
 El instalador solicita la carpeta destino y crea accesos directos en el menú de inicio y en el escritorio.
@@ -198,4 +202,6 @@ El instalador solicita la carpeta destino y crea accesos directos en el menú de
 - La base de datos **no** se incluye en el instalador: debe existir MySQL local y haberse ejecutado `database/cine_db_completo.sql`.
 - La configuración se puede ajustar con variables de entorno (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`) sin recompilar.
 - Los artefactos de `target/` no se versionan (ver `.gitignore`); se regeneran con el script.
-- Si `mvn clean` falla porque `CineKinal.exe` está en uso, cierra la aplicación y ejecuta de nuevo el script.
+- `jpackage` marca el lanzador `CineKinal.exe` de la app-image como **solo lectura**; el script limpia `target/dist` y `target/dist-msi` antes de recompilar.
+- En esta máquina el pipeline gráfico por hardware de la app-image dejaba la escena inicial sin pintar (ventana blanca). `-Dprism.order=sw` fuerza renderizado software estable y se aplica tanto a la app-image como al MSI.
+- Si ejecutas `mvn clean` manualmente, cierra antes la app (`CineKinal`) para liberar los archivos de `target`.

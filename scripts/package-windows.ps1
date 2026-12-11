@@ -23,6 +23,17 @@ $MainClass = "org.cinekinal.system.Launcher"
 $Description = "Sistema de Administracion Cinematografica"
 $IconFile = "scripts\cine_kinal_logo.ico"
 
+# Limpieza previa: jpackage marca la app-image como solo lectura y
+# mvn clean falla al reempaquetar. Se liberan y eliminan los dist.
+foreach ($dir in @("target\dist", "target\dist-msi")) {
+    if (Test-Path $dir) {
+        Get-ChildItem $dir -Recurse -Force -ErrorAction SilentlyContinue | ForEach-Object {
+            try { $_.IsReadOnly = $false } catch {}
+        }
+        Remove-Item $dir -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
 Write-Host "== 1/5 Compilando y generando fat JAR ==" -ForegroundColor Cyan
 mvn -B clean package -DskipTests
 
@@ -65,6 +76,8 @@ Write-Host "== 4/5 Generando app-image (.exe) ==" -ForegroundColor Cyan
     --main-jar $MainJar `
     --main-class $MainClass `
     --icon $IconFile `
+    --java-options "-Dglass.win.uiScale=1.0" `
+    --java-options "-Dprism.order=sw" `
     --dest "target\dist\app-image"
 
 Write-Host "== 5/5 Generando instalador MSI ==" -ForegroundColor Cyan
@@ -78,6 +91,8 @@ Write-Host "== 5/5 Generando instalador MSI ==" -ForegroundColor Cyan
     --main-jar $MainJar `
     --main-class $MainClass `
     --icon $IconFile `
+    --java-options "-Dglass.win.uiScale=1.0" `
+    --java-options "-Dprism.order=sw" `
     --dest "target\dist-msi" `
     --win-menu `
     --win-shortcut `

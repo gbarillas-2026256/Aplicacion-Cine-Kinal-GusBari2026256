@@ -44,6 +44,9 @@
                   <Label styleClass="tarjeta-titulo" text="FUNCIONES Y PRECIOS VIGENTES" />
                   <Label styleClass="eva-subtitle" text="Selecciona una función de la lista para actualizar o solicitar ajuste a su precio base." />
                   <TableView fx:id="tableShowtimes" styleClass="tabla-usuarios" VBox.vgrow="ALWAYS">
+                      <columnResizePolicy>
+                          <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                      </columnResizePolicy>
                      <columns>
                         <TableColumn fx:id="colMovie" prefWidth="250.0" text="PELÍCULA" />
                         <TableColumn fx:id="colTheater" prefWidth="150.0" text="SALA" />
