@@ -569,8 +569,8 @@
 .tabla-generica .column-header,
 .tabla-generica .filler {
     -fx-background-color: -kinal-navy-light;
-    -fx-border-color: transparent transparent -kinal-line transparent;
-    -fx-border-width: 0 0 1 0;
+    -fx-border-color: transparent rgba(148, 163, 184, 0.24) -kinal-line transparent;
+    -fx-border-width: 0 1 1 0;
     -fx-size: 38px;
 }
 .tabla-usuarios .column-header .label,
@@ -578,6 +578,7 @@
     -fx-text-fill: -kinal-orange;
     -fx-font-weight: bold;
     -fx-font-size: 10.5px;
+    -fx-alignment: CENTER;
 }
 .tabla-usuarios .table-row-cell,
 .tabla-generica .table-row-cell {
@@ -600,8 +601,9 @@
 .tabla-generica .table-cell {
     -fx-text-fill: -kinal-ink;
     -fx-font-size: 12px;
-    -fx-alignment: CENTER_LEFT;
-    -fx-border-color: transparent;
+    -fx-alignment: CENTER;
+    -fx-border-color: transparent rgba(148, 163, 184, 0.18) transparent transparent;
+    -fx-border-width: 0 1 0 0;
 }
 .tabla-usuarios .table-row-cell:selected .table-cell,
 .tabla-generica .table-row-cell:selected .table-cell {
@@ -1222,7 +1224,8 @@
 .root.light-theme .tabla-usuarios .filler,
 .root.light-theme .tabla-generica .filler {
     -fx-background-color: #F1F5F9;
-    -fx-border-color: transparent transparent #E2E8F0 transparent;
+    -fx-border-color: transparent #E2E8F0 #E2E8F0 transparent;
+    -fx-border-width: 0 1 1 0;
 }
 .root.light-theme .tabla-usuarios .table-row-cell,
 .root.light-theme .tabla-generica .table-row-cell,
@@ -1238,6 +1241,11 @@
 .root.light-theme .tabla-generica .table-cell,
 .root.light-theme .lista-funciones .list-cell {
     -fx-text-fill: #334155;
+}
+.root.light-theme .tabla-usuarios .table-cell,
+.root.light-theme .tabla-generica .table-cell {
+    -fx-border-color: transparent #E2E8F0 transparent transparent;
+    -fx-border-width: 0 1 0 0;
 }
 .root.light-theme .tabla-usuarios .table-row-cell:selected,
 .root.light-theme .tabla-generica .table-row-cell:selected {

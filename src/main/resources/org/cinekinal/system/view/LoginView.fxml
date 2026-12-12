@@ -12,6 +12,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import java.lang.String?>
 
 <StackPane prefWidth="1100.0" prefHeight="680.0" styleClass="login-page"
            stylesheets="@../styles/LoginStyles.css"
@@ -21,8 +22,10 @@
    <HBox styleClass="login-card-fullscreen">
 
       <!-- ================= Panel visual ================= -->
-      <StackPane prefWidth="555.0" minWidth="420.0" HBox.hgrow="ALWAYS" styleClass="login-visual">
+      <StackPane fx:id="loginVisual" prefWidth="555.0" minWidth="420.0" HBox.hgrow="ALWAYS" styleClass="login-visual">
          <children>
+            <!-- Fondo animado: posters de las películas en cartelera -->
+            <StackPane fx:id="carouselPane" maxWidth="Infinity" maxHeight="Infinity" styleClass="login-carousel" />
             <Region styleClass="login-visual-overlay" />
 
             <!-- Marca en la esquina superior -->
@@ -68,16 +71,24 @@
 
       <!-- ================= Formulario ================= -->
       <VBox alignment="CENTER" prefWidth="445.0" minWidth="380.0" maxWidth="Infinity"
-            HBox.hgrow="ALWAYS" spacing="14.0" styleClass="login-form-panel">
+            HBox.hgrow="ALWAYS" spacing="14.0">
+         <styleClass>
+            <String fx:value="login-form-panel" />
+            <String fx:value="login-dark" />
+         </styleClass>
          <padding>
             <Insets bottom="34.0" left="46.0" right="46.0" top="34.0" />
          </padding>
          <children>
-            <ImageView fitWidth="58.0" fitHeight="58.0" preserveRatio="true">
-               <image>
-                  <Image url="@../resources/imagenes/eva/cine_kinal_logo.png" />
-               </image>
-            </ImageView>
+            <StackPane maxWidth="74.0" maxHeight="74.0" styleClass="login-logo-chip">
+               <children>
+                  <ImageView fitWidth="58.0" fitHeight="58.0" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/imagenes/eva/cine_kinal_logo.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </StackPane>
 
             <VBox alignment="CENTER" spacing="4.0">
                <children>
@@ -127,7 +138,7 @@
             <Region VBox.vgrow="ALWAYS" />
 
             <Label maxWidth="Infinity" styleClass="login-footer" textAlignment="CENTER"
-                   text="© 2026 Cine Kinal · Fundación Kinal" />
+                   text="© 2026 — Gustavo Barillas&#10;Cine Kinal — Todos los derechos reservados" />
          </children>
       </VBox>
 

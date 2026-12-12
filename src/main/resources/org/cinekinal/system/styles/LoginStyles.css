@@ -153,6 +153,60 @@
 }
 
 /* =================================================================
+   LOGIN EN MODO OSCURO
+   El panel del formulario se integra con el fondo de Spider-Verse y
+   con el carrusel de posters de la cartelera.
+   ================================================================= */
+.login-form-panel.login-dark {
+    -fx-background-color: linear-gradient(to bottom, #0D1330 0%, #070B1F 100%);
+    -fx-border-color: rgba(244, 153, 0, 0.16) transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+.login-dark .login-form-title {
+    -fx-text-fill: #FFFFFF;
+}
+.login-dark .login-form-subtitle {
+    -fx-text-fill: #93A0C7;
+}
+.login-dark .login-form-label {
+    -fx-text-fill: #FFC46B;
+}
+.login-dark .login-field {
+    -fx-background-color: #0A1028;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #5F6C96;
+    -fx-border-color: #263159;
+}
+.login-dark .login-field:focused {
+    -fx-background-color: #0C1229;
+    -fx-border-color: #F49900;
+    -fx-effect: dropshadow(gaussian, rgba(244, 153, 0, 0.22), 10, 0, 0, 0);
+}
+.login-dark .login-divider {
+    -fx-background-color: #263159;
+}
+.login-dark .login-footer {
+    -fx-text-fill: #93A0C7;
+}
+.login-dark .login-link {
+    -fx-text-fill: #FFC46B;
+}
+.login-dark .login-link:hover {
+    -fx-text-fill: #FFB84D;
+}
+.login-dark .login-link:visited {
+    -fx-text-fill: #FFC46B;
+}
+.login-logo-chip {
+    -fx-background-color: rgba(255, 255, 255, 0.94);
+    -fx-background-radius: 16;
+    -fx-padding: 8;
+}
+.login-carousel {
+    -fx-background-color: transparent;
+}
+
+/* =================================================================
    DASHBOARD (MainMenuView)
    ================================================================= */
 .dash-root {
@@ -229,6 +283,19 @@
     -fx-border-radius: 10;
     -fx-border-width: 1;
     -fx-padding: 10 12;
+    -fx-cursor: hand;
+}
+.sidebar-user-chip:hover {
+    -fx-background-color: rgba(244, 153, 0, 0.10);
+    -fx-border-color: rgba(244, 153, 0, 0.55);
+}
+.sidebar-user-cv {
+    -fx-text-fill: #FFC46B;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-background-color: rgba(244, 153, 0, 0.14);
+    -fx-background-radius: 10;
+    -fx-padding: 3 7;
 }
 .sidebar-user-name {
     -fx-text-fill: #FFFFFF;
@@ -262,6 +329,13 @@
     -fx-text-fill: #FFFFFF;
     -fx-font-size: 17px;
     -fx-font-weight: bold;
+}
+.header-user-link {
+    -fx-cursor: hand;
+}
+.header-user-link:hover {
+    -fx-text-fill: #FFC46B;
+    -fx-underline: true;
 }
 .dash-header-date {
     -fx-text-fill: #93A0C7;

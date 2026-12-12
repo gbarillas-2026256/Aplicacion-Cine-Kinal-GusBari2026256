@@ -13,6 +13,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import java.lang.String?>
 
 <StackPane prefWidth="1200.0" prefHeight="760.0" styleClass="dash-root"
            stylesheets="@../styles/LoginStyles.css"
@@ -63,7 +64,8 @@
                      <Insets bottom="14.0" left="12.0" right="12.0" top="12.0" />
                   </padding>
                   <children>
-                     <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="sidebar-user-chip">
+                     <HBox fx:id="userChip" alignment="CENTER_LEFT" spacing="10.0" styleClass="sidebar-user-chip"
+                           onMouseClicked="#onOpenPortfolio">
                         <children>
                            <Label fx:id="lblAvatar" styleClass="sidebar-avatar" text="CK" />
                            <VBox spacing="1.0" HBox.hgrow="ALWAYS">
@@ -72,6 +74,7 @@
                                  <Label fx:id="lblSidebarRole" styleClass="sidebar-user-role" text="Cine Kinal" />
                               </children>
                            </VBox>
+                           <Label styleClass="sidebar-user-cv" text="CV" />
                         </children>
                      </HBox>
                      <Button maxWidth="Infinity" mnemonicParsing="false" onMouseClicked="#onLogout"
@@ -96,7 +99,12 @@
                      <VBox spacing="2.0" HBox.hgrow="ALWAYS">
                         <children>
                            <Label styleClass="section-kicker" text="PANEL PRINCIPAL" />
-                           <Label fx:id="lblWelcome" styleClass="dash-header-title" text="Bienvenido" />
+                           <Label fx:id="lblWelcome" onMouseClicked="#onOpenPortfolio" text="Bienvenido">
+                              <styleClass>
+                                 <String fx:value="dash-header-title" />
+                                 <String fx:value="header-user-link" />
+                              </styleClass>
+                           </Label>
                            <Label fx:id="lblAccountType" styleClass="dash-header-date" text="-" />
                         </children>
                      </VBox>

@@ -4,11 +4,11 @@
 ![JavaFX](https://img.shields.io/badge/JavaFX-21-2C2255)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-3.9-C71A36?logo=apachemaven&logoColor=white)
-![Versión](https://img.shields.io/badge/versión-1.1.0-F49900)
+![Versión](https://img.shields.io/badge/versión-1.1.1-F49900)
 
 Aplicación de escritorio desarrollada en **Java 21 + JavaFX 21** para la gestión integral de un cine: cartelera, venta de boletos con código QR, verificación de entradas, administración de películas y salas, control de empleados con jerarquías, reportes de ingresos y cortes de caja.
 
-El proyecto incluye un **rediseño visual v1.1.0** con tema oscuro/claro, identidad navy/oro, login split-screen, dashboard con KPI cards y cartelera con pósters reales.
+El proyecto incluye un **rediseño visual v1.1.1** con tema oscuro/claro, identidad navy/oro, login oscuro con carrusel de pósters, dashboard con KPI cards y cartelera con pósters reales.
 
 > Proyecto de portafolio. Desarrollado como proyecto bimestral (4.º bimestre) por **Gustavo Barillas — carné 2026256**.
 
@@ -26,19 +26,21 @@ El proyecto incluye un **rediseño visual v1.1.0** con tema oscuro/claro, identi
 | **Tema claro** | |
 | ![Panel principal en tema claro](docs/capturas/menu-claro.png) | |
 
-*Capturas tomadas desde el `.exe` empaquetado con `jpackage`.*
+*Capturas de la interfaz v1.1.1 con datos reales. El smoke test del `.exe` empaquetado se documenta en `docs/EMPAQUETADO.md`.*
 
 ---
 
 ## Diseño
 
-Rediseño **v1.1.0** con la identidad visual de Cine Kinal:
+Rediseño **v1.1.1** con la identidad visual de Cine Kinal:
 
-- **Login split-screen a pantalla completa** con póster real, overlay cinematográfico y panel blanco de formulario; foco dorado en los campos. El login ya no se muestra como un cuadro centrado.
+- **Login oscuro a pantalla completa** con fondo cinematográfico de Spider-Verse, carrusel automático de pósters de la cartelera (fade in/out cada 5 s), panel navy de formulario y foco dorado en los campos. El carrusel se reconstruye al iniciar sesión, por lo que refleja las películas vigentes.
 - **Panel principal** con sidebar de 260 px, banner de sala, 4 KPI cards, cartelera destacada, accesos rápidos y botón flotante ⚙ para preferencias.
 - **Cartelera** con tarjetas de póster real, título/género/duración sobre un degradado, filtros HOY/MAÑANA/TODAS, selector de fecha, mapa de asientos y panel lateral de detalle.
-- **Registro** con la misma estética split-screen, formulario blanco y validación visual.
-- **Tablas al ancho completo:** las 18 `TableView` usan `CONSTRAINED_RESIZE_POLICY`; las tablas de Solicitudes pendientes, Mis solicitudes y Corte de caja usan la clase oscura `tabla-generica`, sin fondo blanco ni hueco derecho.
+- **Registro** con la misma estética split-screen, formulario blanco, validación visual y créditos de autoría en el footer.
+- **Créditos de autoría** en el login y el registro: `© 2026 — Gustavo Barillas` y `Cine Kinal — Todos los derechos reservados`.
+- **Acceso al portafolio:** el nombre del usuario en el sidebar y el chip `CV` abren el currículum en PDF desde `PORTAFOLIOS`; si el archivo no existe, se usan los fallbacks documentados en `MainMenuController`.
+- **Tablas al ancho completo:** las 18 `TableView` usan `CONSTRAINED_RESIZE_POLICY`; el contenido de las celdas está centrado y cada columna tiene un separador vertical. Las tablas de Solicitudes pendientes, Mis solicitudes y Corte de caja usan la clase oscura `tabla-generica`, sin fondo blanco ni hueco derecho.
 - **Tema oscuro por defecto** y **tema claro** completo, conmutables desde el engranaje del panel principal. El tema claro se implementa como overrides `.root.light-theme` dentro de `cine-kinal-theme.css`; no hay un `dark-theme.css` separado.
 - **Sidebar sin emojis pictóricos:** las secciones usan solo texto para mantener la legibilidad y evitar dependencias de fuentes; los chips KPI conservan sus letras P/F/B/Q.
 - Las demás pantallas heredan la hoja maestra `cine-kinal-theme.css` y los componentes compartidos.
@@ -190,7 +192,7 @@ Resultado esperado: `REGRESION OK: 14 verificaciones de integridad pasaron` y c�
 # JAR ejecutable con dependencias (fat JAR)
 mvn clean package
 
-# App-image (.exe) + instalador MSI v1.1.0
+# App-image (.exe) + instalador MSI v1.1.1
 powershell -ExecutionPolicy Bypass -File scripts/package-windows.ps1
 ```
 
@@ -198,11 +200,11 @@ Artefactos generados:
 
 | Artefacto | Ruta |
 |---|---|
-| Fat JAR | `target/aplicacion-cine-solitario-gb2026256-1.1.0.jar` |
+| Fat JAR | `target/aplicacion-cine-solitario-gb2026256-1.1.1.jar` |
 | App-image `.exe` | `target/dist/app-image/CineKinal/CineKinal.exe` |
-| Instalador MSI | `target/dist-msi/CineKinal-1.1.0.msi` |
+| Instalador MSI | `target/dist-msi/CineKinal-1.1.1.msi` |
 
-El script usa `jpackage` y requiere **WiX Toolset 3.x** para el MSI. El smoke test verificado incluye arranque del `.exe`, login a pantalla completa, panel principal, cartelera, registro y las tablas de solicitudes con tema oscuro.
+El script usa `jpackage` y requiere **WiX Toolset 3.x** para el MSI. El smoke test verificado incluye el arranque del `.exe` con ventana principal; la verificación funcional de v1.1.1 cubre login oscuro con carrusel, panel con acceso al CV, cartelera, registro con créditos y tablas de solicitudes centradas con separadores verticales.
 
 > **Nota de empaquetado:** en esta máquina el pipeline gráfico por hardware de la app-image dejaba la escena inicial sin pintar. El script aplica `-Dprism.order=sw` a la app-image y al MSI para forzar renderizado software estable, y limpia los artefactos de solo lectura (`target/dist`, `target/dist-msi`) antes de recompilar.
 

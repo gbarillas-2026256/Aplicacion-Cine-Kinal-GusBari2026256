@@ -20,16 +20,29 @@ public final class PosterLoader {
     private static final String USER_AGENT =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36";
     private static final double REQUESTED_WIDTH = 420;
+    private static final double LARGE_WIDTH = 960;
 
     private PosterLoader() {
     }
 
     public static void load(ImageView view, String posterUrl, String movieTitle) {
+        load(view, posterUrl, movieTitle, REQUESTED_WIDTH);
+    }
+
+    /**
+     * Carga una imagen en alta resolucion para fondos, carruseles y
+     * paneles grandes. Mantiene el mismo respaldo local que {@link #load}.
+     */
+    public static void loadLarge(ImageView view, String posterUrl, String movieTitle) {
+        load(view, posterUrl, movieTitle, LARGE_WIDTH);
+    }
+
+    private static void load(ImageView view, String posterUrl, String movieTitle, double requestedWidth) {
         if (view == null) {
             return;
         }
         view.setImage(null);
-        CompletableFuture.supplyAsync(() -> tryLoad(posterUrl, movieTitle))
+        CompletableFuture.supplyAsync(() -> tryLoad(posterUrl, movieTitle, requestedWidth))
                 .thenAccept(image -> Platform.runLater(() -> {
                     if (image != null) {
                         view.setImage(image);
@@ -37,15 +50,15 @@ public final class PosterLoader {
                 }));
     }
 
-    private static Image tryLoad(String posterUrl, String movieTitle) {
-        Image remote = loadFromUrl(posterUrl);
+    private static Image tryLoad(String posterUrl, String movieTitle, double requestedWidth) {
+        Image remote = loadFromUrl(posterUrl, requestedWidth);
         if (remote != null) {
             return remote;
         }
-        return loadFromClasspath(fallbackFor(movieTitle));
+        return loadFromClasspath(fallbackFor(movieTitle), requestedWidth);
     }
 
-    private static Image loadFromUrl(String posterUrl) {
+    private static Image loadFromUrl(String posterUrl, double requestedWidth) {
         if (posterUrl == null || posterUrl.isBlank()) {
             return null;
         }
@@ -57,12 +70,12 @@ public final class PosterLoader {
                 connection.setReadTimeout(6000);
                 if (connection.getResponseCode() == 200) {
                     try (InputStream in = connection.getInputStream()) {
-                        Image image = new Image(in, REQUESTED_WIDTH, 0, true, true);
+                        Image image = new Image(in, requestedWidth, 0, true, true);
                         return image.isError() ? null : image;
                     }
                 }
             } else {
-                return loadFromClasspath(posterUrl);
+                return loadFromClasspath(posterUrl, requestedWidth);
             }
         } catch (Exception ignored) {
             // La tarjeta conserva su fondo mientras no haya imagen.
@@ -70,7 +83,7 @@ public final class PosterLoader {
         return null;
     }
 
-    private static Image loadFromClasspath(String resourcePath) {
+    private static Image loadFromClasspath(String resourcePath, double requestedWidth) {
         if (resourcePath == null || resourcePath.isBlank()) {
             return null;
         }
@@ -78,7 +91,7 @@ public final class PosterLoader {
             if (in == null) {
                 return null;
             }
-            Image image = new Image(in, REQUESTED_WIDTH, 0, true, true);
+            Image image = new Image(in, requestedWidth, 0, true, true);
             return image.isError() ? null : image;
         } catch (Exception ignored) {
             return null;

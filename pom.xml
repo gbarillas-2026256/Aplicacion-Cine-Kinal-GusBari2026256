@@ -6,7 +6,7 @@
 
     <groupId>org.cinekinal</groupId>
     <artifactId>aplicacion-cine-solitario-gb2026256</artifactId>
-    <version>1.1.0</version>
+    <version>1.1.1</version>
     <packaging>jar</packaging>
 
     <name>aplicacion-cine-solitario-gb2026256</name>

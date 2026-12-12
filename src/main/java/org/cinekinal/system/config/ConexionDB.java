@@ -61,6 +61,18 @@ public class ConexionDB {
         return connection;
     }
 
+    /**
+     * Abre una conexion independiente para tareas en segundo plano.
+     * La conexion compartida del singleton no es segura para uso concurrente.
+     */
+    public Connection openConnection() throws SQLException {
+        AppConfig config = AppConfig.getInstance();
+        return DriverManager.getConnection(
+                config.getDbUrl(),
+                config.getDbUser(),
+                config.getDbPassword());
+    }
+
     public void setConnection(Connection connection) {
         this.connection = connection;
     }

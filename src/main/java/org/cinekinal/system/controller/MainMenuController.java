@@ -1,7 +1,11 @@
 package org.cinekinal.system.controller;
 
+import java.awt.Desktop;
+import java.io.IOException;
 import java.math.RoundingMode;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashSet;
@@ -16,6 +20,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.Tooltip;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
@@ -59,6 +64,8 @@ public class MainMenuController implements Initializable {
     private Label lblSidebarUser;
     @FXML
     private Label lblSidebarRole;
+    @FXML
+    private HBox userChip;
 
     // Indicadores del panel
     @FXML
@@ -86,6 +93,9 @@ public class MainMenuController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         vboxSidebar.getChildren().clear();
+        if (userChip != null) {
+            Tooltip.install(userChip, new Tooltip("Abrir mi CV / portafolio"));
+        }
 
         if (lblDate != null) {
             lblDate.setText(formatToday());
@@ -435,6 +445,53 @@ public class MainMenuController implements Initializable {
         if (vboxSidebar != null && vboxSidebar.getScene() != null) {
             ThemeManager.apply(vboxSidebar.getScene().getRoot());
         }
+    }
+
+    /**
+     * Abre el CV del autor incluido en el portafolio local. Se usa desde el
+     * chip de usuario del sidebar y desde el nombre del encabezado.
+     */
+    @FXML
+    public void onOpenPortfolio(MouseEvent event) {
+        Path portfolioDir = Path.of(System.getProperty("user.home"), "Desktop", "PORTAFOLIOS");
+        Path cvSpanish = portfolioDir.resolve("cv-interactivo").resolve("pdf").resolve("Gustavo-Barillas-CV-ES.pdf");
+        Path cvEnglish = portfolioDir.resolve("cv-interactivo").resolve("pdf").resolve("Gustavo-Barillas-CV-EN.pdf");
+        Path webPortfolio = portfolioDir.resolve("cv-interactivo").resolve("index.html");
+
+        try {
+            if (Files.isRegularFile(cvSpanish)) {
+                openPath(cvSpanish);
+            } else if (Files.isRegularFile(cvEnglish)) {
+                openPath(cvEnglish);
+            } else if (Files.isRegularFile(webPortfolio)) {
+                browsePath(webPortfolio);
+            } else if (Files.isDirectory(portfolioDir)) {
+                openPath(portfolioDir);
+            } else {
+                alertInfo.viewAlert("WARNING", "PORTAFOLIO NO ENCONTRADO",
+                        "No se encontró el CV",
+                        "No se encontró el archivo del CV en:\n" + cvSpanish);
+            }
+        } catch (Exception e) {
+            alertInfo.viewAlert("ERROR", "NO SE PUDO ABRIR EL CV",
+                    "Error al abrir el portafolio",
+                    "No fue posible abrir el CV.\nRuta: " + cvSpanish
+                    + "\nDetalle: " + e.getMessage());
+        }
+    }
+
+    private void openPath(Path path) throws IOException {
+        if (!Desktop.isDesktopSupported()) {
+            throw new IOException("El escritorio no está disponible en este equipo.");
+        }
+        Desktop.getDesktop().open(path.toFile());
+    }
+
+    private void browsePath(Path path) throws IOException {
+        if (!Desktop.isDesktopSupported()) {
+            throw new IOException("El escritorio no está disponible en este equipo.");
+        }
+        Desktop.getDesktop().browse(path.toUri());
     }
 
     @FXML

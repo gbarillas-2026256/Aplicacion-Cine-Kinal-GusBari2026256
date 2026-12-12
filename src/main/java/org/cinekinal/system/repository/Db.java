@@ -50,6 +50,24 @@ public final class Db {
         return result;
     }
 
+    /**
+     * Ejecuta una consulta con una conexion propia. Pensado para tareas
+     * asincronas que no deben compartir la conexion del singleton.
+     */
+    public static <T> List<T> listWithNewConnection(String sql, RowMapper<T> mapper, Object... params) {
+        try (Connection conn = ConexionDB.getInstanciaConexionDB().openConnection();
+             PreparedStatement ps = prepare(conn, sql, params);
+             ResultSet rs = ps.executeQuery()) {
+            List<T> result = new ArrayList<>();
+            while (rs.next()) {
+                result.add(mapper.map(rs));
+            }
+            return result;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public static <T> T one(String sql, RowMapper<T> mapper, Object... params) {
         try (PreparedStatement ps = prepare(getConnection(), sql, params);
              ResultSet rs = ps.executeQuery()) {

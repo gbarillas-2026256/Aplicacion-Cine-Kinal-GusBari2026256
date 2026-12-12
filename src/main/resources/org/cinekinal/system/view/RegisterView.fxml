@@ -163,7 +163,7 @@
             <Region VBox.vgrow="ALWAYS" />
             <Region maxWidth="Infinity" styleClass="login-divider" />
             <Label maxWidth="Infinity" styleClass="login-footer" textAlignment="CENTER"
-                   text="© 2026 Cine Kinal · Fundación Kinal" />
+                   text="© 2026 — Gustavo Barillas&#10;Cine Kinal — Todos los derechos reservados" />
          </children>
       </VBox>
 

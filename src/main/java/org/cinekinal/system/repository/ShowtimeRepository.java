@@ -14,6 +14,15 @@ public class ShowtimeRepository {
         return Db.list("{call sp_obtener_cartelera()}", ShowtimeRepository::map);
     }
 
+    /**
+     * Variante segura para cargas asincronas (por ejemplo, el carrusel del
+     * login). Usa una conexion propia para no compartir la conexion del
+     * singleton con la autenticacion u otras operaciones de la interfaz.
+     */
+    public List<Showtime> getBillboardFresh() {
+        return Db.listWithNewConnection("{call sp_obtener_cartelera()}", ShowtimeRepository::map);
+    }
+
     public List<Showtime> getBillboardByDate(Date date) {
         try {
             return Db.list("{call sp_obtener_cartelera_por_fecha(?)}", ShowtimeRepository::map, date);
