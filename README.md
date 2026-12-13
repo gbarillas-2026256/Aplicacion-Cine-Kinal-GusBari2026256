@@ -4,11 +4,11 @@
 ![JavaFX](https://img.shields.io/badge/JavaFX-21-2C2255)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-3.9-C71A36?logo=apachemaven&logoColor=white)
-![Versión](https://img.shields.io/badge/versión-1.1.2-F49900)
+![Versión](https://img.shields.io/badge/versión-1.1.3-F49900)
 
 Aplicación de escritorio desarrollada en **Java 21 + JavaFX 21** para la gestión integral de un cine: cartelera, venta de boletos con código QR, verificación de entradas, administración de películas y salas, control de empleados con jerarquías, reportes de ingresos y cortes de caja.
 
-El proyecto incluye un **rediseño visual v1.1.2** con tema oscuro/claro, identidad navy/oro, login y registro oscuros con carrusel de pósters a todo el panel, dashboard con KPI cards y cartelera con pósters reales.
+El proyecto incluye un **rediseño visual v1.1.3** con tema oscuro/claro, identidad navy/oro, login y registro oscuros con carrusel de pósters a todo el panel (con respaldo local si no hay cartelera vigente), dashboard con KPI cards y cartelera con pósters reales.
 
 > Proyecto de portafolio. Desarrollado como proyecto bimestral (4.º bimestre) por **Gustavo Barillas — carné 2026256**.
 
@@ -26,15 +26,16 @@ El proyecto incluye un **rediseño visual v1.1.2** con tema oscuro/claro, identi
 | **Tema claro** | |
 | ![Panel principal en tema claro](docs/capturas/menu-claro.png) | |
 
-*Capturas de la interfaz v1.1.2 con datos reales. El smoke test del `.exe` empaquetado se documenta en `docs/EMPAQUETADO.md`.*
+*Capturas de la interfaz v1.1.3 con datos reales. El smoke test del `.exe` empaquetado se documenta en `docs/EMPAQUETADO.md`.*
 
 ---
 
 ## Diseño
 
-Rediseño **v1.1.2** con la identidad visual de Cine Kinal:
+Rediseño **v1.1.3** con la identidad visual de Cine Kinal:
 
 - **Login y registro oscuros a pantalla completa** con carrusel automático de pósters de la cartelera que llena el panel visual de extremo a extremo (fade in/out cada 5 s), panel navy de formulario y foco dorado en los campos. El carrusel se reconstruye al iniciar sesión, por lo que refleja las películas vigentes.
+- **Respaldo del carrusel:** si no hay funciones vigentes o falla la consulta de cartelera, se muestran los pósters locales de Spider-Verse, Interstellar y Evangelion; el panel visual nunca queda vacío.
 - **Panel principal** con sidebar de 260 px, banner de sala, 4 KPI cards, cartelera destacada, accesos rápidos y botón flotante ⚙ para preferencias.
 - **Cartelera** con tarjetas de póster real, título/género/duración sobre un degradado, filtros HOY/MAÑANA/TODAS, selector de fecha, mapa de asientos y panel lateral de detalle.
 - **Registro** con la misma estética split-screen y el mismo carrusel, formulario oscuro a pantalla completa (sin tarjeta), validación visual y créditos de autoría en el footer. El logo de Cine Kinal usa el PNG oficial sobre un chip navy con borde dorado.
@@ -192,7 +193,7 @@ Resultado esperado: `REGRESION OK: 14 verificaciones de integridad pasaron` y c�
 # JAR ejecutable con dependencias (fat JAR)
 mvn clean package
 
-# App-image (.exe) + instalador MSI v1.1.2
+# App-image (.exe) + instalador MSI v1.1.3
 powershell -ExecutionPolicy Bypass -File scripts/package-windows.ps1
 ```
 
@@ -200,11 +201,11 @@ Artefactos generados:
 
 | Artefacto | Ruta |
 |---|---|
-| Fat JAR | `target/aplicacion-cine-solitario-gb2026256-1.1.2.jar` |
+| Fat JAR | `target/aplicacion-cine-solitario-gb2026256-1.1.3.jar` |
 | App-image `.exe` | `target/dist/app-image/CineKinal/CineKinal.exe` |
-| Instalador MSI | `target/dist-msi/CineKinal-1.1.2.msi` |
+| Instalador MSI | `target/dist-msi/CineKinal-1.1.3.msi` |
 
-El script usa `jpackage` y requiere **WiX Toolset 3.x** para el MSI. El smoke test verificado incluye el arranque del `.exe` con ventana principal; la verificación funcional de v1.1.2 cubre login y registro oscuros con carrusel a todo el panel y logo corregido, panel con acceso al CV, cartelera y tablas de solicitudes centradas con separadores verticales.
+El script usa `jpackage` y requiere **WiX Toolset 3.x** para el MSI. El smoke test verificado incluye el arranque del `.exe` con ventana principal; la verificación funcional de v1.1.3 cubre login y registro oscuros con carrusel a todo el panel (incluido el respaldo local sin cartelera), logo corregido, panel con acceso al CV, cartelera y tablas de solicitudes centradas con separadores verticales.
 
 > **Nota de empaquetado:** en esta máquina el pipeline gráfico por hardware de la app-image dejaba la escena inicial sin pintar. El script aplica `-Dprism.order=sw` a la app-image y al MSI para forzar renderizado software estable, y limpia los artefactos de solo lectura (`target/dist`, `target/dist-msi`) antes de recompilar.
 

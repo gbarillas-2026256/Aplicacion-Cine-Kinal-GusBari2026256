@@ -15,7 +15,7 @@ $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $ProjectRoot
 
-$Version = "1.1.2"
+$Version = "1.1.3"
 $AppName = "CineKinal"
 $Vendor = "Gustavo Barillas"
 $MainJar = "aplicacion-cine-solitario-gb2026256-$Version.jar"

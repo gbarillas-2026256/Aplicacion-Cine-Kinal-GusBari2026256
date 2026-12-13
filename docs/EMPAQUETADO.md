@@ -4,9 +4,9 @@ Este documento describe cómo generar los tres artefactos de distribución:
 
 | Artefacto | Ruta | Tamaño aprox. |
 |---|---|---|
-| Fat JAR ejecutable | `target/aplicacion-cine-solitario-gb2026256-1.1.2.jar` | 17.2 MB |
+| Fat JAR ejecutable | `target/aplicacion-cine-solitario-gb2026256-1.1.3.jar` | 17.2 MB |
 | App-image con `.exe` | `target/dist/app-image/CineKinal/CineKinal.exe` | 165 MB (incluye runtime) |
-| Instalador MSI | `target/dist-msi/CineKinal-1.1.2.msi` | 69.8 MB |
+| Instalador MSI | `target/dist-msi/CineKinal-1.1.3.msi` | 69.8 MB |
 
 ---
 
@@ -56,11 +56,11 @@ El `maven-shade-plugin` produce el uber-JAR e incluye las librerías nativas de 
 jpackage `
   --type app-image `
   --name "CineKinal" `
-  --app-version "1.1.2" `
+  --app-version "1.1.3" `
   --vendor "Gustavo Barillas" `
   --description "Sistema de Administracion Cinematografica" `
   --input "target/package-input" `
-  --main-jar "aplicacion-cine-solitario-gb2026256-1.1.2.jar" `
+  --main-jar "aplicacion-cine-solitario-gb2026256-1.1.3.jar" `
   --main-class "org.cinekinal.system.Launcher" `
   --icon "scripts/cine_kinal_logo.ico" `
   --java-options "-Dglass.win.uiScale=1.0" `
@@ -76,11 +76,11 @@ $env:Path = "C:\Program Files (x86)\WiX Toolset v3.14\bin;$env:Path"
 jpackage `
   --type msi `
   --name "CineKinal" `
-  --app-version "1.1.2" `
+  --app-version "1.1.3" `
   --vendor "Gustavo Barillas" `
   --description "Sistema de Administracion Cinematografica" `
   --input "target/package-input" `
-  --main-jar "aplicacion-cine-solitario-gb2026256-1.1.2.jar" `
+  --main-jar "aplicacion-cine-solitario-gb2026256-1.1.3.jar" `
   --main-class "org.cinekinal.system.Launcher" `
   --icon "scripts/cine_kinal_logo.ico" `
   --java-options "-Dglass.win.uiScale=1.0" `
@@ -167,7 +167,7 @@ La advertencia `Unsupported JavaFX configuration: classes were loaded from 'unna
 ### 6.1 Fat JAR
 
 ```powershell
-java -jar target/aplicacion-cine-solitario-gb2026256-1.1.2.jar
+java -jar target/aplicacion-cine-solitario-gb2026256-1.1.3.jar
 ```
 
 Debe abrir la pantalla de login.
@@ -193,7 +193,7 @@ $procs | Stop-Process -Force
 ### 6.3 MSI
 
 ```powershell
-Start-Process "target/dist-msi/CineKinal-1.1.2.msi"
+Start-Process "target/dist-msi/CineKinal-1.1.3.msi"
 ```
 
 El instalador solicita la carpeta destino y crea accesos directos en el menú de inicio y en el escritorio.

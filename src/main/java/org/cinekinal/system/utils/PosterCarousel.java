@@ -92,25 +92,30 @@ public final class PosterCarousel {
     }
 
     private void buildCarousel(List<Showtime> billboard) {
-        if (!active || carouselPane == null || billboard == null || billboard.isEmpty()) {
+        if (!active || carouselPane == null) {
             return;
         }
 
         carouselPane.getChildren().clear();
         slides.clear();
 
-        Set<String> seen = new LinkedHashSet<>();
-        for (Showtime showtime : billboard) {
-            String key = showtime.getMovieId() != null && !showtime.getMovieId().isBlank()
-                    ? showtime.getMovieId()
-                    : (showtime.getMovieTitle() != null ? showtime.getMovieTitle() : showtime.getPosterUrl());
-            if (key == null || !seen.add(key)) {
-                continue;
+        if (billboard == null || billboard.isEmpty()) {
+            // Sin cartelera vigente: se usan los posters locales del catalogo
+            // para que el panel visual nunca quede vacio.
+            addSlide(null, "Spider-Man: Across the Spider-Verse");
+            addSlide(null, "Interstellar");
+            addSlide(null, "Evangelion: 3.0+1.0 Thrice Upon a Time");
+        } else {
+            Set<String> seen = new LinkedHashSet<>();
+            for (Showtime showtime : billboard) {
+                String key = showtime.getMovieId() != null && !showtime.getMovieId().isBlank()
+                        ? showtime.getMovieId()
+                        : (showtime.getMovieTitle() != null ? showtime.getMovieTitle() : showtime.getPosterUrl());
+                if (key == null || !seen.add(key)) {
+                    continue;
+                }
+                addSlide(showtime.getPosterUrl(), showtime.getMovieTitle());
             }
-            ImageView slide = createSlide();
-            PosterLoader.loadLarge(slide, showtime.getPosterUrl(), showtime.getMovieTitle());
-            slides.add(slide);
-            carouselPane.getChildren().add(slide);
         }
 
         if (slides.isEmpty()) {
@@ -121,6 +126,13 @@ public final class PosterCarousel {
         slides.get(0).setOpacity(1);
         currentSlide = 0;
         startCarousel();
+    }
+
+    private void addSlide(String posterUrl, String movieTitle) {
+        ImageView slide = createSlide();
+        PosterLoader.loadLarge(slide, posterUrl, movieTitle);
+        slides.add(slide);
+        carouselPane.getChildren().add(slide);
     }
 
     private ImageView createSlide() {
