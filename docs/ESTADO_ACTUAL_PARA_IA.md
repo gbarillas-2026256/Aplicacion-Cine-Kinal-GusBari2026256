@@ -1,9 +1,9 @@
 # Estado actual del proyecto — Cine Kinal
 
-**Fecha:** 2026-12-12<br>
-**Versión:** 1.1.1 (rediseño final + ajustes de interfaz)<br>
+**Fecha:** 2026-12-13<br>
+**Versión:** 1.1.2 (carrusel a todo el panel, logo corregido y registro fullscreen oscuro)<br>
 **Repositorio:** `https://github.com/gbarillas-2026256/Aplicacion-Cine-Kinal-GusBari2026256`<br>
-**Rama:** `main` (ajustes de interfaz v1.1.1 integrados desde `feature/ajustes-interfaz-v111`)
+**Rama:** `main` (ajustes de interfaz v1.1.2 integrados desde `fix/login-registro-fullscreen-v112`)
 
 ---
 
@@ -42,10 +42,11 @@ Sistema de escritorio de administración cinematográfica con dos experiencias:
 | Ajustes de interfaz v1.1.0 (login fullscreen, tablas al ancho, solicitudes oscuras) | ✅ Completo | `LoginView.fxml`, `LoginStyles.css`, 18 FXML con `CONSTRAINED_RESIZE_POLICY`, clase `tabla-generica` |
 | Ajustes de interfaz v1.1.1 (tablas centradas con separadores, login oscuro con carrusel) | ✅ Completo | `cine-kinal-theme.css`, `LoginView.fxml`, `LoginStyles.css`, `LoginController` |
 | Créditos de autoría y acceso al CV v1.1.1 | ✅ Completo | `LoginView.fxml`, `RegisterView.fxml`, `MainMenuView.fxml`, `MainMenuController` |
+| Ajustes de interfaz v1.1.2 (carrusel full-panel, logo corregido, registro fullscreen oscuro) | ✅ Completo | `PosterCarousel`, `LoginView.fxml`, `RegisterView.fxml`, `LoginStyles.css`, `MainMenuView.fxml`, `ViewFactory` |
 | Tema oscuro por defecto + tema claro | ✅ Completo | `ThemeManager`, `cine-kinal-theme.css`, engranaje ⚙ del panel |
 | Pósters e imágenes reales | ✅ Completo | `PosterLoader`, `resources/imagenes/posters/`, banners |
 | Datos demo de cartelera | ✅ Completo | `database/08_datos_demo_cartelera.sql` |
-| Capturas de producción | ✅ Completo | `docs/capturas/` (login oscuro con carrusel, registro con créditos, menú con chip CV, cartelera, solicitudes centradas, mis solicitudes, tema claro) |
+| Capturas de producción | ✅ Completo | `docs/capturas/` (login y registro oscuros con carrusel a todo el panel y logo corregido, menú con chip CV, cartelera, solicitudes centradas, mis solicitudes, tema claro) |
 | Empaquetado JAR + `.exe` + MSI | ✅ Completo | `scripts/package-windows.ps1`, `docs/EMPAQUETADO.md` |
 
 ---
@@ -80,14 +81,14 @@ Ver `docs/ARQUITECTURA.md` para el detalle.
 
 ---
 
-## 4. Rediseño visual v1.1.0 + ajustes v1.1.1
+## 4. Rediseño visual v1.1.0 + ajustes v1.1.1 y v1.1.2
 
 Se rediseñaron las cuatro pantallas prioritarias y se unificó el resto bajo la hoja maestra.
 
 | Pantalla | Cambios principales |
 |---|---|
-| **Login** | Pantalla completa en modo oscuro con fondo cinematográfico de Spider-Verse, carrusel automático de pósters de la cartelera, panel navy y foco dorado. El stage se maximiza y el contenedor ocupa todo el viewport. Footer con créditos de autoría. |
-| **Registro** | Misma estética split-screen con Interstellar, formulario blanco, validación visual, acciones Cancelar/Crear cuenta y créditos de autoría en el footer. |
+| **Login** | Pantalla completa en modo oscuro con carrusel de pósters que llena el panel visual de extremo a extremo, panel navy y foco dorado. El stage se maximiza y el contenedor ocupa todo el viewport. Footer con créditos de autoría. |
+| **Registro** | Misma estética split-screen con el mismo carrusel, formulario oscuro a pantalla completa (sin tarjeta), validación visual, acciones Cancelar/Crear cuenta y créditos de autoría en el footer. |
 | **Panel principal** | Sidebar de 260 px con usuario y Cerrar sesión, chip `CV` y encabezado clicable para abrir el portafolio, banner cinematográfico, 4 KPI cards con chips P/F/B/Q, cartelera destacada, accesos rápidos y engranaje flotante. |
 | **Cartelera / compra** | MovieCards de 240 px con póster completo y título/género/duración/clasificación sobre degradado; filtros HOY/MAÑANA/TODAS; selector de fecha de 160 px; mapa de asientos con scroll real; panel de detalle con sinopsis, sala, precio y tráiler. |
 
@@ -95,13 +96,13 @@ Se rediseñaron las cuatro pantallas prioritarias y se unificó el resto bajo la
 - Paleta: Navy `#070B1F` / `#0E1430`, Oro Kinal `#F49900`, Oro suave `#B8A839`, éxito `#15803D`, peligro `#B91C1C`.
 - Tipografía **Segoe UI**; estilos compartidos en `cine-kinal-theme.css` y `LoginStyles.css`.
 - Las reglas de los chips KPI se aplican con estilos inline por compatibilidad en runtime.
-- Capturas de la v1.1.1 generadas desde la aplicación con datos reales; el `.exe` se valida por separado con el smoke test documentado en `docs/EMPAQUETADO.md`.
+- Capturas de la v1.1.2 generadas desde la aplicación con datos reales; el `.exe` se valida por separado con el smoke test documentado en `docs/EMPAQUETADO.md`.
 
 Archivos clave: `MovieCard.fxml`, `BuyTicketView.fxml`, `MainMenuView.fxml`, `LoginView.fxml`, `RegisterView.fxml`, `cine-kinal-theme.css`, `LoginStyles.css`, `ThemeManager.java`, `PosterLoader.java`.
 
 ### Ajustes de interfaz aplicados (cierre v1.1.0)
 
-- **Login a pantalla completa:** `LoginView.fxml` usa el contenedor `login-card-fullscreen`; `LoginStyles.css` elimina radio, borde y sombra del contenedor; `ViewFactory` mantiene el stage maximizado y reserva el modo diálogo solo para Registro. El login ocupa todo el viewport (captura `docs/capturas/login.png`).
+- **Login a pantalla completa:** `LoginView.fxml` usa el contenedor `login-card-fullscreen`; `LoginStyles.css` elimina radio, borde y sombra del contenedor; `ViewFactory` maximiza Login y Registro, y reserva el modo diálogo solo para ventanas auxiliares. El login ocupa todo el viewport (captura `docs/capturas/login.png`).
 - **Tablas al ancho disponible:** las **18** `TableView` de 10 FXML declaran `columnResizePolicy = CONSTRAINED_RESIZE_POLICY`. Se verificó en runtime en tablas simples y con pestañas; el hueco derecho desapareció.
 - **Solicitudes y Mis solicitudes oscuras:** ambas tablas reciben `tabla-generica`; también se aplicó a las dos tablas de Corte de caja. Fondo navy, texto claro, filas zebra y bordes coherentes (capturas `solicitudes.png` y `mis-solicitudes.png`).
 - **Tema claro documentado:** no se creó `dark-theme.css`; las sobrescrituras del tema claro viven en `cine-kinal-theme.css` bajo `.root.light-theme`. Se documenta aquí para cerrar la desviación.
@@ -117,13 +118,21 @@ Archivos clave: `MovieCard.fxml`, `BuyTicketView.fxml`, `MainMenuView.fxml`, `Lo
 - **Acceso al CV:** el encabezado y el chip `CV` del sidebar abren `Gustavo-Barillas-CV-ES.pdf`; si no existe, prueban la versión EN, `index.html` y la carpeta de `PORTAFOLIOS`. El clic se verificó en runtime.
 - **Capturas:** `docs/capturas/` se regeneró con el login oscuro, el panel con chip CV en ambos temas, el registro con créditos y las tablas centradas.
 
+### Ajustes de interfaz aplicados (v1.1.2)
+
+- **Carrusel compartido a todo el panel:** `PosterCarousel` centraliza la carga y el ciclo de pósters para Login y Registro. Los `ImageView` usan `preserveRatio="false"` con `fitWidth`/`fitHeight` ligados al panel para cubrirlo de extremo a extremo, sin laterales navy vacíos, conservando el overlay y los textos.
+- **Registro fullscreen oscuro:** `RegisterView.fxml` elimina la tarjeta y usa el layout split-screen a pantalla completa con `btn-outline-gold`; `ViewFactory` abre Registro maximizado, igual que Login.
+- **Logo corregido:** se copió `cine_kinal_logo.png` a `resources/org/cinekinal/system/imagenes/` y ambos FXML lo referencian. El chip del formulario pasó de fondo blanco a navy con borde dorado para que el logo blanco/dorado transparente se vea nítido; el logo del sidebar del menú usa la misma ruta y el superior creció a 36 px.
+- **Fondo estático retirado:** se eliminaron las referencias CSS a los backdrops de Spider-Verse e Interstellar; el panel visual usa un degradado navy y el carrusel como única imagen.
+- **Capturas:** `docs/capturas/login.png` y `registro.png` se regeneraron a 1366×768 con el carrusel llenando el panel y el logo visible.
+
 ---
 
 ## 5. Pruebas
 
 | Comando | Resultado |
 |---|---|
-| `mvn -B clean compile` | ✅ BUILD SUCCESS (67 archivos fuente) |
+| `mvn -B clean compile` | ✅ BUILD SUCCESS (68 archivos fuente) |
 | `mvn -B clean package` | ✅ BUILD SUCCESS, **73/73 pruebas verdes** |
 | `regresion_cine.sql` | ✅ 14 verificaciones de integridad, exit 0 |
 
@@ -172,17 +181,17 @@ Clases de prueba:
 
 | Artefacto | Ruta | Tamaño |
 |---|---|---|
-| Fat JAR | `target/aplicacion-cine-solitario-gb2026256-1.1.1.jar` | ~17 MB |
+| Fat JAR | `target/aplicacion-cine-solitario-gb2026256-1.1.2.jar` | ~17.2 MB |
 | App-image `.exe` | `target/dist/app-image/CineKinal/CineKinal.exe` | ~0.5 MB lanzador + runtime (~165 MB total) |
-| Instalador MSI | `target/dist-msi/CineKinal-1.1.1.msi` | ~69.6 MB |
+| Instalador MSI | `target/dist-msi/CineKinal-1.1.2.msi` | ~69.8 MB |
 
-**Prueba de humo del `.exe` empaquetado (2026-12-12, v1.1.1):**
+**Prueba de humo del `.exe` empaquetado (2026-12-13, v1.1.2):**
 
 1. Arranque del `.exe`; se detectaron dos procesos `CineKinal` (lanzador + aplicación), con la ventana `Cine Kinal · Sistema de Administración Cinematográfica` y estado `Responding`.
 2. Cierre controlado al finalizar la prueba, sin procesos residuales.
-3. Verificación funcional de las vistas v1.1.1 con datos reales (fat JAR y sesiones `duenio` / `Gus1`): login oscuro con carrusel, panel con chip CV en tema oscuro y claro, registro con créditos, Solicitudes pendientes y Mis solicitudes con celdas centradas y separadores verticales.
+3. Verificación funcional de las vistas v1.1.2 con datos reales (fat JAR y sesiones `duenio` / `Gus1`): login y registro oscuros con carrusel a todo el panel y logo corregido, panel con chip CV en tema oscuro y claro, Solicitudes pendientes y Mis solicitudes con celdas centradas y separadores verticales.
 4. El clic en el nombre del usuario abrió `Gustavo-Barillas-CV-ES.pdf` en el visor del sistema (verificado en runtime).
-5. `mvn -B test`: **73/73 pruebas verdes**; JAR, app-image y MSI 1.1.1 generados.
+5. `mvn -B test`: **73/73 pruebas verdes**; JAR, app-image y MSI 1.1.2 generados.
 6. Capturas actualizadas en `docs/capturas/`.
 7. Nota: en esta máquina la app-image requiere `-Dprism.order=sw`; sin esa opción la ventana aparece pero la escena inicial queda blanca. El script ya la aplica.
 
@@ -194,6 +203,7 @@ El lanzador de `jpackage` muestra dos procesos `CineKinal`; la ventana pertenece
 
 | Commit | Fase |
 |---|---|
+| `fix(ui): carrusel a todo el panel, logo corregido y registro fullscreen oscuro` | Ajustes de interfaz v1.1.2 |
 | `feat(ui): login oscuro con carrusel, creditos, CV y tablas centradas` | Ajustes de interfaz v1.1.1 |
 | `fix(ui): login a pantalla completa y tablas ajustadas al ancho con tema oscuro` | Ajustes de interfaz v1.1.0 |
 | `feat(ui): rediseñar login, panel principal, cartelera y registro con tema Kinal` | Rediseño v1.1.0 |
@@ -210,12 +220,12 @@ El lanzador de `jpackage` muestra dos procesos `CineKinal`; la ventana pertenece
 
 ## 9. Veredicto
 
-La aplicación está **funcionalmente completa** y con el **rediseño final v1.1.1** para su alcance académico y de portafolio:
+La aplicación está **funcionalmente completa** y con el **rediseño final v1.1.2** para su alcance académico y de portafolio:
 
-- Compila con Maven (67 fuentes) y tiene **73 pruebas unitarias verdes**.
+- Compila con Maven (68 fuentes) y tiene **73 pruebas unitarias verdes**.
 - El esquema de BD se instala con un script, se valida con regresión y tiene datos demo de cartelera.
-- El rediseño cubre las cuatro pantallas prioritarias, el tema claro/oscuro y los ajustes v1.1.1 (login oscuro con carrusel, tablas centradas con separadores, créditos y acceso al CV).
-- Se generan fat JAR, app-image `.exe` y MSI v1.1.1; el `.exe` se validó de punta a punta con login oscuro, panel con acceso al CV, cartelera, registro, solicitudes pendientes y mis solicitudes.
+- El rediseño cubre las cuatro pantallas prioritarias, el tema claro/oscuro y los ajustes v1.1.2 (carrusel a todo el panel en Login y Registro, logo corregido, registro fullscreen oscuro, tablas centradas con separadores, créditos y acceso al CV).
+- Se generan fat JAR, app-image `.exe` y MSI v1.1.2; el `.exe` se validó de punta a punta con login y registro oscuros, panel con acceso al CV, cartelera y solicitudes pendientes y mis solicitudes.
 - La documentación cubre instalación, arquitectura, esquema, empaquetado, estado y capturas de producción.
 
 Los pendientes restantes son de validación en entorno limpio y pulido opcional; no bloquean el uso ni la entrega del portafolio.

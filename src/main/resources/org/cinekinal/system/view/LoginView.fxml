@@ -36,9 +36,9 @@
                <children>
                   <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" spacing="9.0" styleClass="login-brand-chip">
                      <children>
-                        <ImageView fitWidth="30.0" fitHeight="30.0" preserveRatio="true">
+                        <ImageView fitWidth="36.0" fitHeight="36.0" preserveRatio="true">
                            <image>
-                              <Image url="@../resources/imagenes/eva/cine_kinal_logo.png" />
+                              <Image url="@../imagenes/cine_kinal_logo.png" />
                            </image>
                         </ImageView>
                         <VBox spacing="0.0">
@@ -80,11 +80,11 @@
             <Insets bottom="34.0" left="46.0" right="46.0" top="34.0" />
          </padding>
          <children>
-            <StackPane maxWidth="74.0" maxHeight="74.0" styleClass="login-logo-chip">
+            <StackPane maxWidth="82.0" maxHeight="82.0" styleClass="login-logo-chip">
                <children>
-                  <ImageView fitWidth="58.0" fitHeight="58.0" preserveRatio="true">
+                  <ImageView fitWidth="66.0" fitHeight="66.0" preserveRatio="true">
                      <image>
-                        <Image url="@../resources/imagenes/eva/cine_kinal_logo.png" />
+                        <Image url="@../imagenes/cine_kinal_logo.png" />
                      </image>
                   </ImageView>
                </children>

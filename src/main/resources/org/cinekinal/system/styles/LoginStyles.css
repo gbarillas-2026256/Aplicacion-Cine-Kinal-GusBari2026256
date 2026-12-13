@@ -39,25 +39,17 @@
     -fx-background-radius: 0;
 }
 
-/* Panel visual izquierdo */
-.login-visual {
-    -fx-background-image: url("../resources/imagenes/posters/spiderverse_backdrop.jpg");
-    -fx-background-size: cover;
-    -fx-background-position: center;
-    -fx-background-radius: 20 0 0 20;
-}
+/* Panel visual izquierdo. El carrusel es el unico contenido grafico:
+   el degradado solo cubre los laterales cuando el poster no llena
+   el ancho completo del panel. */
+.login-visual,
 .register-visual {
-    -fx-background-image: url("../resources/imagenes/posters/interstellar_backdrop.jpg");
-    -fx-background-size: cover;
-    -fx-background-position: center;
+    -fx-background-color: radial-gradient(center 50% 35%, radius 85%, #14204A 0%, #0A1029 60%, #05081A 100%);
     -fx-background-radius: 20 0 0 20;
 }
-.login-visual-overlay {
-    -fx-background-color: linear-gradient(to top, rgba(7, 11, 31, 0.97) 0%, rgba(7, 11, 31, 0.55) 46%, rgba(7, 11, 31, 0.18) 100%);
-    -fx-background-radius: 20 0 0 20;
-}
+.login-visual-overlay,
 .register-visual-overlay {
-    -fx-background-color: linear-gradient(to top, rgba(7, 11, 31, 0.97) 0%, rgba(7, 11, 31, 0.78) 42%, rgba(7, 11, 31, 0.48) 100%);
+    -fx-background-color: linear-gradient(to top, rgba(7, 11, 31, 0.97) 0%, rgba(7, 11, 31, 0.55) 46%, rgba(7, 11, 31, 0.18) 100%);
     -fx-background-radius: 20 0 0 20;
 }
 .login-brand-chip {
@@ -198,8 +190,11 @@
     -fx-text-fill: #FFC46B;
 }
 .login-logo-chip {
-    -fx-background-color: rgba(255, 255, 255, 0.94);
-    -fx-background-radius: 16;
+    -fx-background-color: rgba(7, 11, 31, 0.78);
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(244, 153, 0, 0.45);
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
     -fx-padding: 8;
 }
 .login-carousel {

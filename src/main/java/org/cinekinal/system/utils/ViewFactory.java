@@ -47,11 +47,10 @@ public class ViewFactory {
             String fxmlFile;
             int width = 0;
             int height = 0;
-            boolean esDialogo = "register".equals(nameFile);
 
             switch (nameFile) {
                 case "login" -> fxmlFile = "LoginView.fxml";
-                case "register" -> { fxmlFile = "RegisterView.fxml"; width = 1120; height = 700; }
+                case "register" -> fxmlFile = "RegisterView.fxml";
                 case "mainmenu" -> fxmlFile = "MainMenuView.fxml";
                 case "users" -> fxmlFile = "ManageUsersView.fxml";
                 case "solicitudes", "requests" -> fxmlFile = "RequestsView.fxml";
@@ -71,7 +70,7 @@ public class ViewFactory {
             }
 
             Parent root = loadRootFXML(fxmlFile);
-            SceneManager.getInstanciaSceneManager().changeRoot(root, width, height, !esDialogo);
+            SceneManager.getInstanciaSceneManager().changeRoot(root, width, height, true);
         } catch (RuntimeException e) {
             System.out.println("Error al cargar la vista '" + nameFile + "': " + e.getMessage());
             e.printStackTrace();
@@ -87,10 +86,6 @@ public class ViewFactory {
     }
     
     public void viewRegister(){
-        if (SceneManager.getInstanciaSceneManager().getStagePrincipal() != null) {
-            SceneManager.getInstanciaSceneManager().getStagePrincipal().setMaximized(false);
-            SceneManager.getInstanciaSceneManager().getStagePrincipal().setFullScreen(false);
-        }
         loadScene("register");
     }
     

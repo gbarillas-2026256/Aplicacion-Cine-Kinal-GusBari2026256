@@ -7,9 +7,11 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.StackPane;
 import org.cinekinal.system.model.CustomerRegistrationStatus;
 import org.cinekinal.system.service.CustomerService;
 import org.cinekinal.system.utils.AlertInformation;
+import org.cinekinal.system.utils.PosterCarousel;
 import org.cinekinal.system.utils.Validations;
 import org.cinekinal.system.utils.ViewFactory;
 
@@ -27,17 +29,24 @@ public class RegisterController implements Initializable {
     private PasswordField pwdPassword;
     @FXML
     private PasswordField pwdConfirmedPassword;
+    @FXML
+    private StackPane carouselPane;
 
     private final Validations validate = new Validations();
     private final AlertInformation alertInfo = new AlertInformation();
     private final CustomerService customerService = new CustomerService();
 
+    private PosterCarousel carousel;
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        carousel = new PosterCarousel(carouselPane);
+        carousel.start();
     }
 
     @FXML
     public void onCancel(MouseEvent event) {
+        stopCarousel();
         new ViewFactory().viewLogin();
     }
 
@@ -102,6 +111,7 @@ public class RegisterController implements Initializable {
                 alertInfo.viewAlert("INFORMATION", "REGISTRO EXITOSO",
                         "CUENTA CREADA",
                         "Tu cuenta se creó correctamente. Ya puedes iniciar sesión.");
+                stopCarousel();
                 new ViewFactory().viewLogin();
             }
             case EMAIL_ALREADY_REGISTERED -> alertInfo.viewAlert("WARNING", "CORREO EN USO",
@@ -113,6 +123,12 @@ public class RegisterController implements Initializable {
             case CREATION_ERROR -> alertInfo.viewAlert("ERROR", "ERROR AL REGISTRAR",
                     "NO SE PUDO CREAR LA CUENTA",
                     "Ocurrió un error al guardar tus datos. Verifica la conexión a la base de datos.");
+        }
+    }
+
+    private void stopCarousel() {
+        if (carousel != null) {
+            carousel.stop();
         }
     }
 }

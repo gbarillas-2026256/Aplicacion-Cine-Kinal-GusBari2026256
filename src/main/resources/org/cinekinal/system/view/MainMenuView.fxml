@@ -30,7 +30,7 @@
                   <children>
                      <ImageView fitWidth="42.0" fitHeight="42.0" preserveRatio="true">
                         <image>
-                           <Image url="@../resources/imagenes/eva/cine_kinal_logo.png" />
+                           <Image url="@../imagenes/cine_kinal_logo.png" />
                         </image>
                      </ImageView>
                      <VBox spacing="1.0">
